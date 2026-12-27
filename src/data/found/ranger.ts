@@ -19,7 +19,7 @@ export const RANGER: ItemPlan[] = [
     why: 'Same skills, so nothing to change.', sources: [GUIDE, DATA],
     named: [
       bow('Quill Rain', 15, 'Use it from level 5 to 15.', 'It doubles your attack speed. Each hit is weaker.', [START, DATA]),
-      bow('Splinterheart', 21, 'Use it from level 16 to 21, with a Jade Amulet for the 31 Dexterity.', 'Your arrows split towards 2 more enemies.'),
+      bow('Splinterheart', 21, 'Use it from level 16 to 21.', 'Your arrows split towards 2 more enemies.'),
       bow('Doomfletch', 44, 'Use it from level 22 to 44.', 'It adds its physical damage again as fire, cold and lightning. That is far above its level.'),
       tryBow('Slivertongue', 'Use it from level 39, when Ice Shot shows more damage with it.', 'It hits hard, and its arrows fork.'),
       tryBow('Lioneye\'s Glare', 'Use it from level 61, when Ice Shot shows more damage with it.', 'Very high physical damage, and 20 to 30 Dexterity.'),
@@ -57,7 +57,7 @@ export const RANGER: ItemPlan[] = [
     type: 'Evasion', verdict: 'use', call: 'This is your armour. Wear the piece with more of the stats below.', why: 'Your passives raise evasion, and you have the Dexterity for it.', sources: [GUIDE, DATA],
     named: [
       wear('Seven-League Step', 64, 'Wear it as soon as you find it, up to level 64.', '40% movement speed, and it needs no attributes.'),
-      wear('Foxshade', 15, 'Wear it until level 15.', 'It gives 20 to 30 Dexterity, for your next bow.'),
+      wear('Foxshade', 15, 'Wear it until level 15.', 'Movement speed at full life, and 20 to 30 Dexterity.'),
       wear('Northpaw', 10, 'Wear it until level 10.', 'It adds physical damage to your attacks.'),
       wear('Goldrim', 32, 'Wear it from level 10 to 32.', 'It gives 25 to 35% to all elemental resistances.'),
       wear('Grip of Winter', 44, 'Wear it from level 11 to 44.', 'Cold damage, cold resistance and faster freezing.'),
@@ -71,7 +71,10 @@ export const RANGER: ItemPlan[] = [
     type: 'Evasion + Energy Shield', verdict: 'until', level: 44, call: 'Wear it up to level 44 when it has more life and resistances. After that, sell it.', why: 'From level 45 these pieces need more Intelligence than your passives give.',
     derived: 'the level, from the attributes in your passive order.', sources: [START, DATA],
   },
-  skip('Energy Shield', 'Don’t wear it. Sell it.', 'It needs Intelligence, and your passives raise evasion.'),
+  {
+    type: 'Energy Shield', verdict: 'later', level: 75, call: 'Helmet only, from level 75, when you have the Intelligence for it. Sell the rest.', why: 'The passive Subterfuge Mask turns the energy shield of your helmet into evasion. You get it at the tree change.',
+    derived: 'the level, from the passive order.', sources: [['https://exilesbase.com/poe2/build/ice-shot-deadeye-TRPMNOtGgy', 'Ranger tree, 23 Dec'], DATA],
+  },
   { ...skip('Armour', 'Don’t wear it. Keep one with life and two resistances in the stash for your Duelist.', NO_STR), named: [
     { ...never('Wings of Caelyn', 'Its Rage needs melee hits.'), call: 'Don’t wear it. Stash it for your Duelist.' },
   ] },
@@ -96,7 +99,7 @@ export const RANGER: ItemPlan[] = [
     ],
   },
   {
-    type: 'Amulet', verdict: 'use', call: 'Wear the one with more of the stats below. Up to level 64 the Dexterity comes first.', why: 'Amulets need no attributes, and your next bow needs the Dexterity.', sources: [GUIDE, DATA],
+    type: 'Amulet', verdict: 'use', call: 'Wear the one with more of the stats below.', why: 'Amulets need no attributes.', sources: [GUIDE, DATA],
     named: [
       wear('Surefooted Sigil', 23, 'Wear it from level 8 to 23.', 'A Jade Amulet with even more Dexterity, and life.'),
       wear('Astramentis', 64, 'Wear it from level 24 to 64.', 'It gives 50 to 100 to all attributes.'),

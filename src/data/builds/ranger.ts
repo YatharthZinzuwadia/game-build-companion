@@ -8,12 +8,12 @@ const RAIDRELAY: [string, string] = ['https://raidrelay.com/poe-2-leveling-build
 const snipe: Slot = { s: 'Snipe', sup: ['Concentrated Area'] };
 const herald: Slot = { s: 'Herald of Ice', sup: [] };
 const iceShot: Slot = { s: 'Ice Shot', sup: ['Rapid Attacks I', 'Elemental Armament I', 'Ice Bite I'] };
-const mark: Slot = { s: 'Freezing Mark', set: 'II', sup: [], tip: 'Needs 24 Intelligence. Your passives give that at level 27.' };
+const mark: Slot = { s: 'Freezing Mark', set: 'II', sup: [] };
 const tipped: Slot[] = [
   iceShot, snipe,
   { s: 'Ice-Tipped Arrows', sup: ['Magnified Area I'], isNew: 'New' },
   { s: 'Barrage', sup: ['Cooldown Recovery I'] },
-  { ...mark, tip: undefined },
+  mark,
   herald,
   { s: 'Combat Frenzy', sup: [], isNew: 'New' },
 ];
@@ -24,7 +24,7 @@ export const ranger: Build = {
   id: 'ranger', slug: 'ice-shot-deadeye', classId: 'ranger', ascendancyId: 'deadeye', color: '#7cc8e8',
   cls: 'Ranger', ascendancy: 'Deadeye', name: 'Ice Shot', pick: false,
   facts: [['Weapon', 'Bow + quiver'], ['Damage', 'Cold: freeze and shatter'], ['Main skill', 'Ice Shot from 14'], ['Difficulty', 'Easy'], ['Core unique', 'None']],
-  planner: 'https://mobalytics.gg/poe-2/builds/ice-shot-deadeye',
+  planner: 'https://exilesbase.com/poe2/build/ice-shot-deadeye-TRPMNOtGgy',
   guide: 'https://conquestcapped.com/guides/path-of-exile-2/ice-shot-deadeye-build/',
   stages: [
     { id: 'start', from: 1, to: 13, name: 'Lightning arrows' },
@@ -141,28 +141,28 @@ export const ranger: Build = {
   gear: {
     start: { note: 'Flat damage first.', slots: {
       'Weapon (bow)': ['Highest damage per second'], 'Quiver': ['Flat damage'], 'Rings ×2': ['Flat damage', 'Life', 'Resistances'], 'Boots': ['Movement speed'],
-      'Helmet, gloves, body': ['Life', 'Resistances'], 'Amulet': ['Dexterity: a Jade Amulet from level 8', 'Life'], 'Flasks': ['Life', 'Mana'],
+      'Helmet, gloves, body': ['Life', 'Resistances'], 'Amulet': ['Life', 'Dexterity'], 'Flasks': ['Life', 'Mana'],
     } },
     ice: { note: 'Craft a good bow at level 16. It carries you.', slots: {
       'Weapon (bow)': ['Recurve Bow, 2 sockets', '2 runes'], 'Quiver': ['Flat damage', 'Attack speed'], 'Gloves': ['Flat attack damage'], 'Rings ×2': ['Flat attack damage', 'Life', 'Resistances'],
-      'Boots': ['Movement speed'], 'Helmet, body': ['Life', 'Resistances'], 'Amulet': ['Dexterity: Jade Amulet', 'Life'],
+      'Boots': ['Movement speed'], 'Helmet, body': ['Life', 'Resistances'], 'Amulet': ['Life', 'Resistances'],
     } },
     mark: { note: 'Keep the bow current. Everything scales with it.', slots: {
       'Weapon (bow)': ['Highest damage per second'], 'Quiver': ['Flat damage', 'Attack speed'], 'Gloves': ['Flat attack damage'], 'Rings ×2': ['Flat attack damage', 'Life', 'Resistances'],
-      'Boots': ['Movement speed'], 'Helmet, body': ['Life', 'Resistances', '7 Intelligence, until level 27'], 'Amulet': ['Dexterity: Jade Amulet', 'Life'],
+      'Boots': ['Movement speed'], 'Helmet, body': ['Life', 'Resistances'], 'Amulet': ['Life', 'Resistances'],
     } },
     tips: { note: 'New bow at level 33.', slots: {
       'Weapon (bow)': ['Highest damage per second'], 'Quiver': ['Flat damage', 'Bow damage', 'Attack speed'], 'Gloves': ['Flat attack damage', 'Life'], 'Rings ×2': ['Flat attack damage', 'Resistances'],
-      'Boots': ['Movement speed'], 'Helmet, body': EVASION, 'Amulet': ['Dexterity', '+ Level of Projectile Skills', 'Spirit'],
+      'Boots': ['Movement speed'], 'Helmet, body': EVASION, 'Amulet': ['+ Level of Projectile Skills', 'Spirit', 'Life'],
     } },
-    tornado: { note: 'New bow at level 46. From 51 it needs Dexterity on your gear.', slots: {
-      'Weapon (bow)': ['Highest damage per second'], 'Quiver': ['Flat damage', 'Bow damage', 'Attack speed'], 'Gloves': ['Flat attack damage', 'Dexterity'], 'Rings ×2': ['Flat attack damage', 'Resistances', 'Dexterity'],
-      'Boots': ['Movement speed'], 'Helmet, body': EVASION, 'Amulet': ['Dexterity', '+ Level of Projectile Skills', 'Spirit'],
+    tornado: { note: 'New bow at level 46.', slots: {
+      'Weapon (bow)': ['Highest damage per second'], 'Quiver': ['Flat damage', 'Bow damage', 'Attack speed'], 'Gloves': ['Flat attack damage', 'Life'], 'Rings ×2': ['Flat attack damage', 'Resistances'],
+      'Boots': ['Movement speed'], 'Helmet, body': EVASION, 'Amulet': ['+ Level of Projectile Skills', 'Spirit', 'Life'],
     } },
     maps: { note: 'Resistances first, then the bow.', slots: {
       'Weapon (bow)': ['Highest damage per second, elemental or physical', 'Greater Iron Rune'], 'Quiver': ['Flat damage or bow damage', 'Projectile speed', 'Attack speed'],
       'Gloves': ['High flat attack damage'], 'Rings ×2': ['High flat attack damage, cold or physical first'], 'Amulet': ['+ Level of Projectile Skills', 'Critical hits', '30 Spirit or more', 'Attributes'],
-      'Helmet': EVASION, 'Body': ['Highest evasion', 'Greater Iron Rune'], 'Boots': ['Highest movement speed', 'Life', 'Resistances'], 'Belt': ['Life', 'Strength', 'Resistances'],
+      'Helmet': ['Life', 'Evasion. From level 75 also energy shield', 'Resistances'], 'Body': ['Highest evasion', 'Greater Iron Rune'], 'Boots': ['Highest movement speed', 'Life', 'Resistances'], 'Belt': ['Life', 'Strength', 'Resistances'],
     } },
   },
   uniques: [
@@ -174,7 +174,7 @@ export const ranger: Build = {
   targets: ['Fire, cold, lightning at 75%', 'Chaos resistance 30 to 50%', 'Attributes come from belt, rings or amulet', 'Boots with movement speed, always'],
   why: [
     { text: 'Tier S in the averaged launch tier lists, and rated Easy.', source: ['https://www.pacestat.com/poe2', 'PaceStat, 22 Dec'] },
-    { text: 'You play its main skill from level 14 to the end, and never refund a passive on the way.', source: RAIDRELAY },
+    { text: 'You play its main skill from level 14 to the end.', source: RAIDRELAY },
     { text: 'It needs no unique. Starter gear costs about 32 Exalted.', source: ['https://conquestcapped.com/guides/path-of-exile-2/ice-shot-deadeye-build/', 'Ranger guide, 15 Dec'] },
     { text: 'Popular: 4,975 Deadeyes at level 90 and up play it. That shows how many like it, not how strong it is.', source: RAIDRELAY },
     { text: 'Against it: fragile in the Act 5 boss fights.', source: ['https://arpgmeta.com/poe-2-builds-tier-list/', 'ARPG Meta, 25 Dec'] },
@@ -184,19 +184,21 @@ export const ranger: Build = {
     ['https://conquestcapped.com/guides/path-of-exile-2/ranger-leveling/', 'Ranger leveling, 12 Dec'],
     ['https://mobalytics.gg/poe-2/builds/ice-shot-deadeye', 'Endgame planner by Fubgun, 20 Dec'],
     ['https://www.arpgcentral.com/fubgun-path-of-exile-2-ice-shot-deadeye/', 'Write-up of his build for 1.0.1, 23 Dec'],
-    ['https://raidrelay.com/poe-2-leveling-builds', 'Leveling gems and passive order, 24 Dec'],
+    ['https://exilesbase.com/poe2/build/ice-shot-deadeye-leveling-oEUzFCh5ou', 'Passive tree for the campaign, by Fubgun, 23 Dec'],
+    ['https://exilesbase.com/poe2/build/ice-shot-deadeye-TRPMNOtGgy', 'Passive tree for the endgame, by Fubgun, 23 Dec'],
+    ['https://raidrelay.com/poe-2-leveling-builds', 'Leveling gems, 24 Dec'],
     ['https://github.com/PathOfBuildingCommunity/PathOfBuilding-PoE2/blob/cce19dd/src/Data/Gems.lua', 'Gem data: Path of Building, patch 1.0.1'],
   ],
   milestones: {
-    act1: ['Start: Lightning Arrow and Lightning Rod', 'Lv 8 Jade Amulet, for Dexterity', 'Lv 14: Ice Shot replaces your lightning arrows'],
+    act1: ['Start: Lightning Arrow and Lightning Rod', 'Lv 14: Ice Shot replaces your lightning arrows'],
     act2: ['Lv 16: Recurve Bow with 2 runes', 'Ascend: Point Blank', 'Lv 22 Freezing Mark'],
     act3: ['Lv 31 Ice-Tipped Arrows and Combat Frenzy', 'Ascend: Endless Munitions', 'Lv 33: Cultist Bow'],
     act4: ['Lv 41 Tornado Shot', 'Lv 46: new bow'],
     act5: ['Switch on Wind Dancer', 'Fix resistances before Act 6'],
     act6: ['3rd Ascendancy: Gathering Winds'],
-    maps: ['Lv 65: the mapping gems', 'Amulet with 30 Spirit: Projected Mirage replaces Wind Dancer', '4th Ascendancy: Mirage Deadeye'],
+    maps: ['Lv 65: the mapping gems', 'Amulet with 30 Spirit: Projected Mirage replaces Wind Dancer', '4th Ascendancy: Mirage Deadeye', 'Lv 75: switch to the endgame tree'],
   },
-  treeNote: { text: 'This order has 80 points, about level 61. No source for the points after that is read yet: keep them until it is added.', source: RAIDRELAY },
+  respecNote: { level: 75, text: 'Have the gold ready before you refund. Not enough? Keep playing the old tree, which works until you do.' },
   fightNote: 'Release Snipe on the flash. Put a Tornado Shot down before Barrage and Snipe. Recast Lightning Rods when a boss moves.',
   weaponNote: 'Compare bows by the damage Ice Shot shows with each. Every damage type on the bow counts.',
   attributes: {

@@ -67,11 +67,11 @@ export const ranger: BuildExtras = {
     act3: [skill('Raise Ice Shot, then Ice-Tipped Arrows, then Snipe.'), spirit('Raise Herald of Ice, then Combat Frenzy.'), gold.act3],
     act4: [skill('Raise Ice Shot, then Tornado Shot.'), spirit('Raise Combat Frenzy, then Herald of Ice.'), gold.act4],
     act5: [skill('Raise Ice Shot, then Snipe.'), spirit('Raise Herald of Ice, then Combat Frenzy.'), gold.act5],
-    act6: [{ what: 'Uncut gems', text: 'Raise Ice Shot. Keep one spirit gem of level 8 or higher for Projected Mirage at level 65.', source: SKILLS }],
+    act6: [{ what: 'Uncut gems', text: 'Raise Ice Shot. Keep one spirit gem of level 8 or higher for Projected Mirage at level 65.', source: SKILLS }, { what: 'Gold', text: 'A better bow. After that, save for the tree change at level 75: 157,626 gold.', source: LEVELING }],
     maps: [
       skill(['Raise Ice Shot, Snipe, Tornado Shot, then Ice-Tipped Arrows.', 'Sell the rest at the Currency Exchange.']),
       spirit(['Cut Projected Mirage from one of level 8 or higher.', 'Raise Herald of Ice, Combat Frenzy, then Projected Mirage.', 'Sell the rest.']),
-      gold.maps,
+      { ...gold.maps, text: ['Have 157,626 ready for the tree change at level 75.', ...gold.maps.text] },
     ],
   },
   remnants: stones({
@@ -88,22 +88,17 @@ export const ranger: BuildExtras = {
     act1: [
       { what: 'Weapon', text: ['Level 1: Crude Bow.', 'Level 5: Shortbow (12 Dex).', 'Level 11: Warden Bow (23 Dex).'], source: POB },
       { what: 'Quiver', text: 'Broadhead Quiver. It adds physical damage.', source: POB },
-      { what: 'Amulet', text: 'Level 8: Jade Amulet. You need its Dexterity for every new bow, and for Ice Shot at level 14 (28 Dex).', source: POB },
       { what: 'Armour', text: 'Evasion pieces with life and resistances.', source: POB },
     ],
     act2: [
       { what: 'Weapon', text: ['Level 16: Recurve Bow (31 Dex), with two sockets.', 'Level 22: Composite Bow (41 Dex).', 'Level 28: Dualstring Bow (52 Dex).'], source: POB },
       { what: 'Quiver', text: 'Level 16: Sacral Quiver. It gives life when you hit.', source: POB },
-      { what: 'Amulet', text: 'Keep the Jade Amulet (Dexterity).', source: POB },
-      { what: 'Freezing Mark', text: 'It needs 24 Intelligence. Your passives give that at level 27. For level 22, wear a piece with 7 Intelligence.', source: POB },
     ],
     act3: [
       { what: 'Weapon', text: ['Level 33: Cultist Bow (60 Dex).', 'Level 39: Zealot Bow (70 Dex).'], source: POB },
-      { what: 'Amulet', text: 'Keep a Jade Amulet: Tornado Shot needs 74 Dex at level 41.', source: POB },
     ],
     act4: [
       { what: 'Weapon', text: ['Level 45: Snakewood Shortbow (80 Dex).', 'Level 51: Rider Bow (91 Dex).'], source: POB },
-      { what: 'Rings, gloves, boots', text: 'Pick pieces with Dexterity. From level 51 your bow needs more than your passives and a Jade Amulet give.', source: POB },
     ],
     act5: [
       { what: 'Weapon', text: 'Level 51: Rider Bow (91 Dex).', source: POB },
@@ -111,7 +106,7 @@ export const ranger: BuildExtras = {
     ],
     act6: [{ what: 'Weapon', text: 'Level 61: Heavy Bow (108 Dex).', source: POB }],
     maps: [
-      { what: 'Weapon', text: ['Level 61: Heavy Bow (108 Dex).', 'Level 67: Ironwood Shortbow (134 Dex).', 'Level 72: Cavalry Bow (149 Dex).', 'Level 77: Warmonger Bow (163 Dex).'], source: POB },
+      { what: 'Weapon', text: ['Level 61: Heavy Bow (108 Dex).', 'Level 67: Ironwood Shortbow (134 Dex).', 'Level 72: Cavalry Bow (149 Dex).', 'Level 77: Warmonger Bow (163 Dex).', 'Your passives give about 115 Dexterity after the tree change at 75, and 145 at the end. Get the rest from rings, amulet or belt.'], source: POB },
       { what: 'Quiver', text: 'Primed Quiver.', source: POB },
       { what: 'Runes', text: ['Bow and body armour: Greater Iron Rune.', 'You can’t take a rune out, so wait for gear you will keep.'], source: PLANNER },
     ],

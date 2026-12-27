@@ -16,6 +16,7 @@ ROOT = Path(__file__).resolve().parent.parent
 # One entry per build guide. stages: tree names in trees.txt, or 'bridge' to pre-spend points of the next tree.
 # stage_levels: earliest level of a stage. shared: ignore weapon sets in the first stage.
 # in_rounds: stages that swap trees in several refunds, which costs less gold when the kept nodes hang off old ones.
+# fill: spend every point at once, by moving normal points ahead of weapon set points that are not earned yet.
 # attribute_changes: stage -> attribute line that applies from its refund on.
 BUILDS = {
     'duel': {'class': 'Duelist', 'ascendancy': 'Master at Arms',
@@ -28,8 +29,8 @@ BUILDS = {
               'stages': ['druid.plants', 'druid.swap', 'druid.map', 'druid.max'], 'stage_levels': {1: 52, 2: 65, 3: 90}, 'in_rounds': {1}, 'shared': True,
               'attributes': ['druid.plants-attributes'],
               'attribute_changes': {1: 'druid.swap-attributes', 2: 'druid.map-attributes', 3: 'druid.max-attributes'}, 'class_options': True},
-    'ranger': {'class': 'Ranger', 'ascendancy': 'Deadeye', 'stages': ['ranger.tree'], 'stage_levels': {}, 'shared': True,
-               'attributes': ['ranger.attributes'], 'class_options': True},
+    'ranger': {'class': 'Ranger', 'ascendancy': 'Deadeye', 'stages': ['ranger.campaign', 'ranger.final'], 'stage_levels': {1: 75},
+               'attributes': ['ranger.attributes'], 'attribute_changes': {1: 'ranger.final-attributes'}, 'class_options': True, 'fill': True},
 }
 
 # Campaign weapon set points: (character level reached, total earned by then). Estimated from quest order.
@@ -230,6 +231,24 @@ def level_needed(have, build):
     return 101
 
 
+def fill_levels(have, adds, build, level, start):
+    """Reorder additions so that no level-up waits for a weapon set point: a later normal point moves forward instead."""
+    have, waiting, ordered = dict(have), list(adds), []
+    while waiting:
+        for index, (node, weapon_set) in enumerate(waiting):
+            usable = {x for x, s in have.items() if s == 0 or (weapon_set and s == weapon_set)}
+            trial = {**have, node: weapon_set}
+            if (start in ADJ[node] or ADJ[node] & usable) and level_needed(trial, build) <= level and sum(s == 0 for s in trial.values()) < level:
+                have = trial
+                ordered.append(waiting.pop(index))
+                break
+        else:
+            level += 1
+            if level > 100:
+                raise SystemExit(f'{build}: a node never gets its point')
+    return ordered
+
+
 def build_path(build, stages, stage_levels):
     """Turn a list of stage trees into ordered refund and allocate actions."""
     start = START[build]
@@ -261,6 +280,8 @@ def build_path(build, stages, stage_levels):
                 actions.append({'t': 'r', 's': index, 'lv': floor, 'nodes': [list(r) for r in refunds],
                                 'gold': RESPEC[floor - 1] * len(refunds)})
                 level = floor
+            if BUILDS[build].get('fill'):
+                adds = fill_levels(have, adds, build, floor, start)
             for node, weapon_set in adds:
                 have[node] = weapon_set
                 level = max(floor, level_needed(have, build), level)
