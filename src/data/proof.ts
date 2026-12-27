@@ -9,6 +9,11 @@ const KEYS: Source = ['https://raegrok.com/guides/poe2-keybinds-and-shortcuts/',
 const ASC: Source = ['https://arpgdb.com/path-of-exile-2/guides/passive-skill-tree-guide/', 'Passive tree, 24 Dec'];
 const at = (path: string, label: string): Source => [`https://allthings.how/path-of-exile-2-${path}/`, label];
 const ol = (path: string, label: string): Source => [`https://outputlag.com/guides/path-of-exile-2-${path}/`, label];
+const A4: Source = ol('act-4-secrets-bosses-kingsmarch-missables', 'Act 4 secrets, 25 Dec');
+const A5: Source = ol('act-5-secrets-lumerius-gemcrust-skull-oriath', 'Act 5 secrets, 16 Dec');
+const A6: Source = ol('act-6-secrets-the-beast-dreams-oriana', 'Act 6 secrets, 25 Dec');
+const ASCP: Source = ['https://conquestcapped.com/guides/path-of-exile-2/ascendancy-points-guide/', 'Ascendancy guide, 10 Dec'];
+const QUEST: Source = ['https://pathofexile2.th.gl/db/quests/quest_endgamequestinvestigatetower', 'Quest data'];
 
 // A checklist item and an Ascendancy row share these.
 const FIRST_TRIAL: Proof = { steps: [
@@ -20,6 +25,10 @@ const SECOND_TRIAL: Proof = { steps: [
   'Press P and click the middle of the tree. 4 Ascendancy points: you have it.',
   'Only 2: take the Chimeral Inscribed Ultimatum (Xyclucian drops it) to The Temple of Chaos. Died inside? The Trialmaster at the entrance gives it back.'],
   sources: [ASC, ['https://conquestcapped.com/guides/path-of-exile-2/ascendancy-points-guide/', 'Ascendancy guide, 10 Dec'], ['https://conquestcapped.com/guides/path-of-exile-2/trial-of-chaos-guide/', 'Trial of Chaos, 12 Dec']] };
+const FOURTH_TRIAL: Proof = { steps: [
+  'Press P and click the middle of the tree. 8 Ascendancy points: done.',
+  'Only 6: do a 4-floor Trial of the Sekhemas with a level 75+ Barya.'],
+  sources: [ASC, ASCP] };
 
 /** By saved id: checklist items, free gems, activities and bosses. The four Ascendancies are asc1 to asc4. */
 export const PROOF: Record<string, Proof> = {
@@ -106,4 +115,108 @@ export const PROOF: Record<string, Proof> = {
     sources: [WSP, ['https://poe2quests.github.io/guides/sacrificial-heart/', 'Sacrificial Heart, 14 Dec']] },
   a3f: SECOND_TRIAL,
   asc2: SECOND_TRIAL,
+
+  // Acts 4 to 6 and endgame
+  a4a: { steps: [
+    'Press I. A Mist-shrouded Tome or Book of Specialisation in your bag? Right-click it.',
+    'Press P and read the weapon set points, top right. Compare them with the two numbers below.',
+    'The lower number: kill Omniphobia at Journey’s End, then talk to Tujen in Kingsmarch.'],
+    sources: [WSP, A4] },
+  a4b: { steps: [
+    'Press I. A Tattoo of Hinekora: use it. A Silver Coin: give it to Navali in the Trial of the Ancestors.',
+    'Press P and read the weapon set points, top right. Compare them with the two numbers below.',
+    'No coin, no tattoo, and the lower number: kill Yama the White in the Halls of the Dead.'],
+    sources: [WSP, A4] },
+  a4c: { steps: [
+    'Press P: the maximum mana bonus shows around your class picture once you have it.',
+    'Not there: pay your respects at Navali’s Rest in the Silent Hall, near the end of The Eye of Hinekora.'],
+    sources: [RING, A4], unsure: 'that this bonus has its own icon.' },
+  a4d: { steps: [
+    'Press P: your three tattoo picks show around your class picture, and you can change them there.',
+    'Fewer than three? Press I: a blank tattoo goes to the Totem of Hinekora in the Halls of the Dead.',
+    'No blank tattoo: do the test you skipped (Tawhoa, Tasalio or Ngamahu).'],
+    sources: [RING, A4] },
+  a4e: { steps: [
+    'Press I. A Sulphite Potion: drink it.',
+    'Press P: lightning resistance around your class picture. Act 2’s shrine gives the same, so there should be two.',
+    'Neither potion nor icon: kill the Blind Beast on the Isle of Kin.'],
+    sources: [RING, A4], unsure: 'whether the two lightning bonuses show as two icons.' },
+  a4f: { steps: [
+    'Press P: your lesson shows around your class picture, and you can change the pick there.',
+    'Not there? Press I: take the Shark Fin to Kaimana in Kingsmarch.',
+    'No fin: kill the Great White One on Whakapanu Island.'],
+    sources: [RING, A4] },
+  a4g: { steps: [
+    'Press P: your flask bonus shows around your class picture.',
+    'Not there: use the Goddess of Justice in the Abandoned Prison chapel. Spined Necromancers drop its key.'],
+    sources: [RING, A4], unsure: 'that the flask bonus shows there.' },
+  a5a: { steps: [
+    'Press I. A Mysterious Vial: drink it.',
+    'Press P: the maximum life bonus shows around your class picture.',
+    'Neither: destroy the Roach Nests on the Waterwheel in The Cisterns (the marker then reads “The water flows once more”) and see Elwynian.'],
+    sources: [RING, A5] },
+  a5b: { steps: [
+    'Press I. Veronica: take her to The Hideaway. A Book of Specialisation: right-click it.',
+    'Press P and read the weapon set points, top right. Compare them with the two numbers below.',
+    'No Veronica, no book, and the lower number: ask Cedrus or Elwynian for the book, or kill Thrax in The Grand Arena.'],
+    sources: [WSP, A5] },
+  a5c: { steps: [
+    'Press C. With no Spirit on your gear, maximum Spirit of 100 means you have it (with the King’s and Ignagduk’s).',
+    'Press I: a Gemcrust Skull does nothing until you right-click it.',
+    'At 60 with no skull: destroy the Heart of the Blight in the Blighted Crypt.'],
+    sources: [USE, KEYS, A5] },
+  a5d: { steps: [
+    'Press I. A Book of Specialisation: right-click it.',
+    'Press P and read the weapon set points, top right. Compare them with the two numbers below.',
+    'The lower number: kill Armando in the Theater of Flesh, inside the Den of Pleasure.'],
+    sources: [WSP, A5], unsure: 'whether Armando drops the book a second time.' },
+  a6a: { steps: [
+    'Press I. A Book of Specialisation: right-click it. The book drops about 30 seconds after the fight.',
+    'Press P and read the weapon set points, top right. Compare them with the two numbers below.',
+    'The lower number: go back into Oriana’s Dream and kill her again.'],
+    sources: [WSP, A6], unsure: 'that she drops it again: one player’s report.' },
+  a6b: { steps: [
+    'Press P and read the weapon set points, top right. Compare them with the two numbers below.',
+    'The lower number: press I and look for the book, or talk to Doryani in the Ziggurat Refuge.'],
+    sources: [WSP, ['https://opiest.com/tools/poe-2-campaign-bonuses-checklist/', 'Campaign checklist']] },
+  e1: { steps: [
+    'Open the Map Device in the Ziggurat Refuge. You can run maps: done.',
+    'Can’t yet? Talk to Doryani there.'],
+    sources: [QUEST] },
+  e2: { steps: [
+    'Look at your quest log, Legacy of the Precursors.',
+    '“Travel to the Ancient Gateway” or a later step: done. Still the tower: activate the Precursor Beacon.'],
+    sources: [QUEST] },
+  e3: { steps: [
+    'Ancient Crisis Fragment in your bag or stash: done.',
+    'Gone because you put it in at the Burning Monolith: done too.'],
+    sources: [QUEST] },
+  e4: { steps: [
+    'Weathered Crisis Fragment in your bag or stash: done.',
+    'Gone because you put it in at the Burning Monolith: done too.'],
+    sources: [QUEST] },
+  e5: { steps: [
+    'Look at your quest log, Legacy of the Precursors.',
+    '“Investigate the Fourth Edict” or a later step: done.'],
+    sources: [QUEST] },
+  e6: { steps: [
+    'Origin Spark and Origin Cradle in your bag or stash: done.',
+    'Quest log at “Travel to the Origin Tower” or later: also done.'],
+    sources: [QUEST] },
+  e7: { steps: [
+    'Look at your quest log, Legacy of the Precursors.',
+    'The quest is finished: done. “Speak to Doryani” at the Origin Tower: the boss is dead, hand it in.'],
+    sources: [QUEST], unsure: 'what the log shows once a quest is finished.' },
+  e8: FOURTH_TRIAL,
+  asc4: FOURTH_TRIAL,
+  asc3: { steps: [
+    'Press P and click the middle of the tree. 6 or more Ascendancy points: done.'],
+    sources: [ASC, ASCP] },
+  e9: { steps: [
+    'Press Ctrl+U and open that league’s tree. Points from its boss there: done.'],
+    sources: [['https://conquestcapped.com/guides/path-of-exile-2/atlas-tree/', 'Atlas tree, 13 Dec']], unsure: 'how the tree looks before the first kill.' },
+  e10: { steps: [
+    'Travel to The Withered Willow. The Decanter of Madness can be used: done.',
+    'Still closed: kill five map bosses inside the fog of a Mirror of Delirium.'],
+    sources: [['https://conquestcapped.com/guides/path-of-exile-2/delirium-league-guide/', 'Delirium, 12 Dec']] },
 };

@@ -61,6 +61,11 @@ export const JEWELS: Record<string, JewelPlan> = {
     proof: 'The three lines its guide asks for. A Sapphire can have all of them.',
     sources: [['https://conquestcapped.com/guides/path-of-exile-2/minion-infernalist-build/', 'Minion Infernalist guide, 16 Dec'], pob('ModJewel.lua')],
   },
+  sorceress: {
+    wants: [{ colour: 'Sapphire', lines: ['increased Spell Damage', 'increased maximum Energy Shield', 'increased Cast Speed', 'increased Elemental Damage'] }],
+    proof: 'A jewel guide names Sapphires for casters. The order of the lines is our own.',
+    sources: [JEWEL_GUIDE, pob('ModJewel.lua')],
+  },
   warrior: {
     wants: [{ colour: 'Ruby', lines: ['increased Melee Damage', 'increased Armour', 'increased Global Physical Damage'] }],
     proof: 'Its planner asks for melee damage and armour. Physical damage is our own addition: your slams are physical.',
@@ -190,37 +195,39 @@ export const PLACES: Place[] = [
 
 /** How to make a weapon, by level. `own` replaces the steps for a build that does something else. */
 export type Craft = { from: number; to: number; name: string; steps: string[]; own?: Record<string, string[]>; sources: Source[] };
+const STAFF: Source = ['https://mobalytics.gg/poe-2/profile/animeprincess/guides/1-0-caster-staff-crafting-guide', 'Staff crafting, 17 Dec'];
+const ETCHER: Source = ['https://poe-vault.com/poe2/guides/currency-and-crafting', 'Currency guide'];
 const ESSENCE = 'Both lines good? Use a Lesser Essence of Abrasion, or of Sorcery on a caster staff. No essence? Use a Regal Orb.';
 export const CRAFTS: Craft[] = [
   {
     from: 1, to: 15, name: 'Level 1 to 15',
-    steps: ['Buy a blue weapon with a damage line from Renly, on the newest base you can wear.', 'None for sale? Use an Orb of Transmutation on a white one.', 'Use an Orb of Augmentation.', ESSENCE, 'Found an Orb of Alchemy and your weapon isn’t yellow yet? Use it on a white one of your newest base.', 'Not on a caster staff: use Artificer’s Orbs until it has 2 sockets, and put Lesser Iron Runes in.'],
-    own: { witch: ['Buy a blue Rattling Sceptre from Una.', 'None for sale? Use an Orb of Transmutation on a white one.', 'Use an Orb of Augmentation.', 'It has + to minion skill levels, or Spirit? Use a Lesser Essence of Command. No essence? Use a Regal Orb.', 'Found an Orb of Alchemy? Use it on a white Rattling Sceptre.'] },
-    sources: [LEVELING, WEAPONS],
+    steps: ['Buy a blue weapon with a damage line from Renly, on the newest base you can wear.', 'None for sale? Use an Orb of Transmutation on a white one.', 'Use an Orb of Augmentation.', ESSENCE, 'Found an Orb of Alchemy and your weapon isn’t yellow yet? Use it on a white one of your newest base.', 'Use Artificer’s Orbs until it has 2 sockets, and put Lesser Iron Runes in. On a caster staff they raise spell damage.'],
+    own: { sorceress: ['Buy a blue staff with + to spell skills or spell damage from Una.', 'None for sale? Use an Orb of Transmutation on a white one.', 'Use an Orb of Augmentation.', 'Both lines good? Use a Lesser Essence of Sorcery. No essence? Use a Regal Orb.', 'Use Artificer’s Orbs until it has 2 sockets, and put Lesser Iron Runes in: they raise spell damage.'], witch: ['Buy a blue Rattling Sceptre from Una.', 'None for sale? Use an Orb of Transmutation on a white one.', 'Use an Orb of Augmentation.', 'It has + to minion skill levels, or Spirit? Use a Lesser Essence of Command. No essence? Use a Regal Orb.', 'Found an Orb of Alchemy? Use it on a white Rattling Sceptre.'] },
+    sources: [LEVELING, WEAPONS, STAFF],
   },
   {
     from: 16, to: 31, name: 'Level 16 to 31',
     steps: ['Buy a blue weapon of your new base with a damage line from Shambrin. None there? Use Transmutation Orbs on white ones until one has it.', 'Use an Orb of Augmentation.', ESSENCE, 'Give it 2 sockets with Artificer’s Orbs, and put Iron Runes in.', 'Hold Alt to compare. Change only when the new one shows more damage.', 'Salvage the old one: it has sockets.'],
-    own: { witch: ['Look for a sceptre with + to minion skill levels at Zarka. None there? Use Transmutation Orbs on white ones until one has it.', 'Use an Orb of Augmentation.', 'Use a Lesser Essence of Command. No essence? Use a Regal Orb.', 'Change only when the new one has more minion levels, or the same and more Spirit.', 'From level 25 it can have +2.'] },
-    sources: [WEAPONS, LEVELING],
+    own: { sorceress: ['Look for a staff with + to spell skills at Zarka. None there? Use Transmutation Orbs on white ones until one has it.', 'Use an Orb of Augmentation, then a Lesser Essence of Sorcery. No essence? Use a Regal Orb.', 'Give it 2 sockets with Artificer’s Orbs, and put Iron Runes in.', 'At level 25 get a Chiming Staff for set II. Don’t spend orbs on it.', 'Salvage the old staff: it has sockets.'], witch: ['Look for a sceptre with + to minion skill levels at Zarka. None there? Use Transmutation Orbs on white ones until one has it.', 'Use an Orb of Augmentation.', 'Use a Lesser Essence of Command. No essence? Use a Regal Orb.', 'Change only when the new one has more minion levels, or the same and more Spirit.', 'From level 25 it can have +2.'] },
+    sources: [WEAPONS, LEVELING, STAFF],
   },
   {
     from: 32, to: 44, name: 'Level 32 to 44',
-    steps: ['Take your next base and follow the same steps: a damage line, Augmentation, essence, sockets, runes.', 'Use normal essences now. The Lesser ones have become too weak.', 'Use Blacksmith’s Whetstones up to 20% quality.'],
-    own: { witch: ['Take your next base and follow the same steps: minion levels, Augmentation, essence.', 'Use a normal Essence of Command now: allies near you deal more damage, and your minions are allies.'], duel: ['Up to level 40: craft your next sword the same way, with normal essences.', 'Use Blacksmith’s Whetstones up to 20% quality.', 'Level 41: buy two Greentusks. You don’t craft those.'] },
-    sources: [WEAPONS, ORBS],
+    steps: ['Take your next base and follow the same steps: a damage line, Augmentation, essence, sockets, runes.', 'Use normal essences now. The Lesser ones have become too weak.', 'Use Blacksmith’s Whetstones up to 20% quality. On a caster staff: Arcanist’s Etchers.'],
+    own: { sorceress: ['Take your next staff and follow the same steps: spell levels, Augmentation, essence, sockets, runes.', 'Use normal Essences of Sorcery now.', 'Use Arcanist’s Etchers up to 20% quality.'], witch: ['Take your next base and follow the same steps: minion levels, Augmentation, essence.', 'Use a normal Essence of Command now: allies near you deal more damage, and your minions are allies.'], duel: ['Up to level 40: craft your next sword the same way, with normal essences.', 'Use Blacksmith’s Whetstones up to 20% quality.', 'Level 41: buy two Greentusks. You don’t craft those.'] },
+    sources: [WEAPONS, ORBS, ETCHER],
   },
   {
     from: 45, to: 64, name: 'Level 45 to 64',
     steps: ['Take your next base and follow the same steps.', 'From Act 5 use Greater Orbs of Transmutation and Augmentation: they give stronger modifiers.', 'Before your first map: use a Gnawed Jawbone on a yellow weapon with a free modifier slot, then reveal it at the Well of Souls.'],
-    own: { witch: ['Take your next base and follow the same steps.', 'From Act 5 use Greater Orbs of Transmutation and Augmentation: they give stronger modifiers.', 'From level 55 it can have +3 to minion skill levels. Don’t change for less.'], shadow: ['Take your next trap base and follow the same steps.', 'From Act 5 use Greater Orbs of Transmutation and Augmentation: they give stronger modifiers.', 'Don’t use a Jawbone on it: you sell your trap at level 65.'] },
+    own: { sorceress: ['Take your next staff and follow the same steps.', 'From Act 5 use Greater Orbs of Transmutation and Augmentation: they give stronger modifiers.', 'Before your first map: use a Gnawed Jawbone on a yellow staff with a free modifier slot, then reveal it at the Well of Souls.'], witch: ['Take your next base and follow the same steps.', 'From Act 5 use Greater Orbs of Transmutation and Augmentation: they give stronger modifiers.', 'From level 55 it can have +3 to minion skill levels. Don’t change for less.'], shadow: ['Take your next trap base and follow the same steps.', 'From Act 5 use Greater Orbs of Transmutation and Augmentation: they give stronger modifiers.', 'Don’t use a Jawbone on it: you sell your trap at level 65.'] },
     sources: [ORBS, BONES],
   },
   {
     from: 65, to: 100, name: 'Level 65 and up',
     steps: ['Buy a blue weapon of your final base with a high damage line.', 'Use an Orb of Augmentation. Both lines good? Use a Regal Orb.', 'Use a Preserved Jawbone while it has a free modifier slot.', 'Use Whetstones up to 20% quality, then add sockets and the runes from your base list.', 'Don’t use Exalted Orbs on it: buy a better weapon with them.'],
-    own: { witch: ['Buy a blue Hallowed or Chronal Sceptre with +3 or more to minion skill levels.', 'Use an Orb of Augmentation, then a Greater Essence of Command. No essence? Use a Regal Orb.', 'Add sockets and put in Primate Idols.', 'Don’t use Exalted Orbs on it: buy a better one with them.'], shadow: ['Don’t craft a bow. Buy The Flame of Hope.', 'Use Whetstones on it up to 20% quality.'] },
-    sources: [cc('weapon-crafting', 'Weapon crafting, 21 Dec'), BONES, ORBS],
+    own: { sorceress: ['Buy a blue staff with the most + to all spell skills you can pay for.', 'Use an Orb of Augmentation, then a Greater Essence of Sorcery.', 'Use a Preserved Jawbone, then reveal it at the Well of Souls.', 'Add 2 sockets and Iron Runes. Use Arcanist’s Etchers up to 20% quality.', 'Don’t use Exalted Orbs on it: buy a better one with them.'], witch: ['Buy a blue Hallowed or Chronal Sceptre with +3 or more to minion skill levels.', 'Use an Orb of Augmentation, then a Greater Essence of Command. No essence? Use a Regal Orb.', 'Add sockets and put in Primate Idols.', 'Don’t use Exalted Orbs on it: buy a better one with them.'], shadow: ['Don’t craft a bow. Buy The Flame of Hope.', 'Use Whetstones on it up to 20% quality.'] },
+    sources: [cc('weapon-crafting', 'Weapon crafting, 21 Dec'), BONES, ORBS, STAFF],
   },
 ];
 

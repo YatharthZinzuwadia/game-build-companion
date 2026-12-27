@@ -7,7 +7,8 @@ import { MONK } from './monk.ts';
 import { MONK_BLADES } from './monk-wb.ts';
 import { RANGER } from './ranger.ts';
 import { SHADOW } from './shadow.ts';
+import { SORCERESS } from './sorceress.ts';
 import { WITCH } from './witch.ts';
 import { WARRIOR } from './warrior.ts';
 
-export const ITEM_PLANS: Record<string, ItemPlan[]> = { duel: DUEL, monk: MONK, 'monk-wb': MONK_BLADES, druid: DRUID, ranger: RANGER, mercenary: MERCENARY, shadow: SHADOW, warrior: WARRIOR, witch: WITCH };
+export const ITEM_PLANS: Record<string, ItemPlan[]> = { duel: DUEL, monk: MONK, 'monk-wb': MONK_BLADES, druid: DRUID, ranger: RANGER, mercenary: MERCENARY, shadow: SHADOW, warrior: WARRIOR, witch: WITCH, sorceress: SORCERESS };

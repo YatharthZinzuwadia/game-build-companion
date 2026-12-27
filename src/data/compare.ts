@@ -17,6 +17,8 @@ const BLADES: Source = ['https://rankedboost.com/path-of-exile-2/builds/whirling
 const DECAY: Source = ['https://conquestcapped.com/guides/path-of-exile-2/acolyte-of-decay-build/', 'Acolyte of Decay guide, 15 Dec'];
 const GAS_ARROW: Source = ['https://conquestcapped.com/guides/path-of-exile-2/gas-arrow-infiltrator-build/', 'Shadow guide, 16 Dec'];
 const SPECTRES: Source = ['https://conquestcapped.com/guides/path-of-exile-2/minion-infernalist-build/', 'Minion Infernalist guide, 16 Dec'];
+const SPARK_COMET: Source = ['https://ninthskygames.com/en/poe2/guides/spark-comet-stormweaver', 'Spark Comet, 22 Dec'];
+const SPARK_COST: Source = ['https://kami-labs.fr/en/path-of-exile-2/builds-path-of-exile-2/build-magicienne-spark-comet-stormweaver-saison-1-0/', 'Kami Labs, 25 Dec'];
 const SUNDER_TITAN: Source = ['https://conquestcapped.com/guides/path-of-exile-2/sunder-titan-build/', 'Titan guide, 16 Dec'];
 const SUNDER_START: Source = ['https://www.poe-vault.com/poe2/druid/shaman/spell-totems-leveling-guide', 'Druid guide, 17 Dec'];
 const SUNDER: Source = ['https://www.arpgcentral.com/poeguy-path-of-exile-2-ancestral-warrior-totem-shaman/', 'Write-up of the build, 23 Dec'];
@@ -140,6 +142,18 @@ export const COMPARE: Record<string, Compared> = {
       cheap: ['About 74 Exalted', SPECTRES],
       costly: ['About 33 Divine', SPECTRES],
       patch: ['Demon Magus casts while moving and follows you', PATCH_NOTES],
+    },
+  },
+  sorceress: {
+    facts: {
+      tier: ['B', PACESTAT],
+      maxroll: ['B, as Comet or Snap Stormweaver', ['https://metaroad.gg/poe2/meta/poe2-1-0-league-starter-tier-list', 'Tier lists compared, 26 Dec']],
+      difficulty: ['Medium', PACESTAT],
+      start: ['Level 75. Ember Fusillade from 14', SPARK_COMET],
+      unique: ['Call of the Brotherhood, from 75', ['https://exilesbase.com/poe2/build/spark-comet-stormweaver-endgame-n9bW7KhQ7d', 'Endgame planner']],
+      cheap: ['About 4 Divine for the staff, 1 Chaos for the ring', SPARK_COST],
+      costly: ['About 42 Divine for staff, amulet and anoint', SPARK_COST],
+      patch: ['Shaper of Storms and Shaper of Winter became one passive', ['https://exilesbase.com/poe2/patch-notes/1.0.1', 'Patch notes, 23 Dec']],
     },
   },
   warrior: {
