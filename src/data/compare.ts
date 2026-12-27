@@ -17,6 +17,7 @@ const BLADES: Source = ['https://rankedboost.com/path-of-exile-2/builds/whirling
 const DECAY: Source = ['https://conquestcapped.com/guides/path-of-exile-2/acolyte-of-decay-build/', 'Acolyte of Decay guide, 15 Dec'];
 const GAS_ARROW: Source = ['https://conquestcapped.com/guides/path-of-exile-2/gas-arrow-infiltrator-build/', 'Shadow guide, 16 Dec'];
 const SPECTRES: Source = ['https://conquestcapped.com/guides/path-of-exile-2/minion-infernalist-build/', 'Minion Infernalist guide, 16 Dec'];
+const TAMED_BEAST: Source = ['https://rankedboost.com/path-of-exile-2/builds/tame-beast-spirit-walker/', 'Tame Beast guide, 21 Dec'];
 const SPARK_COMET: Source = ['https://ninthskygames.com/en/poe2/guides/spark-comet-stormweaver', 'Spark Comet, 22 Dec'];
 const SPARK_COST: Source = ['https://kami-labs.fr/en/path-of-exile-2/builds-path-of-exile-2/build-magicienne-spark-comet-stormweaver-saison-1-0/', 'Kami Labs, 25 Dec'];
 const SUNDER_TITAN: Source = ['https://conquestcapped.com/guides/path-of-exile-2/sunder-titan-build/', 'Titan guide, 16 Dec'];
@@ -143,6 +144,19 @@ export const COMPARE: Record<string, Compared> = {
       costly: ['About 33 Divine', SPECTRES],
       patch: ['Demon Magus casts while moving and follows you', PATCH_NOTES],
     },
+  },
+  huntress: {
+    facts: {
+      tier: ['A, for a tamed-ape Spirit Walker', PACESTAT],
+      maxroll: ['S, for a Spirit Walker minion army', KAMI],
+      difficulty: ['Medium', PACESTAT],
+      start: ['Level 40. Grenades, then a bear before that', TAMED_BEAST],
+      unique: ['None', TAMED_BEAST],
+      high: ['70% with Zekoa, 36% with Silverfist', RAIDRELAY],
+      patch: ['Only a Wolf Pack bug fix', PATCH_NOTES],
+    },
+    // Counted a day earlier than the others; no count of all Spirit Walkers was found.
+    ladder: { build: ['Spirit Walkers with a tamed Zekoa (24 Dec)', 1863], url: RAIDRELAY[0] },
   },
   sorceress: {
     facts: {

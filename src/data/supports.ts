@@ -24,5 +24,5 @@ export const SUP: Record<string, number> = {
   'Minion Pact I':1,'Last Gasp':1,'Sacrificial Lamb I':1,'Elemental Army':1,'Meat Shield I':1,'Meat Shield II':3,'Armour Demolisher I':1,'Armour Demolisher II':3,
   'Loyalty':2,'Muster':3,'Feeding Frenzy I':3,'Feeding Frenzy II':4,'Minion Mastery':5,'Hulking Minions':4,'Multishot II':2,'Impale':4,
   'Chain III':5,'Excision':3,'Living Lightning II':4,'Deadly Herald':3,'Ritualistic Curse':3,'Ricochet II':4,'Execute III':5,"Dominus' Grasp":0,
-  'Compressed Duration I':1,'Compressed Duration II':3,'Rising Tempest':2,'Focused Curse':2,'Expanse':1,'Efficiency I':1,'Harmonic Remnants I':2,'Clarity I':1,'Arcane Surge':1,'Spell Cascade':1,"Vilenta's Propulsion":0,"Uhtred's Augury":0,
+  'Minion Splash I':2,'Minion Splash II':5,'Danse Macabre':2,'Mark for Death II':4,'Compressed Duration I':1,'Compressed Duration II':3,'Rising Tempest':2,'Focused Curse':2,'Expanse':1,'Efficiency I':1,'Harmonic Remnants I':2,'Clarity I':1,'Arcane Surge':1,'Spell Cascade':1,"Vilenta's Propulsion":0,"Uhtred's Augury":0,
 };

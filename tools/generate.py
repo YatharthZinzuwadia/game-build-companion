@@ -40,6 +40,8 @@ BUILDS = {
               'attributes': ['witch.campaign-attributes'], 'attribute_changes': {1: 'witch.maps-attributes'}, 'class_options': True},
     'sorceress': {'class': 'Sorceress', 'ascendancy': 'Stormweaver', 'stages': ['sorceress.campaign', 'sorceress.spark'], 'stage_levels': {1: 75},
                   'attributes': ['sorceress.attributes'], 'class_options': True, 'fill': True},
+    'huntress': {'class': 'Huntress', 'ascendancy': 'Spirit Walker', 'stages': ['huntress.bow', 'huntress.beast'], 'stage_levels': {1: 22},
+                 'attributes': ['huntress.bow-attributes'], 'attribute_changes': {1: 'huntress.beast-attributes'}, 'class_options': True},
     'warrior': {'class': 'Warrior', 'ascendancy': 'Titan', 'stages': ['warrior.tree'], 'stage_levels': {}, 'attributes': ['warrior.attributes'], 'class_options': False},
 }
 

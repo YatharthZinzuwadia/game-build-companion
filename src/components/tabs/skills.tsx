@@ -38,16 +38,17 @@ function AttributeNeeds({ stage }: { stage: Stage }) {
   );
 }
 
-function Supports({ names, inside = [] }: { names: string[]; inside?: string | string[] }) {
+/** byLevel: Ascendancy skills get their sockets with your level, not from orbs. */
+function Supports({ names, inside = [], byLevel }: { names: string[]; inside?: string | string[]; byLevel: boolean }) {
   // Skill gems go in front of the supports.
   const skills = [inside].flat();
   return (
     <ol className="sockets">
       {[...skills, ...names].map((name, i) => (
         <li key={name}>
-          <span className={`pip ${i > 1 ? 'paid' : ''}`} title={ORBS[i] ? `Needs a ${ORBS[i]} Jeweller Orb` : 'Free socket'}>{i + 1}</span>
+          <span className={`pip ${i > 1 ? 'paid' : ''}`} title={byLevel ? 'Opens with your level' : ORBS[i] ? `Needs a ${ORBS[i]} Jeweller Orb` : 'Free socket'}>{i + 1}</span>
           <span><Preview name={name} /></span>
-          <span className="tier">{skills.includes(name) ? 'Skill gem' : SUP[name] ? `Uncut support ${SUP[name]}` : 'Lineage drop'}{ORBS[i] && <> · <Preview name={`${ORBS[i]} Jeweller's Orb`}>{`${ORBS[i]} orb`}</Preview></>}</span>
+          <span className="tier">{skills.includes(name) ? 'Skill gem' : SUP[name] ? `Uncut support ${SUP[name]}` : 'Lineage drop'}{byLevel && i > 1 && ' · opens with your level'}{!byLevel && ORBS[i] && <> · <Preview name={`${ORBS[i]} Jeweller's Orb`}>{`${ORBS[i]} orb`}</Preview></>}</span>
         </li>
       ))}
     </ol>
@@ -78,7 +79,7 @@ export function SkillsTab() {
               </div>
               <p className="what">{skill.what}{tip && <b> <Named>{tip}</Named></b>}</p>
               <WhereFor name={s} />
-              {sup.length > 0 && <Supports names={sup} inside={inside} />}
+              {sup.length > 0 && <Supports names={sup} inside={inside} byLevel={skill.role === 'Ascendancy'} />}
             </article>
           );
         })}

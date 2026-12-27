@@ -3,9 +3,9 @@
 Live at https://game-build-companion.vercel.app (Vercel builds every push to main). Repository: `YatharthZinzuwadia/game-build-companion`.
 
 A web app that shows a Path of Exile 2 player what to do at their current level.
-It has pages for all classes and ascendancies, and full guides for ten builds so far:
+It has pages for all classes and ascendancies, and full guides for eleven builds, at least one per class:
 Duelist (Eviscerate, Master at Arms), Monk (Poisonburst Arrow and Whirling Blades, both Acolyte of Chayula),
-Druid (Sunder Totem, Shaman), Ranger (Ice Shot, Deadeye), Mercenary (Incendiary Shot, Gemling Legionnaire), Shadow (Gas Arrow, Infiltrator), Warrior (Sunder, Titan), Witch (Spectre Minions, Infernalist) and Sorceress (Spark Comet, Stormweaver). More classes and builds follow gradually.
+Druid (Sunder Totem, Shaman), Ranger (Ice Shot, Deadeye), Mercenary (Incendiary Shot, Gemling Legionnaire), Shadow (Gas Arrow, Infiltrator), Warrior (Sunder, Titan), Witch (Spectre Minions, Infernalist), Sorceress (Spark Comet, Stormweaver) and Huntress (Tamed Beast, Spirit Walker).
 Data is for patch 1.0.1, checked 25 Dec 2026.
 
 The owner is new to the game and plays on weekends. Build priorities: power first, beginner-friendly second, looks third.
