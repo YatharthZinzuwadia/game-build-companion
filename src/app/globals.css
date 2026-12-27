@@ -67,6 +67,7 @@ h1{font-size:32px;line-height:1.15} h2{font-size:26px} h3,.card h2{font-size:19p
 /* Page layout and cards */
 main,main.wrap{padding-top:14px;padding-bottom:30px;min-height:60vh}
 footer{padding-bottom:24px;font-size:13px}
+.credit{margin:0 0 6px;color:var(--text)}
 .grid{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));align-items:start}
 .card{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:14px;min-width:0}
 .card>header{display:flex;justify-content:space-between;align-items:baseline;gap:10px;margin-bottom:10px}

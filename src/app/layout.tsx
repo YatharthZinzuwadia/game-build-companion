@@ -6,7 +6,7 @@ import type { ReactNode } from 'react';
 import { PreviewProvider } from '@/components/preview';
 import { Restored, SaveState } from '@/components/save-state';
 import { STORAGE_KEY } from '@/lib/progress';
-import { CHECKED, LEAGUE, PATCH, SITE_NAME, SITE_URL } from '@/lib/site';
+import { AUTHOR, CHECKED, LEAGUE, PATCH, SITE_NAME, SITE_URL, SOURCE_CODE } from '@/lib/site';
 import logo from './icon.svg';
 import './globals.css';
 
@@ -17,6 +17,8 @@ export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
   title: { default: `${SITE_NAME}: step-by-step Path of Exile 2 guides`, template: `%s | ${SITE_NAME}` },
   description: 'Step-by-step Path of Exile 2 build guides: what to do at your level, passive tree order, gems, gear and a campaign checklist.',
+  authors: [{ name: AUTHOR.name, url: AUTHOR.url }],
+  creator: `${AUTHOR.name} (${AUTHOR.alias})`,
   openGraph: { siteName: SITE_NAME, type: 'website' },
 };
 export const viewport: Viewport = { themeColor: '#0c0e12', colorScheme: 'dark' };
@@ -41,6 +43,7 @@ export default function RootLayout({ children }: { children: ReactNode }) {
         </nav>
         <PreviewProvider>{children}</PreviewProvider>
         <footer className="wrap muted">
+          <p className="credit">Made by <a href={AUTHOR.url} target="_blank" rel="author noopener">{AUTHOR.name} ({AUTHOR.alias})</a> · <a href={SOURCE_CODE} target="_blank" rel="noopener">Source code on GitHub</a></p>
           Patch {PATCH} · {LEAGUE} · checked {CHECKED} · <SaveState /> · This product isn’t affiliated with or endorsed by Grinding Gear Games in any way.
         </footer>
         <Restored />

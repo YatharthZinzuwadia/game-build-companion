@@ -1,5 +1,7 @@
 # PoE2 build companion
 
+Live at https://game-build-companion.vercel.app (Vercel builds every push to main). Repository: `YatharthZinzuwadia/game-build-companion`.
+
 A web app that shows a Path of Exile 2 player what to do at their current level.
 It has pages for all classes and ascendancies, and full guides for four builds so far:
 Duelist (Eviscerate, Master at Arms), Monk (Poisonburst Arrow, Acolyte of Chayula),
@@ -36,7 +38,7 @@ Local imports in files that `tools/` or `tests/` load need the `.ts` ending, bec
 - Check layout changes at 400px wide: no horizontal scrolling.
 - Comment new functions and non-obvious lines, briefly.
 - Keep on-screen text short. Don't add long guides or extra documents.
-- Work on a branch with small commits. Ask before pushing to main or adding a dependency.
+- Small commits, pushed to main once the checks pass (the owner approved this). Ask before adding a dependency.
 
 ## Read when needed
 - `docs/data-format.md`: before editing data or adding a build

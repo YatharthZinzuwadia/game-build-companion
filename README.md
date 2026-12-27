@@ -1,5 +1,7 @@
 # PoE2 build companion
 
+By [Yatharth Zinzuwadia (yoKi)](https://github.com/YatharthZinzuwadia). Live at https://game-build-companion.vercel.app
+
 Step-by-step Path of Exile 2 guides: pick a build, set your level, see what to do next.
 Next.js, with every page pre-built. Needs Node 22.18 or newer.
 
