@@ -4,6 +4,7 @@ import type { Advice, Source } from '../lib/types.ts';
 
 const cc = (page: string, name: string): Source => [`https://conquestcapped.com/guides/path-of-exile-2/${page}/`, name];
 const CRAFT: Source = ['https://maxroll.gg/poe2/resources/how-to-craft-in-path-of-exile-2', 'Crafting guide, 11 Dec'];
+const FORGE: Source = ['https://www.gamesteed.org/guide/path-of-exile-2-forgemasters-bench-guide', 'Forgemaster’s Bench, 22 Dec'];
 const BENCH: Source = ['https://maxroll.gg/poe2/resources/reforging-bench-guide', 'Bench guide, 11 Dec'];
 const SALVAGE: Source = ['https://games.gg/path-of-exile-2/guides/path-of-exile-2-salvage-bench-how-to-salvage-and-disenchant-items/', 'Salvage guide, 23 Dec'];
 const JEWEL_GUIDE = cc('best-jewels', 'Jewel guide, 17 Dec');
@@ -46,7 +47,7 @@ export const jewelOrders = (keep?: { colour: string; sockets: number }): Advice[
     ? { what: `Blue or yellow ${keep.colour}, with a line above`, act: 'Keep', text: `Your best ${keep.sockets === 1 ? 'one' : keep.sockets}, in your stash until the socket opens. Two of the lines beat one.`, source: JEWEL_GUIDE }
     : { what: 'Blue or yellow Ruby or Emerald, with a line your build wants', act: 'Keep', text: 'As many as your build has sockets, in your stash until they open. The lines are in the table below.', source: JEWEL_GUIDE },
   ...(keep ? [{ what: 'Blue or yellow Ruby or Emerald, with a line your other character wants', act: 'Keep', text: 'All your characters share the stash. The Crafting page lists the lines for every build.', source: JEWEL_GUIDE }] : []),
-  { what: 'Any other blue or yellow Ruby or Emerald', act: 'Reforge', text: 'Three of one colour and rarity at a time, into a new one. The bench opens in Act 3. Stash them until then.', source: BENCH },
+  { what: 'Any other blue or yellow Ruby or Emerald', act: 'Combine', text: 'Three of one colour and rarity at a time, into a new one. The Forgemaster’s Bench opens in Act 3. Stash them until then.', source: BENCH },
   { what: 'Blue or yellow Sapphire', act: 'Disenchant', text: 'All of them. No build here uses one. Blue gives a Transmutation Shard, yellow a Regal Shard.', source: SALVAGE },
   { what: 'Diamond', act: 'Keep', text: 'If it has a line your build wants. It fits like any other jewel. No such line? Disenchant it.', source: pob('ModJewel.lua') },
 ];
@@ -66,10 +67,10 @@ export const JEWEL_JOBS: { name: string; steps: string[]; sources: Source[] }[] 
     sources: [CRAFT, JEWEL_GUIDE],
   },
   {
-    name: 'Reforge three jewels into one',
+    name: 'Combine three jewels into one',
     steps: [
       'Unlock the bench in Act 3: find The Molten Vault in The Drowned City, kill Mektul and bring the Hammer of Kamasa to Oswald.',
-      'Open the Reforging Bench in a town or in your hideout.',
+      'Open the Forgemaster’s Bench. Varric’s Reforging Bench is a different one.',
       'Put in three jewels of one colour and one rarity: three blue Rubies, or three yellow Emeralds.',
       'You get one new jewel of that colour and rarity. The three are gone for good.',
       'Have The Hooded One identify it, for free. Then follow the orders for jewels again.',
@@ -87,4 +88,104 @@ export const NAMESAKES: Advice[] = [
   { what: '“Ruby”, “Emerald”, “Sapphire”', act: 'Jewel', text: 'It goes in a jewel socket on the passive tree.', source: JEWEL_GUIDE },
   { what: '“Ruby Ring”, “Sapphire Ring”', act: 'Ring', text: '20 to 30% fire or cold resistance. Keep your best one of each for bosses of that kind, and wear it while that resistance is your lowest. Other blue and yellow ones: sell to Renly in Act 1, disenchant later. White: sell.', source: pob('Bases/ring.lua') },
   { what: '“Ruby Charm”, “Sapphire Charm”', act: 'Charm', text: 'It goes on your belt and gives 25% fire or cold resistance for 4 seconds when that damage hits you. Keep one of each for bosses. Sell the rest. The Druid wears none.', source: pob('Bases/flask.lua') },
+];
+
+// Gear: where spare items go, and how to make a weapon.
+const LEVELING: Source = ['https://maxroll.gg/poe2/getting-started/comprehensive-league-start-leveling-guide', 'Leveling guide, 11 Dec'];
+const CAMPAIGN: Source = ['https://maxroll.gg/poe2/getting-started/path-of-exile-2-campaign-guide', 'Campaign guide, 12 Dec'];
+const WEAPONS = cc('best-leveling-weapons', 'Leveling weapons, 17 Dec');
+const ORBS = cc('crafting', 'Orb guide, 13 Dec');
+const BONES = cc('abyssal-bones', 'Bone guide, 12 Dec');
+const EXCHANGE = cc('poe-2-currency-trading', 'Trading guide, 13 Dec');
+const SELL: Source = ['https://allthings.how/path-of-exile-2-how-to-sell-items/', 'Selling guide, 22 Dec'];
+const SALVAGE_HOW: Source = ['https://allthings.how/path-of-exile-2-salvage-bench/', 'Salvage steps, 22 Dec'];
+const VARRIC: Source = ['https://allthings.how/path-of-exile-2-reforging-bench/', 'Reforging steps, 27 Dec'];
+const MARKS: Source = ['https://opiest.com/guides/poe-2-reforging-forgemarks-bloodvials-guide/', 'Forgemark guide, 18 Dec'];
+const RUNES: Source = ['https://gameshorizon.com/guides/can-you-unsocket-runes-in-path-of-exile-2-1-0-answered/', 'Rune answer, 24 Dec'];
+
+/** What to do with a spare item, whatever the build. The first row that fits counts. */
+export const SPARE_ORDERS: Advice[] = [
+  { what: 'A unique one of your builds uses', act: 'Keep', text: 'The list is on your Loot tab.', source: LEVELING },
+  { what: 'Rubies, Emeralds and Sapphires', act: 'Jewels', text: 'They have their own list at the end of this page.', source: JEWEL_GUIDE },
+  { what: 'Gear with a socket or quality', act: 'Salvage', text: 'Each socket gives an Artificer’s Shard. Quality gives Whetstones or Armourer’s Scraps.', source: SALVAGE },
+  { what: 'Any other unique', act: 'Disenchant', text: 'It gives a Chance Shard.', source: SALVAGE },
+  { what: 'Blue or yellow gear in Act 1', act: 'Sell', text: 'To Renly. You need the gold.', source: LEVELING },
+  { what: 'Yellow gear from Act 2', act: 'Disenchant', text: 'It gives a Regal Shard, or two when it has 6 modifiers.', source: LEVELING },
+  { what: 'Blue gear from Act 2', act: 'Disenchant', text: 'It gives a Transmutation Shard. More Transmutation Orbs than you use? Sell blue gear for gold instead.', source: LEVELING },
+  { what: 'White gear', act: 'Leave', text: 'On the ground, unless you will craft on it today.', source: LEVELING },
+  { what: 'Runes', act: 'Keep', text: 'From Act 3, three of one kind make the next better one.', source: FORGE },
+  { what: 'Uncut support gems, and cut gems you stopped using', act: 'Keep', text: 'For the whole campaign.', source: LEVELING },
+  { what: 'Exalted Orbs', act: 'Keep', text: 'You buy with them. Don’t craft with them in the campaign.', source: LEVELING },
+  { what: 'Sanguar Resin, Thread and Oil', act: 'Use', text: 'Now, on the yellow gear you wear. They only work up to item level 35.', source: MARKS },
+  { what: 'Every other Forgemark, and Bloodvials', act: 'Sell', text: 'From Act 4, at the Currency Exchange. They swap a modifier for a random one.', source: MARKS },
+  { what: 'Essences you have no step for', act: 'Sell', text: 'From Act 4, at the Currency Exchange.', source: EXCHANGE },
+  { what: 'Djinn Barya and Inscribed Ultimatum', act: 'Keep', text: 'They open your next Ascendancy trial.', source: CAMPAIGN },
+  { what: 'Old flasks, and a second charm of one kind', act: 'Sell', text: 'To any vendor.', source: LEVELING },
+];
+
+/** A place where items turn into something else. */
+export type Place = { name: string; gives: string; lost: string; steps: string[]; sources: Source[] };
+export const PLACES: Place[] = [
+  {
+    name: 'Sell to a vendor', gives: 'Gold.', lost: 'Nothing yet: the Buyback tab returns it for the same price.',
+    steps: ['Talk to any vendor in town and pick “Buy or Sell items”.', 'Ctrl-click the item. It sells at once, without asking.'], sources: [SELL],
+  },
+  {
+    name: 'Disenchant', gives: 'Orb shards. Ten make one orb.', lost: 'The item.',
+    steps: ['Talk to Una (Act 1), Zarka (2 and 6), Servi (3), Rog (4), Elwynian (5) or Doryani (maps).', 'Pick “Disenchant Items”.', 'Ctrl-click the item and press Accept. White items don’t go in.'], sources: [CAMPAIGN, SELL, SALVAGE],
+  },
+  {
+    name: 'Salvage Bench', gives: 'An Artificer’s Shard per socket, and Whetstones or Scraps for quality.', lost: 'The item. Count a rune inside it as lost too: no source says you get it back.',
+    steps: ['Unlock it in Act 1: take Finding the Forge from Renly and bring back Renly’s Smithing Tools from Ogham Village.', 'Open the bench, click the hammer, then the item. It doesn’t ask first.', 'Items without a socket or quality are greyed out. Disenchant those.'], sources: [SALVAGE_HOW, SALVAGE],
+  },
+  {
+    name: 'Forgemaster’s Bench, from Act 3', gives: 'One new item for three.', lost: 'All three.',
+    steps: ['Unlock it: kill Mektul in The Molten Vault (The Drowned City) and bring the Hammer of Kamasa to Oswald.', 'Put in three of the same base and colour. None may be corrupted.', 'Use it for spare jewels and runes. In maps also for spare charms, flasks, relics and Waystones.', 'Don’t use it on campaign gear: disenchanting gives you shards.'], sources: [FORGE, BENCH],
+  },
+  {
+    name: 'Reforging Bench, at Varric', gives: 'A better modifier on gear you wear.', lost: 'Your one reforge on that item.',
+    steps: ['Unlock it in Act 1: finish Varric’s quest Forged in Blood.', 'Take the yellow item off. Right-click the metal, then left-click the item and pick the modifier.', 'Resin goes on a weapon or quiver, Thread on armour or a belt, Oil on a ring or amulet.', 'Put on every metal you have for it first: each item can be reforged only once.', 'Put the item in the bench and press Reforge. It costs no gold.'], sources: [VARRIC, MARKS],
+  },
+  {
+    name: 'Currency Exchange, from Act 4', gives: 'Exalted Orbs, or anything else you ask for.', lost: 'A gold fee.',
+    steps: ['Go to Ange in Act 4, and to Alva in maps.', 'Sell orbs, essences, runes, uncut gems and metals. It doesn’t take gear or jewels.', 'Don’t sell gear to players: listing needs a paid stash tab.'], sources: [EXCHANGE],
+  },
+];
+
+/** How to make a weapon, by level. `own` replaces the steps for a build that does something else. */
+export type Craft = { from: number; to: number; name: string; steps: string[]; own?: Record<string, string[]>; sources: Source[] };
+const ESSENCE = 'Both lines good? Use a Lesser Essence of Abrasion, or of Sorcery on a caster staff. No essence? Use a Regal Orb.';
+export const CRAFTS: Craft[] = [
+  {
+    from: 1, to: 15, name: 'Level 1 to 15',
+    steps: ['Buy a blue weapon with a damage line from Renly, on the newest base you can wear.', 'None for sale? Use an Orb of Transmutation on a white one.', 'Use an Orb of Augmentation.', ESSENCE, 'Found an Orb of Alchemy and your weapon isn’t yellow yet? Use it on a white one of your newest base.', 'Not on a caster staff: use Artificer’s Orbs until it has 2 sockets, and put Lesser Iron Runes in.'],
+    sources: [LEVELING, WEAPONS],
+  },
+  {
+    from: 16, to: 31, name: 'Level 16 to 31',
+    steps: ['Buy a blue weapon of your new base with a damage line from Shambrin. None there? Use Transmutation Orbs on white ones until one has it.', 'Use an Orb of Augmentation.', ESSENCE, 'Give it 2 sockets with Artificer’s Orbs, and put Iron Runes in.', 'Hold Alt to compare. Change only when the new one shows more damage.', 'Salvage the old one: it has sockets.'],
+    sources: [WEAPONS, LEVELING],
+  },
+  {
+    from: 32, to: 44, name: 'Level 32 to 44',
+    steps: ['Take your next base and follow the same steps: a damage line, Augmentation, essence, sockets, runes.', 'Use normal essences now. The Lesser ones have become too weak.', 'Use Blacksmith’s Whetstones up to 20% quality.'],
+    own: { duel: ['Up to level 40: craft your next sword the same way, with normal essences.', 'Use Blacksmith’s Whetstones up to 20% quality.', 'Level 41: buy two Greentusks. You don’t craft those.'] },
+    sources: [WEAPONS, ORBS],
+  },
+  {
+    from: 45, to: 64, name: 'Level 45 to 64',
+    steps: ['Take your next base and follow the same steps.', 'From Act 5 use Greater Orbs of Transmutation and Augmentation: they give stronger modifiers.', 'Before your first map: use a Gnawed Jawbone on a yellow weapon with a free modifier slot, then reveal it at the Well of Souls.'],
+    sources: [ORBS, BONES],
+  },
+  {
+    from: 65, to: 100, name: 'Level 65 and up',
+    steps: ['Buy a blue weapon of your final base with a high damage line.', 'Use an Orb of Augmentation. Both lines good? Use a Regal Orb.', 'Use a Preserved Jawbone while it has a free modifier slot.', 'Use Whetstones up to 20% quality, then add sockets and the runes from your base list.', 'Don’t use Exalted Orbs on it: buy a better weapon with them.'],
+    sources: [cc('weapon-crafting', 'Weapon crafting, 21 Dec'), BONES, ORBS],
+  },
+];
+
+export const LOST: Advice[] = [
+  { what: 'A new rune in a filled socket', text: 'It destroys the old rune.', source: RUNES },
+  { what: 'Orb of Alchemy on a blue item', text: 'It throws away the modifiers the item had.', source: ORBS },
+  { what: 'Vaal Orb', text: 'The item can never be changed again.', source: ORBS },
 ];

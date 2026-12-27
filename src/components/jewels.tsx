@@ -1,11 +1,11 @@
 'use client';
-// Jewels: which ones a build wants, when its sockets open, and what to do with the rest.
+// Crafting on the Loot tab: the weapon for this level, and jewels: which ones a build wants, when its sockets open, and what to do with the rest.
 import Link from 'next/link';
-import { JEWEL_BASIS, JEWEL_JOBS, JEWEL_NEVER, JEWEL_NOTE, jewelOrders, JEWELS } from '@/data/crafting';
+import { CRAFTS, JEWEL_BASIS, JEWEL_JOBS, JEWEL_NEVER, JEWEL_NOTE, jewelOrders, JEWELS } from '@/data/crafting';
 import { joined, socketLevels } from '@/lib/passives';
 import { useBuild } from './build-context';
 import { Named } from './preview';
-import { HowTo, SourceLine } from './ui';
+import { HowTo, SourceLine, Steps } from './ui';
 import { AdviceList } from './where';
 
 /** The step-by-step jobs, closed so that the orders stay easy to scan. */
@@ -34,6 +34,20 @@ export function JewelCard() {
       <AdviceList rows={[...jewelOrders({ colour: plan.colour, sockets: sockets.length || 1 }), ...JEWEL_NEVER]} />
       <JewelJobs />
       <p className="small muted after">{JEWEL_BASIS}</p>
+    </div>
+  );
+}
+
+/** How to make a weapon at the character's level. */
+export function CraftCard() {
+  const { build, level } = useBuild();
+  const craft = CRAFTS.find(({ from, to }) => level >= from && level <= to)!;
+  return (
+    <div className="card">
+      <header><h2>Craft your weapon · level {craft.from} to {craft.to}</h2><Link href="/crafting#weapon">Every level</Link></header>
+      <p className="muted">The base for your level is in the base list on this tab.</p>
+      <Steps steps={craft.own?.[build.id] ?? craft.steps} />
+      <SourceLine sources={craft.sources} />
     </div>
   );
 }

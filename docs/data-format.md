@@ -26,7 +26,7 @@ Types are in `src/lib/types.ts`. `npm run check` finds most mistakes.
 - `how.ts`: `HOW`, the steps for each checklist item and free gem (by saved id), and `THINGS`, quest items that open a card wherever a text names them. Areas and people get their cards by themselves (`src/lib/things.ts`)
 - `area-notes.ts`: how to cross each area, and which monsters can be blue or yellow there
 - `found/<id>.ts`: the Found it tab: per build, one `ItemPlan` for every kind of weapon, off-hand and armour in `items.json`, with a single order and the gems for it. `npm run check` tests that each gem works with the weapon. Rerun `tools/previews.py` after adding a gem
-- `crafting.ts`: orders for jewels (`JEWELS` has the wanted lines per build; `npm run check` asks for them), shown on `/crafting` and the Loot tab
+- `crafting.ts`: spare items, benches, weapon crafting by level, and orders for jewels (`JEWELS` has the wanted lines per build; `npm run check` asks for them), shown on `/crafting` and the Loot tab
 - `farming.ts`: per act and map phase, one order and the best place for each goal (`FarmPhase`, `Farm`)
 - `activities.ts`: what to do in each area beyond the checklist, free gems and bosses: secrets, side areas, named enemies, chests; which areas connect, and the endgame pages (`ENDGAME_AREAS`). Fields are in `types.ts` (`Activity`). Ids (`x-<act>-<name>`) are saved ticks; an entry with the id of a checklist item, gem or boss replaces it. Leave `repeat` and `reward` out when no source says, and set `unsure` when no 1.0 source confirms it
 - `classes.ts`: one-line play styles and their source

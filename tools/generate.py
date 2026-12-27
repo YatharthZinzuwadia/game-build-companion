@@ -31,6 +31,7 @@ BUILDS = {
               'attribute_changes': {1: 'druid.swap-attributes', 2: 'druid.map-attributes', 3: 'druid.max-attributes'}, 'class_options': True},
     'ranger': {'class': 'Ranger', 'ascendancy': 'Deadeye', 'stages': ['ranger.campaign', 'ranger.final'], 'stage_levels': {1: 75},
                'attributes': ['ranger.attributes'], 'attribute_changes': {1: 'ranger.final-attributes'}, 'class_options': True, 'fill': True},
+    'warrior': {'class': 'Warrior', 'ascendancy': 'Titan', 'stages': ['warrior.tree'], 'stage_levels': {}, 'attributes': ['warrior.attributes'], 'class_options': False},
 }
 
 # Campaign weapon set points: (character level reached, total earned by then). Estimated from quest order.
