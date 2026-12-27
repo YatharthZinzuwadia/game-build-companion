@@ -1,14 +1,11 @@
 // Ranger: what to do with spares, orbs, gems and quest rewards. Our own call for this build, from its gems and gear, unless a guide is named.
 import type { BuildExtras, Source } from '../../lib/types.ts';
-import { LEVELING, NPCS, OLROTH, PICK_OLROTH, POB, SKILLS, anoint, goldRows, stones } from './shared.ts';
+import { LEVELING, NPCS, OLROTH, PICK_OLROTH, POB, SKILLS, anoint, goldRows, orb, skill, spirit, stones } from './shared.ts';
 
 const GUIDE: Source = ['https://conquestcapped.com/guides/path-of-exile-2/ice-shot-deadeye-build/', 'Ranger guide, 15 Dec'];
 const START: Source = ['https://conquestcapped.com/guides/path-of-exile-2/ranger-leveling/', 'Ranger leveling, 12 Dec'];
 const PLANNER: Source = ['https://mobalytics.gg/poe-2/builds/ice-shot-deadeye', 'Ranger planner, 20 Dec'];
 
-const skill = (text: string | string[]) => ({ what: 'Uncut Skill Gem', text, source: SKILLS });
-const spirit = (text: string | string[]) => ({ what: 'Uncut Spirit Gem', text, source: SKILLS });
-const orb = (what: string, act: string, text: string, source = SKILLS) => ({ what, act, text, source });
 const gold = goldRows({ what: 'Gold', text: ['Buy a Shortbow at level 5 and a Warden Bow at 11 from Renly.', 'Buy Greater flasks from Una at level 10.', 'Buy boots with movement speed.'], source: START }, 'A better bow.');
 const KEEP = { what: 'Quill Rain, Splinterheart, Doomfletch, Asphyxia’s Wrath, Nascent Hope, The Fall of the Axe, Headhunter', act: 'Keep', text: 'In your stash. Your build uses them.', source: GUIDE };
 

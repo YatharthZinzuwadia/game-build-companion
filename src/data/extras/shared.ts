@@ -12,6 +12,11 @@ const ENDGAME = cc('endgame', 'Endgame guide, 12 Dec');
 export const NPCS: Source = ['https://ninthskygames.com/en/poe2/guides/poe2-npc-guide', 'NPC guide, 18 Dec'];
 const REMNANT_LIST: Source = ['https://wikily.gg/path-of-exile-2/expedition/campaign-remnant-bonus-rewards', 'Remnant bonuses'];
 
+/** One order for uncut skill gems, uncut spirit gems, or an orb. */
+export const skill = (text: string | string[]): Row => ({ what: 'Uncut Skill Gem', text, source: SKILLS });
+export const spirit = (text: string | string[]): Row => ({ what: 'Uncut Spirit Gem', text, source: SKILLS });
+export const orb = (what: string, act: string, text: string, source = SKILLS): Row => ({ what, act, text, source });
+
 /** The runic stones whose order depends on the build, in the order you meet them. */
 const STONES = {
   act1: { tangle: 'The Grim Tangle · Uncut Skill Gem (level 3)', consort: 'Tomb of the Consort · Artificer’s Orb', ramparts: 'The Manor Ramparts · Uncut Skill Gem (level 5)', manor: 'Ogham Manor · Orb of Alchemy' },

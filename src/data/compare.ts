@@ -12,6 +12,7 @@ const EVISCERATE: Source = ['https://conquestcapped.com/guides/path-of-exile-2/e
 const POISONBURST: Source = ['https://conquestcapped.com/guides/path-of-exile-2/poisonburst-chayula-build/', 'Monk guide, 16 Dec'];
 const POISONBURST_START: Source = ['https://poe2source.com/build-guides/poisonburst-arrow-acolyte-of-chayula', 'Monk guide'];
 const ICE_SHOT: Source = ['https://conquestcapped.com/guides/path-of-exile-2/ice-shot-deadeye-build/', 'Ranger guide, 15 Dec'];
+const SUNDER_TITAN: Source = ['https://conquestcapped.com/guides/path-of-exile-2/sunder-titan-build/', 'Titan guide, 16 Dec'];
 const SUNDER_START: Source = ['https://www.poe-vault.com/poe2/druid/shaman/spell-totems-leveling-guide', 'Druid guide, 17 Dec'];
 const SUNDER: Source = ['https://www.arpgcentral.com/poeguy-path-of-exile-2-ancestral-warrior-totem-shaman/', 'Write-up of the build, 23 Dec'];
 
@@ -79,6 +80,21 @@ export const COMPARE: Record<string, Compared> = {
     },
     // Counted a day earlier than the others; no count of all Deadeyes was found.
     ladder: { build: ['Deadeyes playing Ice Shot (24 Dec)', 4975], url: RAIDRELAY[0] },
+  },
+  warrior: {
+    facts: {
+      tier: ['A', PACESTAT],
+      maxroll: ['Sunder not rated. Boneshatter Titan: C', KAMI],
+      difficulty: ['Medium', PACESTAT],
+      start: ['Level 31', SUNDER_TITAN],
+      unique: ['None', ['https://exilesbase.com/poe2/build/slam-titan-leveling-endgame-IgraqlOgZx', 'Warrior planner, 23 Dec']],
+      cheap: ['About 53 Exalted', SUNDER_TITAN],
+      costly: ['About 18 Divine', SUNDER_TITAN],
+      high: ['68%', RAIDRELAY],
+      patch: ['No Sunder change. Forge Hammer’s aftershocks hit harder', PATCH_NOTES],
+    },
+    // Counted a day earlier than the others; no count of all Titans was found.
+    ladder: { build: ['Titans playing Sunder (24 Dec)', 3925], url: RAIDRELAY[0] },
   },
   druid: {
     facts: {

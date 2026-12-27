@@ -17,5 +17,6 @@ export const SUP: Record<string, number> = {
   'Charged Mark':5,'Eternal Mark':3,'Perpetual Charge':1,'Cold Attunement':1,'Lunar Bombardment':2,'Cooldown Recovery I':3,
   'Conceal':1,'Withering Touch':1,'Corrosion':1,'Fork':3,'Maim':2,'Blinding Potency':5,'Astral Projection':3,'Exploit Weakness':2,'Stoicism II':5,
   'Beguiling Shades':3,'Cursed Ground':3,'Heightened Curse':5,
-  "Khatal's Rejuvenation":0,"Arakaali's Lust":0,"Uul-Netol's Embrace":0,"Tacati's Ire":0,"Vorana's Siege":0,'Her Declaration':0
+  "Khatal's Rejuvenation":0,"Arakaali's Lust":0,"Uul-Netol's Embrace":0,"Tacati's Ire":0,"Vorana's Siege":0,'Her Declaration':0,
+  'Window of Opportunity I':1,'Fist of War III':5,'Aftershock I':2,'Aftershock II':4,'Elemental Penetration':2,'Seismic Upheaval':5,'Defy II':5,'Fire Mastery':5,'Close Combat II':5,'Immolate':3,'Fire Exposure':4,'Precision I':1,"Uhtred's Exodus":0,
 };

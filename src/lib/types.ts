@@ -176,7 +176,7 @@ export type Build = {
   rot: Record<string, Record<string, Step[]>>;
   gear: Record<string, { note: string; slots: Record<string, string[]> }>;
   asc: [order: string, where: string, take: string, why: string][];
-  mastery: string;
+  mastery?: string;
   anoint: string;
   uniques: [item: string, base: string, level: number | string, when: string, need: string, cheaper: string][];
   targets: string[];
@@ -262,6 +262,8 @@ export type AllocateStep = { t: 'a'; s: number; lv: number; set: number; k: numb
 export type RefundStep = { t: 'r'; s: number; lv: number; nodes: [node: number, set: number][]; gold: number; /** Kept nodes that switch attribute here. */ change?: [node: number, name: string, stats: string[]][] };
 export type PathData = {
   start: number;
+  /** Strength, Dexterity, Intelligence the class starts with. */
+  base: [number, number, number];
   act: (AllocateStep | RefundStep)[];
   info: Record<string, [name: string, stats: string[]]>;
 };

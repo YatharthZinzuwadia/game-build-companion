@@ -33,6 +33,11 @@ export const JEWELS: Record<string, JewelPlan> = {
     proof: 'Thin evidence: one strong player and one tier page.',
     sources: [['https://www.poebuilds.cc/poe2/build/qDwLWa-AIDo', 'Player, 21 Dec'], ['https://rankedboost.com/path-of-exile-2/builds/ice-shot-deadeye/', 'Build page, 21 Dec']],
   },
+  warrior: {
+    colour: 'Ruby', lines: ['increased Melee Damage', 'increased Armour', 'increased Global Physical Damage'],
+    proof: 'Its planner asks for melee damage and armour. Physical damage is our own addition: your slams are physical.',
+    sources: [['https://exilesbase.com/poe2/build/slam-titan-leveling-endgame-IgraqlOgZx', 'Warrior planner, 23 Dec'], pob('ModJewel.lua')],
+  },
 };
 
 export const JEWEL_NOTE = 'Every good line can roll on a jewel you find at level 1, and lines have no tiers. A good one from Act 1 is still good in maps.';

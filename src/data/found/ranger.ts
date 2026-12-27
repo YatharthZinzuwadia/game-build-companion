@@ -26,7 +26,7 @@ export const RANGER: ItemPlan[] = [
       tryBow('Periphery', 'Use it from level 67, when Ice Shot shows more damage with it.', 'It adds cold, fire and lightning damage. All of it helps to freeze.'),
       noBow('Widowhail', 'The bow itself is too weak.'), noBow('Ironbound', 'It is weaker than a normal bow of its level.'), noBow('Death\'s Harp', 'It fires more arrows, but has no damage of its own, so bosses take too long.'),
       noBow('Windripper', 'It needs 66 Strength.'), noBow('Fairgraves\' Curse', 'It is built for fire damage, and fire doesn’t freeze.'), noBow('Voltaxic Rift', 'It turns lightning into chaos damage.'),
-      noBow('The Flame of Hope', 'It is built for fire. A Shadow uses it.', 'Don’t use it. Stash it for a Shadow, or sell it: it cost about 2.5 Divine Orbs on 16 Dec.'),
+      { ...noBow('The Flame of Hope', 'It is built for fire. A Shadow uses it.', 'Don’t use it. Stash it for a Shadow. It cost about 30 Exalted Orbs on 25 Dec.'), sources: [['https://www.poe2way.com/db/unique/the-flame-of-hope/en', 'Price, 25 Dec'] as Source, DATA] },
     ],
   },
   {

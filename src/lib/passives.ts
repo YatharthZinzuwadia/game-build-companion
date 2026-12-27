@@ -82,3 +82,17 @@ export function focusNode(path: PathData, cursor: number): number {
 
 /** "64" or "58, 77 and 83". */
 export const joined = (list: (string | number)[]) => list.map(String).join(', ').replace(/, ([^,]*)$/, ' and $1');
+
+export const ATTRIBUTES = ['Strength', 'Dexterity', 'Intelligence'] as const;
+
+/** Attributes at a step from the class and passives alone. Points of one weapon set don't count, since the other set lacks them. */
+export function attributesAt(tree: TreeData, path: PathData, cursor: number): number[] {
+  const mods = [...stateAt(path, cursor)].filter(([, set]) => set === 0).flatMap(([node]) => nodeInfo(tree, path, node, cursor)[1]);
+  return ATTRIBUTES.map((name, i) => mods.reduce((sum, mod) => {
+    const [, amount, to] = mod.match(/^\+(\d+) to (.+)$/) ?? [];
+    return to && (to.includes(name) || to.includes('all Attributes')) ? sum + Number(amount) : sum;
+  }, path.base[i]));
+}
+
+/** What socketed supports ask for: 5 of their colour's attribute each, added up over all skills. */
+export const supportNeeds = (colors: (string | undefined)[]): number[] => ['str', 'dex', 'int'].map((color) => 5 * colors.filter((c) => c === color).length);

@@ -455,11 +455,12 @@ def write(name, data):
 write('tree.json', {'n': [[round(keep[k][0]), round(keep[k][1]), kind(k)] for k in ids],
                     'e': [[index_of[e[0]], index_of[e[1]]] + e[2:] for e in edges]})
 for build, conf in BUILDS.items():
+    own = next(c for c in classes if c['name'] == conf['class'])
     choices = {k: v for name in conf['attributes'] for k, v in attrs[name].items()}
     class_name = conf['class'] if conf['class_options'] else None
     choices = add_changes(actions_of[build], choices, {k: attrs[v] for k, v in conf.get('attribute_changes', {}).items()}, class_name)
     info = node_info(actions_of[build], choices, class_name)
-    write(f'paths/{build}.json', {'start': index_of[START[build]], 'act': to_indexes(actions_of[build]), 'info': info})
+    write(f'paths/{build}.json', {'start': index_of[START[build]], 'base': [own['str'], own['dex'], own['int']], 'act': to_indexes(actions_of[build]), 'info': info})
 write('classes.json', classes)
 write('respec.json', RESPEC)
 print('wrote src/data')

@@ -6,7 +6,7 @@ import { druid } from '../src/data/builds/druid.ts';
 import { duel } from '../src/data/builds/duel.ts';
 import { monk } from '../src/data/builds/monk.ts';
 import { buttonLock, isReady, loadoutNow, lockOf, nextUnlock, stageAt } from '../src/lib/guide.ts';
-import { changeText, cursorForLevel, nextAdds, nodeInfo, pointsIn, stateAt } from '../src/lib/passives.ts';
+import { attributesAt, changeText, cursorForLevel, nextAdds, nodeInfo, pointsIn, stateAt, supportNeeds } from '../src/lib/passives.ts';
 import { rowsFor } from '../src/lib/where.ts';
 import type { Advice, PathData, RefundStep, TreeData } from '../src/lib/types.ts';
 
@@ -80,4 +80,11 @@ test('the Druid switches seven attribute points at 52', () => {
   const node = refund.change![0][0];
   assert.equal(nodeInfo(tree, plants, node, at - 1)[0], 'Attribute: Int');
   assert.equal(nodeInfo(tree, plants, node, at)[0], 'Attribute: Str');
+});
+
+test('supports ask for 5 of their attribute each, and passives add to what the class starts with', () => {
+  assert.deepEqual(supportNeeds(['str', 'dex', 'dex', undefined, '']), [5, 10, 0]);
+  const tree = JSON.parse(readFileSync(new URL('../src/data/tree.json', import.meta.url), 'utf8')) as TreeData;
+  assert.deepEqual(attributesAt(tree, path, -1), path.base);
+  assert.ok(attributesAt(tree, path, cursorForLevel(path, 100))[0] > path.base[0] + 50);
 });
