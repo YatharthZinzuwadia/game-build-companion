@@ -8,6 +8,7 @@ import { upTo } from '@/lib/where';
 import type { ActId, Advice } from '@/lib/types';
 import { useBuild } from '../build-context';
 import { Farming } from '../farming';
+import { JewelCard } from '../jewels';
 import { ActAdvice, AdviceList, Vendors } from '../where';
 
 /** One card of orders. Hidden while an act has none. */
@@ -31,6 +32,7 @@ export function LootTab() {
       <div className="stack">
         <Farming act={act} />
         <ActAdvice act={act} />
+        <JewelCard />
         {ready ? <>
           <Rows title="Unlock these" rows={UNLOCKS[act]} />
           <Rows title="Best gear for these levels" rows={BASES[act]} />

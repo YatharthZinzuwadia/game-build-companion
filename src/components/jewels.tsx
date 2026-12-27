@@ -1,0 +1,39 @@
+'use client';
+// Jewels: which ones a build wants, when its sockets open, and what to do with the rest.
+import Link from 'next/link';
+import { JEWEL_BASIS, JEWEL_JOBS, JEWEL_NEVER, JEWEL_NOTE, jewelOrders, JEWELS } from '@/data/crafting';
+import { joined, socketLevels } from '@/lib/passives';
+import { useBuild } from './build-context';
+import { Named } from './preview';
+import { HowTo, SourceLine } from './ui';
+import { AdviceList } from './where';
+
+/** The step-by-step jobs, closed so that the orders stay easy to scan. */
+export function JewelJobs() {
+  return JEWEL_JOBS.map(({ name, steps, sources }) => (
+    <div className="after" key={name}><b>{name}</b><HowTo steps={steps} /><SourceLine sources={sources} /></div>
+  ));
+}
+
+/** The card on a build's Loot tab. */
+export function JewelCard() {
+  const { build, level, passives } = useBuild();
+  const plan = JEWELS[build.id];
+  const sockets = passives && passives !== 'failed' ? socketLevels(passives.tree, passives.path) : [];
+  const next = sockets.find((at) => at > level);
+  return (
+    <div className="card">
+      <header><h2>Jewels</h2><Link href="/crafting">All about crafting</Link></header>
+      <p className="muted"><Named>{JEWEL_NOTE}</Named></p>
+      <p><b>You want a {plan.colour} with one of these lines, best first:</b></p>
+      <ol>{plan.lines.map((line) => <li key={line}>{line}</li>)}</ol>
+      <p className="small muted">{plan.proof}</p><SourceLine sources={plan.sources} />
+      {sockets.length > 0 && <p><b>{next ? `Your ${sockets[0] === next ? 'first' : 'next'} jewel socket opens at level ${next}.` : 'All your jewel sockets are open.'}</b> {sockets.length === 1 ? 'It is the only one.' : `All ${sockets.length}: level ${joined(sockets)}.`}</p>}
+      <h3 className="after">What to do with each jewel</h3>
+      <p className="muted">Follow the first line that fits.</p>
+      <AdviceList rows={[...jewelOrders({ colour: plan.colour, sockets: sockets.length || 1 }), ...JEWEL_NEVER]} />
+      <JewelJobs />
+      <p className="small muted after">{JEWEL_BASIS}</p>
+    </div>
+  );
+}

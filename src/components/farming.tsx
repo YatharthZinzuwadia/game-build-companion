@@ -37,10 +37,13 @@ export function OrderList({ rows, builds = [] }: { rows: Advice[]; builds?: Buil
   const own = useMaybeBuild()?.build.id;
   return (
     <dl className="advice">
-      {(own ? rowsFor(rows, own) : rows).map(({ what, build, text, source }) => (
+      {(own ? rowsFor(rows, own) : rows).map(({ what, act, build, text, source }) => (
         <div key={what + build}>
           <dt><Named>{what}</Named>{build && !own && <span className="muted"> · {builds.filter((b) => b.id === build).map((b) => `${b.cls}, ${b.name}`)}</span>}</dt>
-          <dd><Named currency>{String(text)}</Named> <SourceLink source={source} /></dd>
+          <dd>
+            {act && <b className="act">{act} </b>}
+            {typeof text === 'string' ? <Named currency>{text}</Named> : <ul>{text.map((line) => <li key={line}><Named currency>{line}</Named></li>)}</ul>} <SourceLink source={source} />
+          </dd>
         </div>
       ))}
     </dl>

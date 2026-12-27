@@ -2,6 +2,7 @@
 import { readFileSync } from 'node:fs';
 import { BUILDS } from '../src/data/builds/index.ts';
 import { ACTS, ASCEND_BY } from '../src/data/campaign.ts';
+import { JEWELS } from '../src/data/crafting.ts';
 import { COMPARE } from '../src/data/compare.ts';
 import { BASES, MISSING, ORBS, SORT, REMNANT_ORDERS, SPARE, UNLOCKS } from '../src/data/loot.ts';
 import { CUTS, FREE_GEMS, ITEMS, LOOK, PICKS, REMNANTS, ROUTE, TASKS, VENDORS } from '../src/data/where.ts';
@@ -117,6 +118,7 @@ for (const { id, why } of BUILDS) {
 // Every build has the same features: a list of what to cut, quest picks, answers for found items, and an order for each runic stone.
 for (const { id } of BUILDS) {
   need(CUTS[id] && ['act1', 'act2', 'act3', 'act4'].every((act) => CUTS[id][act]?.length), `CUTS: ${id} misses an act`);
+  need(JEWELS[id]?.lines.length > 0, `JEWELS: nothing for ${id}`);
   need(PICKS[id], `PICKS: nothing for ${id}`);
   need(ITEM_PLANS[id], `ITEM_PLANS: nothing for ${id}`);
   for (const [act, rows] of Object.entries(REMNANT_ORDERS)) {

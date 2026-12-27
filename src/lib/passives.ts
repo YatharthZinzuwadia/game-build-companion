@@ -48,6 +48,17 @@ export function nodeCard(tree: TreeData, path: PathData, node: number, cursor: n
   return { kind: 'passive', name, type: KIND_NAME[kind], mods, text };
 }
 
+/** Levels at which the build gets one more jewel socket than it ever had. A tree change can give several at once. */
+export function socketLevels(tree: TreeData, path: PathData): number[] {
+  const levels: number[] = [];
+  path.act.forEach((step, i) => {
+    if (step.t !== 'a' || tree.n[step.n][2] !== 'J') return;
+    const held = [...stateAt(path, i).keys()].filter((node) => tree.n[node][2] === 'J').length;
+    if (held > levels.length) levels.push(step.lv);
+  });
+  return levels;
+}
+
 /** Points used per weapon set: shared points plus the fullest set. */
 export function pointsIn(have: Map<number, number>): number {
   const count = [0, 0, 0, 0];
@@ -68,3 +79,6 @@ export function focusNode(path: PathData, cursor: number): number {
   if (!step) return path.start;
   return step.t === 'a' ? step.n : step.nodes[0][0];
 }
+
+/** "64" or "58, 77 and 83". */
+export const joined = (list: (string | number)[]) => list.map(String).join(', ').replace(/, ([^,]*)$/, ' and $1');
