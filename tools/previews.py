@@ -334,6 +334,8 @@ def load_uniques():
     mods = sorted(clean(mod[1]) for key, mod in lua.LoadModule('Data/ModVeiled').items() if key.startswith('UniqueHeart'))
     found['Heart of the Well'] = '\n'.join(['Heart of the Well', 'Diamond', *['Has Alt Variant: true'] * 3,
                                             *[f'{{variant:{i}}}{text}' for i, text in enumerate(mods, 1)]])
+    # The Prism of Belief has one version per skill gem.
+    found['Prism of Belief'] = '\n'.join(['Prism of Belief', 'Diamond', '+(1-3) to Level of all Skills of one gem, named on the jewel'])
     return found
 
 
@@ -356,6 +358,10 @@ def main():
         effect = data.skills[gem.grantedEffectId]
         if effect and gem.variantId not in SKIP_VARIANTS:
             (supports if effect.support else gems).setdefault(gem.name, gem)
+    # Players know the spectre gem by the name of the option that cuts it.
+    spectre = gems['Spectre: {0}']
+    spectre.name, spectre.Tier = 'Bind Spectre', 7
+    gems['Bind Spectre'] = spectre
     bases, hidden = {}, {}
     for file in sorted(Path('Data/Bases').glob('*.lua')):
         LUA.globals().LoadModule(str(file))(data.itemBases)

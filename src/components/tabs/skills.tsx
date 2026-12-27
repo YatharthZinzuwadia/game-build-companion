@@ -38,14 +38,16 @@ function AttributeNeeds({ stage }: { stage: Stage }) {
   );
 }
 
-function Supports({ names, inside }: { names: string[]; inside?: string }) {
+function Supports({ names, inside = [] }: { names: string[]; inside?: string | string[] }) {
+  // Skill gems go in front of the supports.
+  const skills = [inside].flat();
   return (
     <ol className="sockets">
-      {[...(inside ? [inside] : []), ...names].map((name, i) => (
+      {[...skills, ...names].map((name, i) => (
         <li key={name}>
           <span className={`pip ${i > 1 ? 'paid' : ''}`} title={ORBS[i] ? `Needs a ${ORBS[i]} Jeweller Orb` : 'Free socket'}>{i + 1}</span>
           <span><Preview name={name} /></span>
-          <span className="tier">{name === inside ? 'Skill gem' : SUP[name] ? `Uncut support ${SUP[name]}` : 'Lineage drop'}{ORBS[i] && <> · <Preview name={`${ORBS[i]} Jeweller's Orb`}>{`${ORBS[i]} orb`}</Preview></>}</span>
+          <span className="tier">{skills.includes(name) ? 'Skill gem' : SUP[name] ? `Uncut support ${SUP[name]}` : 'Lineage drop'}{ORBS[i] && <> · <Preview name={`${ORBS[i]} Jeweller's Orb`}>{`${ORBS[i]} orb`}</Preview></>}</span>
         </li>
       ))}
     </ol>

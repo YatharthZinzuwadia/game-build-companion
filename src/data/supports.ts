@@ -21,5 +21,7 @@ export const SUP: Record<string, number> = {
   'Window of Opportunity I':1,'Fist of War III':5,'Aftershock I':2,'Aftershock II':4,'Elemental Penetration':2,'Seismic Upheaval':5,'Defy II':5,'Fire Mastery':5,'Close Combat II':5,'Immolate':3,'Fire Exposure':4,'Precision I':1,"Uhtred's Exodus":0,
   'Searing Flame III':4,'Ignite III':5,'Short Fuse II':4,'Nova Projectiles':2,
   'Deep Freeze':1,'Potent Exposure':2,'Chaos Attunement':3,'Rearm II':5,'Chain II':2,'Knockback':3,
+  'Minion Pact I':1,'Last Gasp':1,'Sacrificial Lamb I':1,'Elemental Army':1,'Meat Shield I':1,'Meat Shield II':3,'Armour Demolisher I':1,'Armour Demolisher II':3,
+  'Loyalty':2,'Muster':3,'Feeding Frenzy I':3,'Feeding Frenzy II':4,'Minion Mastery':5,'Hulking Minions':4,'Multishot II':2,'Impale':4,
   'Chain III':5,'Excision':3,'Living Lightning II':4,'Deadly Herald':3,'Ritualistic Curse':3,'Ricochet II':4,'Execute III':5,"Dominus' Grasp":0,
 };

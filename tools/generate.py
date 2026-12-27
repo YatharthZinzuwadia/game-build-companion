@@ -36,6 +36,8 @@ BUILDS = {
     'monk-wb': {'class': 'Monk', 'ascendancy': 'Acolyte of Chayula', 'stages': ['monk-wb.tree'], 'stage_levels': {}, 'attributes': ['monk-wb.attributes'], 'class_options': False},
     'shadow': {'class': 'Shadow', 'ascendancy': 'Infiltrator', 'stages': ['shadow.traps', 'shadow.gas', 'shadow.gasmap', 'shadow.gasmax'], 'stage_levels': {1: 65, 2: 77, 3: 90},
                'attributes': ['shadow.traps-attributes'], 'attribute_changes': {1: 'shadow.gas-attributes'}, 'class_options': True},
+    'witch': {'class': 'Witch', 'ascendancy': 'Infernalist', 'stages': ['witch.campaign', 'witch.maps'], 'stage_levels': {1: 65}, 'shared': True,
+              'attributes': ['witch.campaign-attributes'], 'attribute_changes': {1: 'witch.maps-attributes'}, 'class_options': True},
     'warrior': {'class': 'Warrior', 'ascendancy': 'Titan', 'stages': ['warrior.tree'], 'stage_levels': {}, 'attributes': ['warrior.attributes'], 'class_options': False},
 }
 

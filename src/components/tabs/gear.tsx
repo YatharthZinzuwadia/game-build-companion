@@ -64,6 +64,7 @@ const Good = ({ ok, children }: { ok: boolean; children: ReactNode }) => <span c
 export function WeaponCalc({ times = 1 }: { times?: number }) {
   const { build } = useBuild();
   const number = useNumbers();
+  if (build.noDps && times === 1) return <div className="card tool"><h2>Is this weapon better?</h2><p>{build.weaponNote}</p></div>;
   // Weapon DPS = average hit x attacks per second.
   const dps = (w: string) => ((number(`${w}min`) + number(`${w}max`)) / 2) * number(`${w}aps`, '1.2');
   const now = dps('w1');

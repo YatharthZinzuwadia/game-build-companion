@@ -16,6 +16,7 @@ const INCENDIARY: Source = ['https://conquestcapped.com/guides/path-of-exile-2/i
 const BLADES: Source = ['https://rankedboost.com/path-of-exile-2/builds/whirling-blades-acolyte-of-chayula/', 'Whirling Blades guide, 21 Dec'];
 const DECAY: Source = ['https://conquestcapped.com/guides/path-of-exile-2/acolyte-of-decay-build/', 'Acolyte of Decay guide, 15 Dec'];
 const GAS_ARROW: Source = ['https://conquestcapped.com/guides/path-of-exile-2/gas-arrow-infiltrator-build/', 'Shadow guide, 16 Dec'];
+const SPECTRES: Source = ['https://conquestcapped.com/guides/path-of-exile-2/minion-infernalist-build/', 'Minion Infernalist guide, 16 Dec'];
 const SUNDER_TITAN: Source = ['https://conquestcapped.com/guides/path-of-exile-2/sunder-titan-build/', 'Titan guide, 16 Dec'];
 const SUNDER_START: Source = ['https://www.poe-vault.com/poe2/druid/shaman/spell-totems-leveling-guide', 'Druid guide, 17 Dec'];
 const SUNDER: Source = ['https://www.arpgcentral.com/poeguy-path-of-exile-2-ancestral-warrior-totem-shaman/', 'Write-up of the build, 23 Dec'];
@@ -128,6 +129,18 @@ export const COMPARE: Record<string, Compared> = {
     },
     // Counted a day earlier than the others; no count of all Infiltrators was found.
     ladder: { build: ['Infiltrators playing Gas Arrow (24 Dec)', 6653], url: RAIDRELAY[0] },
+  },
+  witch: {
+    facts: {
+      tier: ['Spectres not rated', PACESTAT],
+      maxroll: ['A, for a similar minion army', KAMI],
+      difficulty: ['Easy', SPECTRES],
+      start: ['Level 42. Skeletons before that', SPECTRES],
+      unique: ['None', SPECTRES],
+      cheap: ['About 74 Exalted', SPECTRES],
+      costly: ['About 33 Divine', SPECTRES],
+      patch: ['Demon Magus casts while moving and follows you', PATCH_NOTES],
+    },
   },
   warrior: {
     facts: {

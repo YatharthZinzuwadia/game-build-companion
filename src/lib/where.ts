@@ -14,7 +14,8 @@ export function whereOf(card: PreviewCard, supportLevel = 0): Where | undefined 
   const level = card.kind === 'support' ? supportLevel : card.tier ?? 0;
   if (!isGem || !level) return undefined;
 
-  const kind = card.kind === 'support' ? 'support' : card.tags?.split(', ').includes('Persistent') ? 'spirit' : 'skill';
+  // Skeletons use Spirit but are cut from a skill gem.
+  const kind = card.kind === 'support' ? 'support' : card.tags?.split(', ').includes('Persistent') && !card.name.startsWith('Skeletal ') ? 'spirit' : 'skill';
   const areaLevel = (kind === 'support' ? SUPPORT_AREAS : SKILL_AREAS)[level - 1];
   // areas.json is in level order within each act. Towns have level 0.
   const first = (AREAS as [number, number, string, string[]][]).find(([, at]) => at >= areaLevel);

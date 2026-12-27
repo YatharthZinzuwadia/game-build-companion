@@ -5,9 +5,10 @@ import { mercenary } from './mercenary.ts';
 import { monkBlades } from './monk-wb.ts';
 import { ranger } from './ranger.ts';
 import { shadow } from './shadow.ts';
+import { witch } from './witch.ts';
 import { warrior } from './warrior.ts';
 
-export const EXTRAS: Record<string, BuildExtras> = { 'monk-wb': monkBlades, ranger, mercenary, shadow, warrior };
+export const EXTRAS: Record<string, BuildExtras> = { 'monk-wb': monkBlades, ranger, mercenary, shadow, warrior, witch };
 
 type Table = 'spare' | 'remnants' | 'unlocks' | 'bases' | 'missing' | 'orbs';
 const tag = (id: string, rows: Omit<Advice, 'build'>[] = []): Advice[] => rows.map((row) => ({ ...row, build: id }));
