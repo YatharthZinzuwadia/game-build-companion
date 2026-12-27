@@ -2,8 +2,9 @@
 import type { ItemPlan } from '../../lib/types.ts';
 import { DRUID } from './druid.ts';
 import { DUEL } from './duel.ts';
+import { MERCENARY } from './mercenary.ts';
 import { MONK } from './monk.ts';
 import { RANGER } from './ranger.ts';
 import { WARRIOR } from './warrior.ts';
 
-export const ITEM_PLANS: Record<string, ItemPlan[]> = { duel: DUEL, monk: MONK, druid: DRUID, ranger: RANGER, warrior: WARRIOR };
+export const ITEM_PLANS: Record<string, ItemPlan[]> = { duel: DUEL, monk: MONK, druid: DRUID, ranger: RANGER, mercenary: MERCENARY, warrior: WARRIOR };

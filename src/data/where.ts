@@ -61,10 +61,8 @@ export const ITEMS: Record<string, Where> = {
   "Lavianga's Spirits": { text: 'Buy it with Instant Buyout. It cost about 1.5 Divine Orbs on 16 Dec.', map: TRADE_SITE, source: ['https://conquestcapped.com/guides/path-of-exile-2/ice-shot-deadeye-build/', 'Ranger guide, 15 Dec'] },
   // No price: none was checked.
   "Uhtred's Exodus": { text: 'Buy it at the Currency Exchange from level 65.', source: TRADING },
-  "Hrimnor's Hymn": { text: 'Buy it with Instant Buyout.', map: TRADE_SITE, source: TRADING },
-  Thrillsteel: { text: 'Buy it with Instant Buyout.', map: TRADE_SITE, source: TRADING },
-  "Ryslatha's Coil": { text: 'Buy it with Instant Buyout.', map: TRADE_SITE, source: TRADING },
-  Tidebreaker: { text: 'Buy it with Instant Buyout.', map: TRADE_SITE, source: TRADING },
+  ...Object.fromEntries(["Hrimnor's Hymn", 'Thrillsteel', "Ryslatha's Coil", 'Tidebreaker', 'Mist Whisper', 'Surefooted Sigil', 'Grip of Winter', 'Death Rush', 'Belly of the Beast']
+    .map((name) => [name, { text: 'Buy it with Instant Buyout.', map: TRADE_SITE, source: TRADING }])),
   Mageblood: unique('440 Divine Orbs'),
   "Daresso's Passion": lineage('5 Exalted Orbs', 'any monster'),
   "Uruk's Smelting": lineage('12 Exalted Orbs', 'any monster'),

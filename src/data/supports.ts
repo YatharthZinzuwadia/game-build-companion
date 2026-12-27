@@ -19,4 +19,5 @@ export const SUP: Record<string, number> = {
   'Beguiling Shades':3,'Cursed Ground':3,'Heightened Curse':5,
   "Khatal's Rejuvenation":0,"Arakaali's Lust":0,"Uul-Netol's Embrace":0,"Tacati's Ire":0,"Vorana's Siege":0,'Her Declaration':0,
   'Window of Opportunity I':1,'Fist of War III':5,'Aftershock I':2,'Aftershock II':4,'Elemental Penetration':2,'Seismic Upheaval':5,'Defy II':5,'Fire Mastery':5,'Close Combat II':5,'Immolate':3,'Fire Exposure':4,'Precision I':1,"Uhtred's Exodus":0,
+  'Searing Flame III':4,'Ignite III':5,'Short Fuse II':4,'Nova Projectiles':2,
 };

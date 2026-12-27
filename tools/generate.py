@@ -31,6 +31,8 @@ BUILDS = {
               'attribute_changes': {1: 'druid.swap-attributes', 2: 'druid.map-attributes', 3: 'druid.max-attributes'}, 'class_options': True},
     'ranger': {'class': 'Ranger', 'ascendancy': 'Deadeye', 'stages': ['ranger.campaign', 'ranger.final'], 'stage_levels': {1: 75},
                'attributes': ['ranger.attributes'], 'attribute_changes': {1: 'ranger.final-attributes'}, 'class_options': True, 'fill': True},
+    'mercenary': {'class': 'Mercenary', 'ascendancy': 'Gemling Legionnaire', 'stages': ['mercenary.campaign', 'mercenary.maps'], 'stage_levels': {1: 65}, 'shared': True,
+                  'attributes': ['mercenary.campaign-attributes'], 'attribute_changes': {1: 'mercenary.maps-attributes'}, 'class_options': True},
     'warrior': {'class': 'Warrior', 'ascendancy': 'Titan', 'stages': ['warrior.tree'], 'stage_levels': {}, 'attributes': ['warrior.attributes'], 'class_options': False},
 }
 

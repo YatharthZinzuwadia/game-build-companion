@@ -87,12 +87,12 @@ export default function CraftingPage() {
           <header><h2>Which jewels each build wants</h2></header>
           <dl className="advice">
             {BUILD_SUMMARIES.map((b) => {
-              const { colour, lines } = JEWELS[b.id];
+              const { wants } = JEWELS[b.id];
               const sockets = socketsOf(b.id);
               return (
                 <div key={b.id}>
                   <dt><Link href={tabHref(b.slug, 'loot')}>{b.cls}, {b.name}</Link></dt>
-                  <dd><b className="act">Keep {sockets.length} </b>{sockets.length > 1 ? `${colour}s`.replace('ys', 'ies') : colour} with one of these: {lines.join('; ')}. <span className="muted">{sockets.length > 1 ? 'Sockets open' : 'Its socket opens'} at level {joined(sockets)}.</span></dd>
+                  <dd><b className="act">Keep {sockets.length} </b>{wants.map(({ colour, lines }) => `${sockets.length > 1 ? `${colour}s`.replace('ys', 'ies') : colour} with one of these: ${lines.join('; ')}.`).join(' ')} <span className="muted">{sockets.length > 1 ? 'Sockets open' : 'Its socket opens'} at level {joined(sockets)}.</span></dd>
                 </div>
               );
             })}

@@ -10,31 +10,36 @@ const SALVAGE: Source = ['https://games.gg/path-of-exile-2/guides/path-of-exile-
 const JEWEL_GUIDE = cc('best-jewels', 'Jewel guide, 17 Dec');
 const pob = (file: string): Source => [`https://github.com/PathOfBuildingCommunity/PathOfBuilding-PoE2/blob/cce19dd/src/Data/${file}`, 'Path of Building data'];
 
-/** Which jewel a build wants. `lines` are the game's words, best first. The number of sockets comes from its passive order. */
-export type JewelPlan = { colour: 'Ruby' | 'Emerald' | 'Sapphire'; lines: string[]; proof: string; sources: Source[] };
+/** Which jewels a build wants, most wanted first. `lines` are the game's words, best first. The number of sockets comes from its passive order. */
+export type JewelPlan = { wants: { colour: 'Ruby' | 'Emerald' | 'Sapphire'; lines: string[] }[]; proof: string; sources: Source[] };
 export const JEWELS: Record<string, JewelPlan> = {
   duel: {
-    colour: 'Ruby', lines: ['increased Global Physical Damage', 'increased Melee Damage', 'Gain 1 Rage on Melee Hit', 'increased Damage with Swords', 'increased Attack Damage'],
+    wants: [{ colour: 'Ruby', lines: ['increased Global Physical Damage', 'increased Melee Damage', 'Gain 1 Rage on Melee Hit', 'increased Damage with Swords', 'increased Attack Damage'] }],
     proof: 'Worn by two strong players of this build, and named by a jewel guide.',
     sources: [['https://www.poebuilds.cc/poe2/build/sFEJmk6raCM', 'Player 1, 16 Dec'], ['https://www.poebuilds.cc/poe2/build/IVPeXBKNT2A', 'Player 2, 17 Dec'], JEWEL_GUIDE],
   },
   monk: {
-    colour: 'Emerald', lines: ['increased Magnitude of Poison you inflict', 'increased Attack Speed', 'increased Damage with Bows', 'increased Projectile Damage'],
+    wants: [{ colour: 'Emerald', lines: ['increased Magnitude of Poison you inflict', 'increased Attack Speed', 'increased Damage with Bows', 'increased Projectile Damage'] }],
     proof: 'Worn by two strong players of this build, and named by a jewel guide.',
     sources: [['https://www.poebuilds.cc/poe2/build/wFSaoY38KQw', 'Player 1, 18 Dec'], ['https://www.poebuilds.cc/poe2/build/h1hfMg1Lyi0', 'Player 2, 10 Dec'], JEWEL_GUIDE],
   },
   druid: {
-    colour: 'Ruby', lines: ['increased Totem Damage', 'increased Attack Damage', 'increased Global Physical Damage', 'to Maximum Rage'],
+    wants: [{ colour: 'Ruby', lines: ['increased Totem Damage', 'increased Attack Damage', 'increased Global Physical Damage', 'to Maximum Rage'] }],
     proof: 'The kinds of damage its guide asks for. The order among them is our own.',
     sources: [['https://www.poe-vault.com/poe2/druid/shaman/rage-totems-build-guide', 'Druid endgame guide, 20 Dec'], pob('ModJewel.lua')],
   },
+  mercenary: {
+    wants: [{ colour: 'Sapphire', lines: ['increased Ignite Magnitude', 'Damaging Ailments deal damage faster', 'increased Magnitude of Ailments you inflict'] }],
+    proof: 'Its guide asks for ignite magnitude, then faster ailments. A Sapphire is the only colour that can have both.',
+    sources: [['https://conquestcapped.com/guides/path-of-exile-2/incendiary-shot-gemling-build/', 'Mercenary guide, 16 Dec'], pob('ModJewel.lua')],
+  },
   ranger: {
-    colour: 'Emerald', lines: ['increased Projectile Damage', 'increased Attack Speed', 'increased Critical Damage Bonus'],
+    wants: [{ colour: 'Emerald', lines: ['increased Projectile Damage', 'increased Attack Speed', 'increased Critical Damage Bonus'] }],
     proof: 'Thin evidence: one strong player and one tier page.',
     sources: [['https://www.poebuilds.cc/poe2/build/qDwLWa-AIDo', 'Player, 21 Dec'], ['https://rankedboost.com/path-of-exile-2/builds/ice-shot-deadeye/', 'Build page, 21 Dec']],
   },
   warrior: {
-    colour: 'Ruby', lines: ['increased Melee Damage', 'increased Armour', 'increased Global Physical Damage'],
+    wants: [{ colour: 'Ruby', lines: ['increased Melee Damage', 'increased Armour', 'increased Global Physical Damage'] }],
     proof: 'Its planner asks for melee damage and armour. Physical damage is our own addition: your slams are physical.',
     sources: [['https://exilesbase.com/poe2/build/slam-titan-leveling-endgame-IgraqlOgZx', 'Warrior planner, 23 Dec'], pob('ModJewel.lua')],
   },
@@ -44,18 +49,21 @@ export const JEWEL_NOTE = 'Every good line can roll on a jewel you find at level
 
 export const JEWEL_BASIS = 'The orders are our own, worked out from the linked rules and each build’s passive order. Not tested in game.';
 
-/** What to do with a jewel. The first row that fits counts. `keep` is this build's colour and how many to hold; the page for everyone leaves it out. */
-export const jewelOrders = (keep?: { colour: string; sockets: number }): Advice[] => [
-  { what: 'A unique, a Time-Lost jewel', act: 'Keep', text: 'In your stash. You can’t craft one. The Duelist and the Druid use Heart of the Well late.', source: JEWEL_GUIDE },
-  { what: 'White, any colour', act: 'Sell', text: 'To any vendor, for gold. White items can’t be disenchanted or reforged.', source: SALVAGE },
-  keep
-    ? { what: `Blue or yellow ${keep.colour}, with a line above`, act: 'Keep', text: `Your best ${keep.sockets === 1 ? 'one' : keep.sockets}, in your stash until the socket opens. Two of the lines beat one.`, source: JEWEL_GUIDE }
-    : { what: 'Blue or yellow Ruby or Emerald, with a line your build wants', act: 'Keep', text: 'As many as your build has sockets, in your stash until they open. The lines are in the table below.', source: JEWEL_GUIDE },
-  ...(keep ? [{ what: 'Blue or yellow Ruby or Emerald, with a line your other character wants', act: 'Keep', text: 'All your characters share the stash. The Crafting page lists the lines for every build.', source: JEWEL_GUIDE }] : []),
-  { what: 'Any other blue or yellow Ruby or Emerald', act: 'Combine', text: 'Three of one colour and rarity at a time, into a new one. The Forgemaster’s Bench opens in Act 3. Stash them until then.', source: BENCH },
-  { what: 'Blue or yellow Sapphire', act: 'Disenchant', text: 'All of them. No build here uses one. Blue gives a Transmutation Shard, yellow a Regal Shard.', source: SALVAGE },
-  { what: 'Diamond', act: 'Keep', text: 'If it has a line your build wants. It fits like any other jewel. No such line? Disenchant it.', source: pob('ModJewel.lua') },
-];
+/** What to do with a jewel. The first row that fits counts. `keep` is what this build wants; the page for everyone leaves it out. */
+export const jewelOrders = (keep?: { colours: string[]; sockets: number }): Advice[] => {
+  const mine = keep ? keep.colours.join(' or ') : 'jewel of a colour your build wants';
+  return [
+    { what: 'A unique, a Time-Lost jewel', act: 'Keep', text: 'In your stash. You can’t craft one. Several builds use Heart of the Well late.', source: JEWEL_GUIDE },
+    { what: 'White, any colour', act: 'Sell', text: 'To any vendor, for gold. White items can’t be disenchanted or combined.', source: SALVAGE },
+    keep
+      ? { what: `Blue or yellow ${mine}, with a line above`, act: 'Keep', text: `Your best ${keep.sockets === 1 ? 'one' : keep.sockets}, in your stash until the socket opens. Two of the lines beat one.`, source: JEWEL_GUIDE }
+      : { what: 'Blue or yellow, with a line your build wants', act: 'Keep', text: 'As many as your build has sockets, in your stash until they open. The lines are in the table below.', source: JEWEL_GUIDE },
+    { what: 'One that another of your characters wants', act: 'Keep', text: 'All your characters share the stash. The Crafting page lists the lines for every build.', source: JEWEL_GUIDE },
+    { what: `Any other blue or yellow ${mine}`, act: 'Combine', text: 'Three of one colour and rarity at a time, into a new one. The Forgemaster’s Bench opens in Act 3. Stash them until then.', source: BENCH },
+    { what: 'Diamond', act: 'Keep', text: 'If it has a line your build wants. It fits like any other jewel. No such line? Disenchant it.', source: pob('ModJewel.lua') },
+    { what: 'Every other colour', act: 'Disenchant', text: 'All of them. Blue gives a Transmutation Shard, yellow a Regal Shard.', source: SALVAGE },
+  ];
+};
 
 /** Longer jobs, step by step. */
 export const JEWEL_JOBS: { name: string; steps: string[]; sources: Source[] }[] = [

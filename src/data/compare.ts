@@ -12,6 +12,7 @@ const EVISCERATE: Source = ['https://conquestcapped.com/guides/path-of-exile-2/e
 const POISONBURST: Source = ['https://conquestcapped.com/guides/path-of-exile-2/poisonburst-chayula-build/', 'Monk guide, 16 Dec'];
 const POISONBURST_START: Source = ['https://poe2source.com/build-guides/poisonburst-arrow-acolyte-of-chayula', 'Monk guide'];
 const ICE_SHOT: Source = ['https://conquestcapped.com/guides/path-of-exile-2/ice-shot-deadeye-build/', 'Ranger guide, 15 Dec'];
+const INCENDIARY: Source = ['https://conquestcapped.com/guides/path-of-exile-2/incendiary-shot-gemling-build/', 'Mercenary guide, 16 Dec'];
 const SUNDER_TITAN: Source = ['https://conquestcapped.com/guides/path-of-exile-2/sunder-titan-build/', 'Titan guide, 16 Dec'];
 const SUNDER_START: Source = ['https://www.poe-vault.com/poe2/druid/shaman/spell-totems-leveling-guide', 'Druid guide, 17 Dec'];
 const SUNDER: Source = ['https://www.arpgcentral.com/poeguy-path-of-exile-2-ancestral-warrior-totem-shaman/', 'Write-up of the build, 23 Dec'];
@@ -80,6 +81,21 @@ export const COMPARE: Record<string, Compared> = {
     },
     // Counted a day earlier than the others; no count of all Deadeyes was found.
     ladder: { build: ['Deadeyes playing Ice Shot (24 Dec)', 4975], url: RAIDRELAY[0] },
+  },
+  mercenary: {
+    facts: {
+      tier: ['S', PACESTAT],
+      maxroll: ['No Gemling build rated', KAMI],
+      difficulty: ['Easy', PACESTAT],
+      start: ['Level 65. Freeze and lightning before that', INCENDIARY],
+      unique: ['None', INCENDIARY],
+      cheap: ['About 10 Exalted', INCENDIARY],
+      costly: ['About 11 Divine', INCENDIARY],
+      high: ['81%', RAIDRELAY],
+      patch: ['Crossbow bolts cost less mana', PATCH_NOTES],
+    },
+    // Counted a day earlier than the others; no count of all Gemlings was found.
+    ladder: { build: ['Gemlings playing a version of it (24 Dec)', 3388], url: RAIDRELAY[0] },
   },
   warrior: {
     facts: {

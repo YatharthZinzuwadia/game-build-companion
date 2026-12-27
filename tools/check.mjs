@@ -118,7 +118,7 @@ for (const { id, why } of BUILDS) {
 // Every build has the same features: a list of what to cut, quest picks, answers for found items, and an order for each runic stone.
 for (const { id } of BUILDS) {
   need(CUTS[id] && ['act1', 'act2', 'act3', 'act4'].every((act) => CUTS[id][act]?.length), `CUTS: ${id} misses an act`);
-  need(JEWELS[id]?.lines.length > 0, `JEWELS: nothing for ${id}`);
+  need(JEWELS[id]?.wants.every(({ lines }) => lines.length > 0), `JEWELS: nothing for ${id}`);
   need(PICKS[id], `PICKS: nothing for ${id}`);
   need(ITEM_PLANS[id], `ITEM_PLANS: nothing for ${id}`);
   for (const [act, rows] of Object.entries(REMNANT_ORDERS)) {
