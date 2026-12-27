@@ -38,6 +38,16 @@ export const JEWELS: Record<string, JewelPlan> = {
     proof: 'Thin evidence: one strong player and one tier page.',
     sources: [['https://www.poebuilds.cc/poe2/build/qDwLWa-AIDo', 'Player, 21 Dec'], ['https://rankedboost.com/path-of-exile-2/builds/ice-shot-deadeye/', 'Build page, 21 Dec']],
   },
+  shadow: {
+    wants: [
+      { colour: 'Emerald', lines: ['Blind Enemies on Hit while you have a Ruby and a Sapphire socketed in your tree'] },
+      { colour: 'Ruby', lines: ['Damage Penetrates Fire Resistance', 'increased Fire Damage'] },
+      { colour: 'Sapphire', lines: ['increased Elemental Damage'] },
+      { colour: 'Emerald', lines: ['increased Elemental Damage', 'increased Attack Speed', 'increased Damage with Bows', 'increased Projectile Damage'] },
+    ],
+    proof: 'The blind line isn’t found on dropped jewels: Potent Liquid Melancholy adds it. It works only with all three colours in your tree. The damage lines are what the guide names for strong players.',
+    sources: [['https://conquestcapped.com/guides/path-of-exile-2/gas-arrow-infiltrator-build/', 'Shadow guide, 16 Dec'], ['https://conquestcapped.com/guides/path-of-exile-2/liquid-emotions/', 'Liquid Emotions, 13 Dec'], pob('ModJewel.lua')],
+  },
   warrior: {
     wants: [{ colour: 'Ruby', lines: ['increased Melee Damage', 'increased Armour', 'increased Global Physical Damage'] }],
     proof: 'Its planner asks for melee damage and armour. Physical damage is our own addition: your slams are physical.',
@@ -61,7 +71,7 @@ export const jewelOrders = (keep?: { colours: string[]; sockets: number }): Advi
     { what: 'One that another of your characters wants', act: 'Keep', text: 'All your characters share the stash. The Crafting page lists the lines for every build.', source: JEWEL_GUIDE },
     { what: `Any other blue or yellow ${mine}`, act: 'Combine', text: 'Three of one colour and rarity at a time, into a new one. The Forgemaster’s Bench opens in Act 3. Stash them until then.', source: BENCH },
     { what: 'Diamond', act: 'Keep', text: 'If it has a line your build wants. It fits like any other jewel. No such line? Disenchant it.', source: pob('ModJewel.lua') },
-    { what: 'Every other colour', act: 'Disenchant', text: 'All of them. Blue gives a Transmutation Shard, yellow a Regal Shard.', source: SALVAGE },
+    ...(keep?.colours.length === 3 ? [] : [{ what: 'Every other colour', act: 'Disenchant', text: 'All of them. Blue gives a Transmutation Shard, yellow a Regal Shard.', source: SALVAGE }]),
   ];
 };
 
@@ -188,11 +198,13 @@ export const CRAFTS: Craft[] = [
   {
     from: 45, to: 64, name: 'Level 45 to 64',
     steps: ['Take your next base and follow the same steps.', 'From Act 5 use Greater Orbs of Transmutation and Augmentation: they give stronger modifiers.', 'Before your first map: use a Gnawed Jawbone on a yellow weapon with a free modifier slot, then reveal it at the Well of Souls.'],
+    own: { shadow: ['Take your next trap base and follow the same steps.', 'From Act 5 use Greater Orbs of Transmutation and Augmentation: they give stronger modifiers.', 'Don’t use a Jawbone on it: you sell your trap at level 65.'] },
     sources: [ORBS, BONES],
   },
   {
     from: 65, to: 100, name: 'Level 65 and up',
     steps: ['Buy a blue weapon of your final base with a high damage line.', 'Use an Orb of Augmentation. Both lines good? Use a Regal Orb.', 'Use a Preserved Jawbone while it has a free modifier slot.', 'Use Whetstones up to 20% quality, then add sockets and the runes from your base list.', 'Don’t use Exalted Orbs on it: buy a better weapon with them.'],
+    own: { shadow: ['Don’t craft a bow. Buy The Flame of Hope.', 'Use Whetstones on it up to 20% quality.'] },
     sources: [cc('weapon-crafting', 'Weapon crafting, 21 Dec'), BONES, ORBS],
   },
 ];

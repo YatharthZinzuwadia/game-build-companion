@@ -3,9 +3,10 @@
 import type { ActId, Advice, BuildExtras } from '../../lib/types.ts';
 import { mercenary } from './mercenary.ts';
 import { ranger } from './ranger.ts';
+import { shadow } from './shadow.ts';
 import { warrior } from './warrior.ts';
 
-export const EXTRAS: Record<string, BuildExtras> = { ranger, mercenary, warrior };
+export const EXTRAS: Record<string, BuildExtras> = { ranger, mercenary, shadow, warrior };
 
 type Table = 'spare' | 'remnants' | 'unlocks' | 'bases' | 'missing' | 'orbs';
 const tag = (id: string, rows: Omit<Advice, 'build'>[] = []): Advice[] => rows.map((row) => ({ ...row, build: id }));

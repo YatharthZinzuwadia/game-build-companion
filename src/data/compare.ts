@@ -13,6 +13,7 @@ const POISONBURST: Source = ['https://conquestcapped.com/guides/path-of-exile-2/
 const POISONBURST_START: Source = ['https://poe2source.com/build-guides/poisonburst-arrow-acolyte-of-chayula', 'Monk guide'];
 const ICE_SHOT: Source = ['https://conquestcapped.com/guides/path-of-exile-2/ice-shot-deadeye-build/', 'Ranger guide, 15 Dec'];
 const INCENDIARY: Source = ['https://conquestcapped.com/guides/path-of-exile-2/incendiary-shot-gemling-build/', 'Mercenary guide, 16 Dec'];
+const GAS_ARROW: Source = ['https://conquestcapped.com/guides/path-of-exile-2/gas-arrow-infiltrator-build/', 'Shadow guide, 16 Dec'];
 const SUNDER_TITAN: Source = ['https://conquestcapped.com/guides/path-of-exile-2/sunder-titan-build/', 'Titan guide, 16 Dec'];
 const SUNDER_START: Source = ['https://www.poe-vault.com/poe2/druid/shaman/spell-totems-leveling-guide', 'Druid guide, 17 Dec'];
 const SUNDER: Source = ['https://www.arpgcentral.com/poeguy-path-of-exile-2-ancestral-warrior-totem-shaman/', 'Write-up of the build, 23 Dec'];
@@ -96,6 +97,21 @@ export const COMPARE: Record<string, Compared> = {
     },
     // Counted a day earlier than the others; no count of all Gemlings was found.
     ladder: { build: ['Gemlings playing a version of it (24 Dec)', 3388], url: RAIDRELAY[0] },
+  },
+  shadow: {
+    facts: {
+      tier: ['A. Its trap leveling: S', PACESTAT],
+      maxroll: ['Gas Arrow not rated. Trap Infiltrator: A', KAMI],
+      difficulty: ['Medium. Traps: Easy', PACESTAT],
+      start: ['Level 65. Traps before that', GAS_ARROW],
+      unique: ['The Flame of Hope and Birth of Fury', GAS_ARROW],
+      cheap: ['About 2.6 Divine', GAS_ARROW],
+      costly: ['About 42 Divine', GAS_ARROW],
+      high: ['71%', RAIDRELAY],
+      patch: ['Traps buffed. No Gas Arrow change', PATCH_NOTES],
+    },
+    // Counted a day earlier than the others; no count of all Infiltrators was found.
+    ladder: { build: ['Infiltrators playing Gas Arrow (24 Dec)', 6653], url: RAIDRELAY[0] },
   },
   warrior: {
     facts: {

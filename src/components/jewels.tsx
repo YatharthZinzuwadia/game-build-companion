@@ -27,7 +27,7 @@ export function JewelCard() {
       <header><h2>Jewels</h2><Link href="/crafting">All about crafting</Link></header>
       <p className="muted"><Named>{JEWEL_NOTE}</Named></p>
       {plan.wants.map(({ colour, lines }) => (
-        <Fragment key={colour}>
+        <Fragment key={lines[0] + colour}>
           <p><b>{lines.length > 1 ? `You want ${colour === 'Emerald' ? 'an' : 'a'} ${colour} with one of these lines, best first:` : `You need ${colour === 'Emerald' ? 'an' : 'a'} ${colour} with this line:`}</b></p>
           <ol>{lines.map((line) => <li key={line}>{line}</li>)}</ol>
         </Fragment>
@@ -36,7 +36,7 @@ export function JewelCard() {
       {sockets.length > 0 && <p><b>{next ? `Your ${sockets[0] === next ? 'first' : 'next'} jewel socket opens at level ${next}.` : 'All your jewel sockets are open.'}</b> {sockets.length === 1 ? 'It is the only one.' : `All ${sockets.length}: level ${joined(sockets)}.`}</p>}
       <h3 className="after">What to do with each jewel</h3>
       <p className="muted">Follow the first line that fits.</p>
-      <AdviceList rows={[...jewelOrders({ colours: plan.wants.map(({ colour }) => colour), sockets: sockets.length || 1 }), ...JEWEL_NEVER]} />
+      <AdviceList rows={[...jewelOrders({ colours: [...new Set(plan.wants.map(({ colour }) => colour))], sockets: sockets.length || 1 }), ...JEWEL_NEVER]} />
       <JewelJobs />
       <p className="small muted after">{JEWEL_BASIS}</p>
     </div>

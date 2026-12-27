@@ -92,7 +92,7 @@ export default function CraftingPage() {
               return (
                 <div key={b.id}>
                   <dt><Link href={tabHref(b.slug, 'loot')}>{b.cls}, {b.name}</Link></dt>
-                  <dd><b className="act">Keep {sockets.length} </b>{wants.map(({ colour, lines }) => `${sockets.length > 1 ? `${colour}s`.replace('ys', 'ies') : colour} with one of these: ${lines.join('; ')}.`).join(' ')} <span className="muted">{sockets.length > 1 ? 'Sockets open' : 'Its socket opens'} at level {joined(sockets)}.</span></dd>
+                  <dd><b className="act">Keep {sockets.length} </b>{wants.map(({ colour, lines }) => `${sockets.length > 1 && wants.length === 1 ? `${colour}s`.replace('ys', 'ies') : colour} ${lines.length > 1 ? 'with one of these' : 'with this'}: ${lines.join('; ')}.`).join(' ')} <span className="muted">{sockets.length > 1 ? 'Sockets open' : 'Its socket opens'} at level {joined(sockets)}.</span></dd>
                 </div>
               );
             })}
