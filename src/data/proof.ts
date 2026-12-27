@@ -1,5 +1,5 @@
 // How to tell in the game whether something is done: where to look, and what it shows when you have it and when you don't.
-// Every entry needs a source for game version 1.0 or later. No source? Leave it out, or say so in `unsure`.
+// Every entry needs a source for game version 1.0 or later; an activity may rest on its own links. No source? Leave it out, or say so in `unsure`.
 import type { Proof, Source } from '../lib/types.ts';
 
 const RING: Source = ['https://outputlag.com/guides/path-of-exile-2-permanent-campaign-buffs-rewards-checklist/', 'Permanent rewards, 12 Dec'];
@@ -29,6 +29,28 @@ const FOURTH_TRIAL: Proof = { steps: [
   'Press P and click the middle of the tree. 8 Ascendancy points: done.',
   'Only 6: do a 4-floor Trial of the Sekhemas with a level 75+ Barya.'],
   sources: [ASC, ASCP] };
+
+const GEMS: Source = ['https://allthings.how/path-of-exile-2-uncut-skill-gems/', 'Uncut gems, 21 Dec'];
+const ARMY: Source = ['https://allthings.how/path-of-exile-2-army-missions/', 'Army missions, 21 Dec'];
+const BONUS: Source = ['https://allthings.how/path-of-exile-2-permanent-quest-bonuses/', 'Permanent bonuses, 26 Dec'];
+const MARTYR: Source = ['https://outputlag.com/guides/path-of-exile-2-martyr-free-passive-point-site-of-the-chosen/', 'Martyr point, 16 Dec'];
+const RUNE: Source = ['https://pathofexile2.th.gl/db/quests/quest_expedition2act1', 'Quest game data'];
+const COIN: Source = ['https://raiddex.com/en/path-of-exile-2/quests/prosperos-offer', 'Quest guide, 27 Dec'];
+const TIPS: Source = ['https://conquestcapped.com/guides/path-of-exile-2/tips-and-tricks/', 'Free gems, 11 Dec'];
+
+const GEM: Proof = { steps: [
+  'Press I. An Uncut gem in your bag is not used yet: right-click it and press Engrave.',
+  'Press G. Move any cut gem still in your bag into a slot here.'],
+  sources: [GEMS], unsure: 'no source shows a list of the free gems you have already taken.' };
+const BATTLE: Proof = { steps: [
+  'Open Varric’s Missions map. A gold check on the battle’s marker: it is done.',
+  'No gold check: you can still do it. A finished battle can’t be replayed.'], sources: [ARMY] };
+// Groups without their own links rest on the links of the activity they belong to.
+const LOOT: Proof = { steps: ['Nothing permanent here, only random loot or experience. Don’t go back for it.'], unsure: 'no source shows a record in the game that you cleared it.' };
+const TEXT: Proof = { steps: ['Story text only. There is nothing to have, so nothing to check.'] };
+const AGAIN: Proof = { steps: ['You can do this again and again, so there is nothing to tick off.'] };
+/** The same answer for many ids. */
+const forAll = (proof: Proof, ids: string[]) => Object.fromEntries(ids.map((id) => [id, proof]));
 
 /** By saved id: checklist items, free gems, activities and bosses. The four Ascendancies are asc1 to asc4. */
 export const PROOF: Record<string, Proof> = {
@@ -219,6 +241,65 @@ export const PROOF: Record<string, Proof> = {
     'Travel to The Withered Willow. The Decanter of Madness can be used: done.',
     'Still closed: kill five map bosses inside the fog of a Mirror of Delirium.'],
     sources: [['https://conquestcapped.com/guides/path-of-exile-2/delirium-league-guide/', 'Delirium, 12 Dec']] },
+  // Free gems
+  ...forAll(GEM, ['g1a','g1b','g1c','g1d','g1e','g1f','g1g','g1h','g1i','g1j','g1k','g1l','g1m','g1n','g1o',
+  'g2a','g2b','g2c','g2d','g2e','g2f','g2g','g2h','g2i','g3a','g3b','g3c','g4a','g4b','g4c','g4d','g4e','g4f','g5a',
+  'x-3-crypt-sarcophagus','x-4-singing-caverns-eggs','x-4-eye-of-hinekora-falls','x-4-ngakanu-harano']),
+  g4d: { ...GEM, unsure: 'which step on the island gives this gem.' },
+  g2j: { steps: [...GEM.steps, 'Rattlecage is the first boss of the Sekhemas. 1st Ascendancy from there: you have killed it.'], sources: [GEMS, TIPS], unsure: GEM.unsure },
+  g4g: { steps: [...GEM.steps, 'Omniphobia is part of the Mist-shrouded Tome quest. Its 2 weapon set points mean you did this fight.'], sources: [GEMS, A4], unsure: GEM.unsure },
+  // Varric's battles
+  ...forAll(BATTLE, ['x-1-battle-forest-outpost','x-1-battle-corrupted-hamlet','x-1-battle-crimson-cemetery','x-1-battle-threatened-village','x-1-battle-ogham-prison',
+  'x-2-battle-bandit-caravan','x-2-battle-fortified-gate','x-2-battle-serpent-clan-stronghold','x-2-battle-sacred-temple','x-2-battle-arid-reservoir',
+  'x-3-battle-imperilled-encampment','x-3-battle-azak-village','x-3-battle-menacing-ritual-site','x-3-battle-foreboding-village',
+  'x-4-battle-lost-men-ritual-site','x-4-battle-kinfolk-bestiary','x-4-battle-embattled-tribe','x-4-battle-raider-village',
+  'x-5-battle-enslavement-quarry','x-5-battle-twilight-watchtower','x-5-battle-garrisoned-estate','x-5-battle-heretical-temple']),
+  ...forAll(LOOT, ['x-1-tangle-roots','x-1-mausoleum-supplies','x-1-hunt-begins','x-1-buried-caches','x-1-essence-monsters','x-1-refined-arms','x-1-knight-gaunt','x-1-coffins',
+  'x-2-looted-vault','x-2-raided-camp','x-2-impaled-corpses','x-2-ruin-chests','x-3-soul-core-room','x-3-gold-cellars',
+  'x-4-kedge-bay-ship','x-4-kedge-bay-tidal','x-4-journeys-end-trap','x-4-the-excavation-cache',
+  'x-5-cassius','x-5-estate-of-the-high-wardrobe','x-5-truths-hand-return','x-5-tiberius','b-caelus-blighted-knight',
+  'b-uxmal-the-beastlord','b-chetza-the-feathered-plague','b-bahlak-the-sky-seer','x-6-discarded-prototype','x-6-beasts-loot',
+  'x-m-vaults-of-kamasa','x-m-underground','x-m-merchant','x-m-reliquary','x-m-delirium-shards','x-m-loathsome-mire']),
+  ...forAll(TEXT, ['x-1-geonor-journal','x-1-counts-orders','x-2-jamanra-camp','x-2-testament','x-2-decree']),
+  ...forAll(AGAIN, ['x-m-map-clear','x-any-shrine','x-any-strongbox','x-any-essence','x-any-abyss','x-m-moment-of-zen','x-m-untainted-paradise','x-m-castaway',
+  'x-m-fractured-lake','x-m-ezomyte-megaliths','x-m-ocean','x-m-leylines','x-m-jade-isles','x-m-sacred-reservoir','x-m-derelict-mansion','x-m-sealed-vault','x-m-bodach','x-m-fog','x-m-wombgift']),
+  // One by one
+  'x-1-farrow': { steps: ['Go to Clearfell Encampment and find the Verisium Anvil.', 'You can use it once this quest (The Runeseeker) is done.'], sources: [RUNE] },
+  'x-1-lost-catacombs': { steps: ['Go to Clearfell Encampment and find the Verisium Anvil.', 'You can use it: you have done the Catacombs.'], sources: [RUNE] },
+  'x-1-obelisks': { steps: ['The third obelisk brings The Rust King, so his map mark settles it.'] },
+  'x-1-prospero': { steps: ['Press I: the coin is in your bag if you took it.'], sources: [COIN], unsure: 'what the coin does, and whether it is ever used up.' },
+  'x-1-freythorn-charm': { steps: ['Talk to Finn in town. If he still offers a charm, take it.'] },
+  'x-2-well-of-souls': { steps: ['Nothing to tick off. Use the Well when you have a desecrated item.'] },
+  'x-3-golden-emblem': { steps: ['Press I. A Golden Emblem in your bag is not sold yet: sell it to Oswald.'], unsure: 'no source shows a record once it is sold.' },
+  'x-3-chained-beast': { steps: ['Nothing to tick off. It only adds a beast to Varric’s battles.'] },
+  'x-3-the-azak-bog-spear': { steps: ['Press I. The Ghastly Spear in your bag: take it to Servi and pick the Thawing Charm.', 'The Thawing Charm in your bag or charm slot and no spear: done.'] },
+  'x-4-isle-of-kin-spire': { steps: ['Nothing to keep. The buff ends when you die or leave the island.'] },
+  'x-4-volcanic-warrens-nest': { steps: ['It only drops a Ruby Ring. Don’t go back for it.'], unsure: LOOT.unsure },
+  'x-4-shrike-island-karui': { steps: ['Druid only: press I, the club is in your bag if you looted it. Duelist and Monk skip it.'] },
+  'x-4-plunders-point': { steps: ['Done once you have talked to Farrow back in Kingsmarch after the Deserted Post.'], unsure: 'no source shows a record of it.' },
+  'x-5-valoras-diary': { steps: ['Open the world map (U). The Den of Pleasure marked: you have read it.'] },
+  'x-5-wall-panel': { steps: ['Nothing to collect. It is only a short way to Madam Valora.'] },
+  'x-5-square-of-the-savi-supply': { steps: ['Nothing to tick off. The supplies only help in the Lumerius fight.'] },
+  'x-5-four-busts': { steps: ['You need it to reach The Undercroft. If you have been there, it is done.'] },
+  'b-doryanis-triumph': { steps: ['If you have reached Kingsmarch (Act 4), it is done.'] },
+  // Endgame
+  'x-m-boons': { steps: ['Press I. A Boon in your bag is not used yet: right-click it.',
+    'Olroth’s: with every other reward, the passive tree (P) shows 25 weapon set points.',
+    'Uhtred’s: with all campaign Spirit, the character screen (C) shows 110 without gear Spirit.'],
+    sources: [BONUS, WSP], unsure: 'no source shows a list of used Boons. Vorana’s and Medved’s hide among your gear’s numbers.' },
+  'x-m-martyr': { steps: ['Taking it puts “You have received a Passive Skill Point.” in the chat.',
+    'Not sure? Go back to the top chamber of the Site of the Chosen. Golden orb there: click it.'],
+    sources: [MARTYR], unsure: 'whether the orb is gone once you have taken it.' },
+  'x-m-locust': { steps: ['Ritualist only. Press P: Devotion to the King lit in your Ascendancy means you have it.'] },
+  'x-m-abyssal-lich': { steps: ['Lich only. Press P: the four changed passives in your Ascendancy mean you have it.'] },
+  'x-m-great-beasts': { steps: ['Open Hilda’s Atlas board: one point for each beast you have killed.'] },
+  'x-m-jado': { steps: ['If you have Jado’s Atlas board, it is done.'] },
+  'x-m-corrupted-nexus': { steps: ['If you have Doryani’s Atlas board, you have done the three.'] },
+  'x-m-ritual': { steps: ['Open the Atlas tree (Ctrl+U). Ritual’s own tree there: done.'], sources: [KEYS] },
+  'x-m-abyss': { steps: ['Open the Atlas tree (Ctrl+U). Abyss’s own tree there: done.'], sources: [KEYS] },
+  'x-m-makoto': { steps: ['Check your bag (I) and stash for the sword Makoto.'] },
+  'x-m-taming': { steps: ['Check your bag (I), stash and ring slots for The Taming.'] },
+  'x-m-loreweave': { steps: ['Check your bag (I) and stash for Loreweave. It can be made again.'] },
 };
 
 /** The data page of a mark, whose field "Once completed" has the text. */
@@ -441,4 +522,7 @@ export const MARKS: Record<string, [text: string, page: string, settled?: true]>
   'b-tavakai-the-ngakuramakoi': ['He would break his people beneath his destiny.', 'g6_4_boss', true],
   'x-6-domain-of-the-beas-crystals': ['At the world’s end, these crystals persist.', 'g6_6_1_essences', true],
   'x-6-nexus-of-nightmare-boxes': ['Desires of dream born into waking reality.', 'g6_6_2_strongboxes', true],
+  g1i: ['Finally the family can all rest together.', 'g1_7_lachlann'],
+  g1k: ['Was that a man? Insects? One of the trees?', 'g1_12_kinginthemists'],
+  'x-1-obelisks': ['The metal is silent now, maybe this battlefield can finally rest.', 'g1_5_rustking', true],
 };

@@ -60,14 +60,14 @@ export function HaveIt({ id, checks = {} }: { id: string; checks?: Record<string
   const points = items.find(([item]) => item === id)?.[3].wp;
   const others = items.reduce((total, [item, , , reward]) => total + (item !== id && item in checks ? reward.wp ?? 0 : 0), 0);
   const sources = [...(proof?.sources ?? []), ...(page ? [markPage(page)] : [])];
-  return sources.length > 0 ? (
+  return proof || markText ? (
     <details className="how">
       <summary>Do I have it? Check</summary>
       {proof && <Steps steps={proof.steps} />}
       {points && <p>Going by your other ticks: <b>{others + points}</b> means you have it, <b>{others}</b> means you don’t.</p>}
       {markText && <p>World map (U): point at its mark. “{markText}” means {settled ? 'it is done.' : 'the place is done, but what you got there may still be in your bag.'}</p>}
       {proof?.unsure && <p className="note">Not confirmed: {proof.unsure}</p>}
-      <SourceLine sources={sources} />
+      {sources.length > 0 && <SourceLine sources={sources} />}
     </details>
   ) : null;
 }
