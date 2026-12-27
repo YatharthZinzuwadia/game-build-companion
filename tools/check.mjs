@@ -13,7 +13,7 @@ import { ITEM_PLANS } from '../src/data/found/index.ts';
 import { gemWorksWith } from '../src/lib/items.ts';
 import { rowsFor } from '../src/lib/where.ts';
 import { HOW, THINGS } from '../src/data/how.ts';
-import { PROOF } from '../src/data/proof.ts';
+import { MARKS, PROOF } from '../src/data/proof.ts';
 import { SUP } from '../src/data/supports.ts';
 import { AREA_LIST, bossId, builtIn } from '../src/lib/areas.ts';
 
@@ -205,6 +205,7 @@ for (const id of Object.keys(HOW)) need(ids.includes(id) || freeGems.some((gem) 
 for (const id of ids) need(HOW[id] || id === 'e9', `HOW: checklist item ${id} has no steps`);
 // Ways to check that something is done belong to something with a tick, and need steps and a source.
 const ticks = new Set([...ids, ...known.keys(), ...freeGems.map((gem) => gem.id), ...activities.map((item) => item.id), ...ASCEND_BY.map((_, i) => `asc${i + 1}`)]);
+for (const id of Object.keys(MARKS)) need(id in PROOF, `MARKS: "${id}" has no entry in PROOF`);
 for (const [id, { steps, sources }] of Object.entries(PROOF)) {
   need(ticks.has(id), `PROOF: unknown id "${id}"`);
   need(steps.length > 0 && sources.length > 0 && sources.every(([url]) => url.startsWith('https://')), `PROOF: ${id} lacks steps or a linked source`);

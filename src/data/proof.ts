@@ -220,3 +220,38 @@ export const PROOF: Record<string, Proof> = {
     'Still closed: kill five map bosses inside the fog of a Mirror of Delirium.'],
     sources: [['https://conquestcapped.com/guides/path-of-exile-2/delirium-league-guide/', 'Delirium, 12 Dec']] },
 };
+
+/** The data page of a mark, whose field "Once completed" has the text. */
+export const markPage = (page: string): Source => [`https://pathofexile2.th.gl/db/campaign/campaign_${page}`, 'Map marks, game data'];
+
+/** What the mark on the world map reads once the place is done, in the game's words. `true`: that settles it.
+    The others only show that the fight is over: the book, skull or potion from it may still lie in your bag. */
+export const MARKS: Record<string, [text: string, page: string, settled?: true]> = {
+  a1a: ['Back in their rightful hands.', 'g1_13_2_renlyforge', true],
+  a1b: ['This wolf head seems to hold power even after the Crone is dead.', 'g1_2_carrioncrone'],
+  a1c: ['The monstrosity is slain but this place is no quieter.', 'g1_11_crowbell'],
+  a1d: ['Was that a man? Insects? One of the trees?', 'g1_12_kinginthemists'],
+  a1e: ['Such beautiful music has been returned to the forest.', 'g1_13_1_unalute'],
+  a1f: ['There is no safety in a church when such a beast lurks at the centre of it.', 'g1_15_candlemass'],
+  a1g: ['Their blood is your blood. May none spill.', 'g1_8_conquerorsbloodbasin', true],
+  a2a: ['…she knew the consequences…', 'g2_4_1_kabala'],
+  a2b: ['…where the Third Pact was forged… +1 Charm Slot', 'g2_6_fragmentaltar', true],
+  a2c: ['…she will be remembered.', 'g2_8_finalletter'],
+  a2d: ['…make a legend of yourself…', 'g2_9_2_lightningshrine', true],
+  a3a: ['…a shame that such a majestic creature is gone…', 'g3_3_silverback'],
+  a3c: ['…should have left him to suffer…', 'g3_6_1_blackjaw'],
+  a3d: ['…a good day in the jungle, indeed.', 'g3_7_ignagduk'],
+  a3e: ['…a strange power, but worth the price?…', 'g3_16_bloodsacrifice', true],
+  a4b: ['Monkey business solved.', 'g4_4_2_yamaboss'],
+  a4c: ['…5% increased Maximum Mana', 'g4_4_1_navalireward', true],
+  a4d: ['The ancestors favour you.', 'g4_4_2_tattoos', true],
+  a4e: ['…even the mightiest must fall…', 'g4_1_1_blindbeast'],
+  a4f: ['…won’t be eating anyone anymore…', 'g4_3_1_greatwhiteone'],
+  a4g: ['Her scales weigh only truth.', 'g4_5_1goddessofjustice', true],
+  a5a: ['The water flows once more.', 'g5_3_1_waterwheel'],
+  a5b: ['Thrax’s reign as champion has ended.', 'g5_6_boss'],
+  a5c: ['Nothing left of the man beneath the blight.', 'g5_8_2_boss'],
+  a5d: ['An audience of one for Armando’s last performance.', 'g5_4_boss'],
+  a6a: ['She’d see it all burn before admitting defeat.', 'g6_5_boss'],
+  a6b: ['Naught is left of the Beast but the visceral stain of its last cataclysm.', 'g6_6_2_boss'],
+};

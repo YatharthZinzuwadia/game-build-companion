@@ -2,7 +2,7 @@
 // Small pieces used by several tabs.
 import { Fragment, type ReactNode } from 'react';
 import { ACTS } from '@/data/campaign';
-import { PROOF } from '@/data/proof';
+import { MARKS, PROOF, markPage } from '@/data/proof';
 import { PICKS } from '@/data/where';
 import { buttonLock } from '@/lib/guide';
 import type { Note, Reward, Source, Step, WeaponSet } from '@/lib/types';
@@ -54,6 +54,7 @@ export function HowTo({ steps, open }: { steps: string[]; open?: boolean }) {
 /** How to check in the game that something is done. Renders nothing while no way of checking is known. */
 export function HaveIt({ id, checks = {} }: { id: string; checks?: Record<string, 1> }) {
   const proof = PROOF[id];
+  const [markText, page, settled] = MARKS[id] ?? [];
   // Weapon set points have only a total in the game. The other ticks say what that total should be.
   const items = ACTS.flatMap((act) => act.items);
   const points = items.find(([item]) => item === id)?.[3].wp;
@@ -63,8 +64,9 @@ export function HaveIt({ id, checks = {} }: { id: string; checks?: Record<string
       <summary>Do I have it? Check</summary>
       <Steps steps={proof.steps} />
       {points && <p>Going by your other ticks: <b>{others + points}</b> means you have it, <b>{others}</b> means you don’t.</p>}
+      {markText && <p>World map (U): point at its mark. “{markText}” means {settled ? 'it is done.' : 'the place is done, but what you got there may still be in your bag.'}</p>}
       {proof.unsure && <p className="note">Not confirmed: {proof.unsure}</p>}
-      <SourceLine sources={proof.sources} />
+      <SourceLine sources={page ? [...proof.sources, markPage(page)] : proof.sources} />
     </details>
   ) : null;
 }
