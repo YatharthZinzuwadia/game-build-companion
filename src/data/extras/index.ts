@@ -2,11 +2,12 @@
 // The first three builds have these rows inside loot.ts, where.ts and farming.ts. Both show the same way.
 import type { ActId, Advice, BuildExtras } from '../../lib/types.ts';
 import { mercenary } from './mercenary.ts';
+import { monkBlades } from './monk-wb.ts';
 import { ranger } from './ranger.ts';
 import { shadow } from './shadow.ts';
 import { warrior } from './warrior.ts';
 
-export const EXTRAS: Record<string, BuildExtras> = { ranger, mercenary, shadow, warrior };
+export const EXTRAS: Record<string, BuildExtras> = { 'monk-wb': monkBlades, ranger, mercenary, shadow, warrior };
 
 type Table = 'spare' | 'remnants' | 'unlocks' | 'bases' | 'missing' | 'orbs';
 const tag = (id: string, rows: Omit<Advice, 'build'>[] = []): Advice[] => rows.map((row) => ({ ...row, build: id }));

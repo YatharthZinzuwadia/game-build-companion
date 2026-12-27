@@ -23,6 +23,14 @@ export const JEWELS: Record<string, JewelPlan> = {
     proof: 'Worn by two strong players of this build, and named by a jewel guide.',
     sources: [['https://www.poebuilds.cc/poe2/build/wFSaoY38KQw', 'Player 1, 18 Dec'], ['https://www.poebuilds.cc/poe2/build/h1hfMg1Lyi0', 'Player 2, 10 Dec'], JEWEL_GUIDE],
   },
+  'monk-wb': {
+    wants: [
+      { colour: 'Sapphire', lines: ['increased Chaos Damage', 'increased maximum Energy Shield', 'increased Mana Regeneration Rate'] },
+      { colour: 'Emerald', lines: ['increased Attack Speed', 'increased Evasion Rating'] },
+    ],
+    proof: 'Its guide wears two Sapphires and one Emerald with these lines.',
+    sources: [['https://rankedboost.com/path-of-exile-2/builds/whirling-blades-acolyte-of-chayula/', 'Whirling Blades guide, 21 Dec'], pob('ModJewel.lua')],
+  },
   druid: {
     wants: [{ colour: 'Ruby', lines: ['increased Totem Damage', 'increased Attack Damage', 'increased Global Physical Damage', 'to Maximum Rage'] }],
     proof: 'The kinds of damage its guide asks for. The order among them is our own.',

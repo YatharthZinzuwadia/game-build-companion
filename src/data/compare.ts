@@ -13,6 +13,8 @@ const POISONBURST: Source = ['https://conquestcapped.com/guides/path-of-exile-2/
 const POISONBURST_START: Source = ['https://poe2source.com/build-guides/poisonburst-arrow-acolyte-of-chayula', 'Monk guide'];
 const ICE_SHOT: Source = ['https://conquestcapped.com/guides/path-of-exile-2/ice-shot-deadeye-build/', 'Ranger guide, 15 Dec'];
 const INCENDIARY: Source = ['https://conquestcapped.com/guides/path-of-exile-2/incendiary-shot-gemling-build/', 'Mercenary guide, 16 Dec'];
+const BLADES: Source = ['https://rankedboost.com/path-of-exile-2/builds/whirling-blades-acolyte-of-chayula/', 'Whirling Blades guide, 21 Dec'];
+const DECAY: Source = ['https://conquestcapped.com/guides/path-of-exile-2/acolyte-of-decay-build/', 'Acolyte of Decay guide, 15 Dec'];
 const GAS_ARROW: Source = ['https://conquestcapped.com/guides/path-of-exile-2/gas-arrow-infiltrator-build/', 'Shadow guide, 16 Dec'];
 const SUNDER_TITAN: Source = ['https://conquestcapped.com/guides/path-of-exile-2/sunder-titan-build/', 'Titan guide, 16 Dec'];
 const SUNDER_START: Source = ['https://www.poe-vault.com/poe2/druid/shaman/spell-totems-leveling-guide', 'Druid guide, 17 Dec'];
@@ -67,6 +69,20 @@ export const COMPARE: Record<string, Compared> = {
       patch: ['Buff: Herald of Plague hits 3–5 enemies, was 1', PATCH_NOTES],
     },
     ladder: { build: ['Monks playing Poisonburst', 767], ascendancy: ['All Acolytes of Chayula', 16933], url: `${NINJA}?class=Acolyte+of+Chayula` },
+  },
+  'monk-wb': {
+    facts: {
+      tier: ['A', PACESTAT],
+      difficulty: ['Medium', PACESTAT],
+      start: ['Level 41. Other dagger skills before that', BLADES],
+      unique: ["Winter's Bite. Rare daggers work until you buy it", ['https://raiddex.com/en/path-of-exile-2/builds/whirling-blades-acolyte-of-chayula', 'Whirling Blades page, 24 Dec']],
+      cheap: ["About 101 Exalted, without Winter's Bite", DECAY],
+      costly: ['About 194 Divine, for a more expensive version', DECAY],
+      high: ['71%', RAIDRELAY],
+      patch: ["Winter's Bite freezes each enemy only once. Blade Vortex lasts longer", PATCH_NOTES],
+    },
+    // Counted a day earlier than the others.
+    ladder: { build: ['Monks playing Whirling Blades (24 Dec)', 7565], url: RAIDRELAY[0] },
   },
   ranger: {
     facts: {

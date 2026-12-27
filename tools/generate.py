@@ -33,6 +33,7 @@ BUILDS = {
                'attributes': ['ranger.attributes'], 'attribute_changes': {1: 'ranger.final-attributes'}, 'class_options': True, 'fill': True},
     'mercenary': {'class': 'Mercenary', 'ascendancy': 'Gemling Legionnaire', 'stages': ['mercenary.campaign', 'mercenary.maps'], 'stage_levels': {1: 65}, 'shared': True,
                   'attributes': ['mercenary.campaign-attributes'], 'attribute_changes': {1: 'mercenary.maps-attributes'}, 'class_options': True},
+    'monk-wb': {'class': 'Monk', 'ascendancy': 'Acolyte of Chayula', 'stages': ['monk-wb.tree'], 'stage_levels': {}, 'attributes': ['monk-wb.attributes'], 'class_options': False},
     'shadow': {'class': 'Shadow', 'ascendancy': 'Infiltrator', 'stages': ['shadow.traps', 'shadow.gas', 'shadow.gasmap', 'shadow.gasmax'], 'stage_levels': {1: 65, 2: 77, 3: 90},
                'attributes': ['shadow.traps-attributes'], 'attribute_changes': {1: 'shadow.gas-attributes'}, 'class_options': True},
     'warrior': {'class': 'Warrior', 'ascendancy': 'Titan', 'stages': ['warrior.tree'], 'stage_levels': {}, 'attributes': ['warrior.attributes'], 'class_options': False},

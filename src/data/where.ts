@@ -54,6 +54,9 @@ export const ITEMS: Record<string, Where> = {
   Flamewalker: { text: 'It comes with Birth of Fury.', source: GEM_DATA },
   'The Flame of Hope': { text: 'Buy it with Instant Buyout at level 65. It cost about 30 Exalted Orbs on 25 Dec, and the price is falling.', map: TRADE_SITE, source: ['https://www.poe2way.com/db/unique/the-flame-of-hope/en', 'Price, 25 Dec'] },
   'Birth of Fury': { text: 'Buy it with Instant Buyout at level 65. It cost about 9 Exalted Orbs on 16 Dec.', map: TRADE_SITE, source: ['https://conquestcapped.com/guides/path-of-exile-2/gas-arrow-infiltrator-build/', 'Shadow guide, 16 Dec'] },
+  "Winter's Bite": { text: 'Buy it with Instant Buyout as soon as you can pay. It cost about 2.1 Divine Orbs on 15 Dec.', map: TRADE_SITE, source: ['https://conquestcapped.com/guides/path-of-exile-2/acolyte-of-decay-build/', 'Acolyte of Decay guide, 15 Dec'] },
+  'Essentia Sanguis': { text: 'Buy it with Instant Buyout. It cost about 150 Exalted Orbs on 15 Dec.', map: TRADE_SITE, source: ['https://conquestcapped.com/guides/path-of-exile-2/acolyte-of-decay-build/', 'Acolyte of Decay guide, 15 Dec'] },
+  "Dominus' Grasp": { text: 'Buy it at the Currency Exchange. It cost about 25 Exalted Orbs in December.', source: ['https://rankedboost.com/path-of-exile-2/builds/whirling-blades-acolyte-of-chayula/', 'Whirling Blades guide, 21 Dec'] },
   // No price: it was not checked.
   'The Hammer of Faith': { text: 'Buy it with Instant Buyout at level 90.', map: TRADE_SITE, source: TRADING },
   Blackheart: unique('4 Exalted Orbs'),
@@ -66,7 +69,7 @@ export const ITEMS: Record<string, Where> = {
   "Lavianga's Spirits": { text: 'Buy it with Instant Buyout. It cost about 1.5 Divine Orbs on 16 Dec.', map: TRADE_SITE, source: ['https://conquestcapped.com/guides/path-of-exile-2/ice-shot-deadeye-build/', 'Ranger guide, 15 Dec'] },
   // No price: none was checked.
   "Uhtred's Exodus": { text: 'Buy it at the Currency Exchange from level 65.', source: TRADING },
-  ...Object.fromEntries(["Hrimnor's Hymn", 'Thrillsteel', "Ryslatha's Coil", 'Tidebreaker', 'Mist Whisper', 'Surefooted Sigil', 'Grip of Winter', 'Death Rush', 'Belly of the Beast', 'Sands of Silk']
+  ...Object.fromEntries(["Hrimnor's Hymn", 'Thrillsteel', "Ryslatha's Coil", 'Tidebreaker', 'Mist Whisper', 'Surefooted Sigil', 'Grip of Winter', 'Death Rush', 'Belly of the Beast', 'Sands of Silk', 'Ghostmarch']
     .map((name) => [name, { text: 'Buy it with Instant Buyout.', map: TRADE_SITE, source: TRADING }])),
   Mageblood: unique('440 Divine Orbs'),
   "Daresso's Passion": lineage('5 Exalted Orbs', 'any monster'),
