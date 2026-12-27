@@ -2,6 +2,7 @@
 // Small pieces used by several tabs.
 import { Fragment, type ReactNode } from 'react';
 import { ACTS } from '@/data/campaign';
+import { PROOF } from '@/data/proof';
 import { PICKS } from '@/data/where';
 import { buttonLock } from '@/lib/guide';
 import type { Note, Reward, Source, Step, WeaponSet } from '@/lib/types';
@@ -48,6 +49,19 @@ export function HowTo({ steps, open }: { steps: string[]; open?: boolean }) {
       <Steps steps={steps} />
     </details>
   );
+}
+
+/** How to check in the game that something is done. Renders nothing while no way of checking is known. */
+export function HaveIt({ id }: { id: string }) {
+  const proof = PROOF[id];
+  return proof ? (
+    <details className="how">
+      <summary>Do I have it? Check</summary>
+      <Steps steps={proof.steps} />
+      {proof.unsure && <p className="note">Not confirmed: {proof.unsure}</p>}
+      <SourceLine sources={proof.sources} />
+    </details>
+  ) : null;
 }
 
 export const Steps = ({ steps }: { steps: string[] }) => <ol className="steps">{steps.map((step) => <li key={step}><Named>{step}</Named></li>)}</ol>;

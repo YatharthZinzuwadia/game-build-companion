@@ -24,6 +24,7 @@ Types are in `src/lib/types.ts`. `npm run check` finds most mistakes.
 - `where.ts`: where to find things. `TASKS` by checklist id, `PICKS` (quest rewards each build takes), `FREE_GEMS` (own saved ids), `ROUTE`, `VENDORS` and `CUTS` by act, `LOOK` (landmarks by area), `ITEMS` by card name
 - `loot.ts`: the Loot tab: what to do with spares, orbs, runic stones and unwanted items, by act. One order per situation, each with a source; `build` limits a row to one guide, where it replaces the general row with the same `what`
 - `how.ts`: `HOW`, the steps for each checklist item and free gem (by saved id), and `THINGS`, quest items that open a card wherever a text names them. Areas and people get their cards by themselves (`src/lib/things.ts`)
+- `proof.ts`: `PROOF`, how to check in the game that something is done, by saved id. Things without a sourced way of checking are left out
 - `area-notes.ts`: how to cross each area, and which monsters can be blue or yellow there
 - `found/<id>.ts`: the Found it tab: per build, one `ItemPlan` for every kind of weapon, off-hand and armour in `items.json`, with a single order and the gems for it. `npm run check` tests that each gem works with the weapon. Rerun `tools/previews.py` after adding a gem
 - `crafting.ts`: spare items, benches, weapon crafting by level, and orders for jewels (`JEWELS` has the wanted lines per build; `npm run check` asks for them), shown on `/crafting` and the Loot tab

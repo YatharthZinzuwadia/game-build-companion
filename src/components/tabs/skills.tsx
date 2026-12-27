@@ -9,7 +9,7 @@ import type { Source, Stage } from '@/lib/types';
 import { useBuild } from '../build-context';
 import { Named, Preview, PreviewHint } from '../preview';
 import { WhereFor } from '../where';
-import { HowTo, SetBadge, SideNote, SourceLine, SourceLink, StagePicker } from '../ui';
+import { HaveIt, HowTo, SetBadge, SideNote, SourceLine, SourceLink, StagePicker } from '../ui';
 
 // Orb needed for each socket; the first two are free.
 const ORBS = ['', '', 'Lesser', 'Greater', 'Perfect'];
@@ -87,7 +87,7 @@ export function SkillsTab() {
           <div className="scroll">
             <table>
               <thead><tr><th>#</th><th>Where</th><th>Take</th><th>Why</th></tr></thead>
-              <tbody>{build.asc.map((row, i) => <tr key={row[0]}>{row.map((cell, column) => <td key={cell}><Named>{cell}</Named>{column === 1 && <HowTo steps={TRIAL_STEPS[i]} />}</td>)}</tr>)}</tbody>
+              <tbody>{build.asc.map((row, i) => <tr key={row[0]}>{row.map((cell, column) => <td key={cell}><Named>{cell}</Named>{column === 1 && <><HowTo steps={TRIAL_STEPS[i]} /><HaveIt id={`asc${i + 1}`} /></>}</td>)}</tr>)}</tbody>
             </table>
           </div>
           {Object.entries(build.ascNotes ?? {}).map(([row, note]) => <SideNote key={row} note={note} />)}

@@ -20,6 +20,9 @@ export type Source = [url: string, label: string];
 /** A short side note next to the guide's own text, with the page it rests on. */
 export type Note = { text: string; source: Source };
 
+/** How to check in the game that something is done. `unsure` says which part no source confirms. */
+export type Proof = { steps: string[]; sources: Source[]; unsure?: string };
+
 /** How to find something, with an optional map or screenshot to open. */
 export type Where = { text: string; area?: string; source: Source; map?: Source };
 /** A guaranteed uncut gem. Its level is left out when no source states it. */

@@ -12,7 +12,7 @@ import { setCheck, useCharacter, useProgress } from '@/lib/progress-store';
 import type { ActId, Activity, BuildSummary } from '@/lib/types';
 import { Named } from './preview';
 import { StatueSolver } from './statue-solver';
-import { SourceLine, SourceLink, Steps } from './ui';
+import { HaveIt, SourceLine, SourceLink, Steps } from './ui';
 
 const KIND: Record<Activity['kind'], string> = {
   quest: 'Reward', gem: 'Free gem', side: 'Side area', boss: 'Boss', rare: 'Yellow name', magic: 'Blue name', person: 'Person',
@@ -166,6 +166,7 @@ function ActivityCard({ item, checks, toggle }: { item: Activity; checks: Record
         {missable && <p className="warn"><b>Can be missed:</b> {missable}</p>}
         {danger && <p className="warn"><b>Danger:</b> {danger}</p>}
         {unsure && <p className="note">Not confirmed: {unsure}</p>}
+        <HaveIt id={id} />
         {links}
       </div>
     </div>

@@ -13,7 +13,7 @@ import { areaHref } from '@/lib/areas';
 import { gemName, rowsFor, whereOf } from '@/lib/where';
 import { useBuild } from './build-context';
 import { Named } from './preview';
-import { Check, HowTo, SourceLink } from './ui';
+import { Check, HaveIt, HowTo, SourceLink } from './ui';
 
 /** Level and bosses of each campaign area. */
 const LEVELS = new Map((AREAS as [number, number, string, string[]][]).map(([, level, name, bosses]) => [name, { level, bosses }]));
@@ -29,12 +29,13 @@ export function WhereLine({ where }: { where?: Where }) {
 
 /** The area of a task, a landmark, and the steps. Without steps it falls back to the one-line text. */
 function Directions({ id, where, open }: { id: string; where?: Where; open?: boolean }) {
-  if (!where || !HOW[id]) return <WhereLine where={where} />;
+  if (!where || !HOW[id]) return <><WhereLine where={where} /><HaveIt id={id} /></>;
   const { area, source } = where;
   return (
     <>
       <span className="where">{area && <><b>Where:</b> <Link href={areaHref(area)}>{area}</Link> · </>}<SourceLink source={source} />{HOW_SOURCES[id] && <> · <SourceLink source={HOW_SOURCES[id]} /></>}</span>
       <HowTo steps={HOW[id]} open={open} />
+      <HaveIt id={id} />
     </>
   );
 }

@@ -11,7 +11,7 @@ import { tabHref } from '@/lib/tabs';
 import { useBuild, type Passives } from '../build-context';
 import { Farming } from '../farming';
 import { Named, PassivePreview, Preview, PreviewHint } from '../preview';
-import { Check, HowTo, Sequence, SetBadge, SideNote } from '../ui';
+import { Check, HaveIt, HowTo, Sequence, SetBadge, SideNote } from '../ui';
 import { ActAdvice, TaskLine } from '../where';
 
 export function NowTab() {
@@ -39,7 +39,7 @@ export function NowTab() {
             <header><h2>Ascendancy waiting</h2></header>
             <ul className="todo">
               {trials.map(({ id, i, row: [order, where, take] }) => (
-                <Check key={id} id={id} checks={checks} toggle={toggle} more={<HowTo steps={TRIAL_STEPS[i]} />}>{order}: <b><Named>{take}</Named></b><small>{where}</small></Check>
+                <Check key={id} id={id} checks={checks} toggle={toggle} more={<><HowTo steps={TRIAL_STEPS[i]} /><HaveIt id={`asc${i + 1}`} /></>}>{order}: <b><Named>{take}</Named></b><small>{where}</small></Check>
               ))}
             </ul>
             {trials.map(({ i }) => <SideNote key={i} note={build.ascNotes?.[i]} />)}
