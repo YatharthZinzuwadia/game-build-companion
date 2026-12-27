@@ -98,7 +98,7 @@ export function NowTab() {
           <header><h2>{act.name} to-do</h2>{all('campaign', 'All acts')}</header>
           <Milestones lines={build.milestones[act.id]} />
           <ul className="todo after">
-            {todo.map(([id, task, reward], i) => <Check key={id} id={id} checks={checks} toggle={toggle} more={<TaskLine id={id} buildId={build.id} open={i === 0} />}>{task}<small>{reward}</small></Check>)}
+            {todo.map(([id, task, reward], i) => <Check key={id} id={id} checks={checks} toggle={toggle} more={<TaskLine id={id} buildId={build.id} open={i === 0} checks={checks} />}>{task}<small>{reward}</small></Check>)}
             {!todo.length && <li className="muted">All done in this act.</li>}
           </ul>
         </div>

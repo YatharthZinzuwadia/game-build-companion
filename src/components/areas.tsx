@@ -166,7 +166,7 @@ function ActivityCard({ item, checks, toggle }: { item: Activity; checks: Record
         {missable && <p className="warn"><b>Can be missed:</b> {missable}</p>}
         {danger && <p className="warn"><b>Danger:</b> {danger}</p>}
         {unsure && <p className="note">Not confirmed: {unsure}</p>}
-        <HaveIt id={id} />
+        <HaveIt id={id} checks={checks} />
         {links}
       </div>
     </div>

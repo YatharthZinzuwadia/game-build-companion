@@ -28,24 +28,24 @@ export function WhereLine({ where }: { where?: Where }) {
 }
 
 /** The area of a task, a landmark, and the steps. Without steps it falls back to the one-line text. */
-function Directions({ id, where, open }: { id: string; where?: Where; open?: boolean }) {
-  if (!where || !HOW[id]) return <><WhereLine where={where} /><HaveIt id={id} /></>;
+function Directions({ id, where, open, checks }: { id: string; where?: Where; open?: boolean; checks?: Record<string, 1> }) {
+  if (!where || !HOW[id]) return <><WhereLine where={where} /><HaveIt id={id} checks={checks} /></>;
   const { area, source } = where;
   return (
     <>
       <span className="where">{area && <><b>Where:</b> <Link href={areaHref(area)}>{area}</Link> · </>}<SourceLink source={source} />{HOW_SOURCES[id] && <> · <SourceLink source={HOW_SOURCES[id]} /></>}</span>
       <HowTo steps={HOW[id]} open={open} />
-      <HaveIt id={id} />
+      <HaveIt id={id} checks={checks} />
     </>
   );
 }
 
 /** Where a checklist item is, and which reward the build takes there. */
-export function TaskLine({ id, buildId, open }: { id: string; buildId?: string; open?: boolean }) {
+export function TaskLine({ id, buildId, open, checks }: { id: string; buildId?: string; open?: boolean; checks: Record<string, 1> }) {
   const picks = buildId ? PICKS[buildId] : undefined;
   return (
     <>
-      <Directions id={id} where={TASKS[id]} open={open} />
+      <Directions id={id} where={TASKS[id]} open={open} checks={checks} />
       {picks?.of[id] && <span className="where"><b>Pick:</b> {picks.of[id][0]}. <SourceLink source={picks.of[id][2] ?? picks.source} /></span>}
     </>
   );

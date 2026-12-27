@@ -38,6 +38,8 @@ BUILDS = {
                'attributes': ['shadow.traps-attributes'], 'attribute_changes': {1: 'shadow.gas-attributes'}, 'class_options': True},
     'witch': {'class': 'Witch', 'ascendancy': 'Infernalist', 'stages': ['witch.campaign', 'witch.maps'], 'stage_levels': {1: 65}, 'shared': True,
               'attributes': ['witch.campaign-attributes'], 'attribute_changes': {1: 'witch.maps-attributes'}, 'class_options': True},
+    'sorceress': {'class': 'Sorceress', 'ascendancy': 'Stormweaver', 'stages': ['sorceress.campaign', 'sorceress.spark'], 'stage_levels': {1: 75},
+                  'attributes': ['sorceress.attributes'], 'class_options': True, 'fill': True},
     'warrior': {'class': 'Warrior', 'ascendancy': 'Titan', 'stages': ['warrior.tree'], 'stage_levels': {}, 'attributes': ['warrior.attributes'], 'class_options': False},
 }
 

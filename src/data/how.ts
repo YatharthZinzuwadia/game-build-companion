@@ -103,7 +103,7 @@ export const LOOK_TIPS = {
   steps: [
     'Press Tab and keep the map on. A hidden place shows its name when you come close.',
     'Before you leave, press U and look at the area on the world map. It lists the marked places by name.',
-    'A plus sign there is a permanent reward. It turns grey once you have it.',
+    'A plus sign there is a permanent reward. It can turn grey before you have used the reward, so check the task itself too.',
     'Missed one? Go back by waypoint. No permanent reward locks when you leave an act.',
     'For a fresh area with the monsters back, hold Ctrl, click its waypoint and pick NEW. It also gets a new layout.',
   ],
