@@ -22,7 +22,7 @@ export async function generateMetadata(props: Props): Promise<Metadata> {
   if (!found) return {};
   const { owner, ascendancy } = found;
   return {
-    title: `${ascendancy.name} (${owner.name}): ascendancy passives`,
+    title: `${ascendancy.name} (PoE2 ${owner.name}): every ascendancy passive`,
     description: `Every ${ascendancy.name} passive in Path of Exile 2 patch ${PATCH}: ${ascendancy.notables.slice(0, 5).map((n) => n.name).join(', ')} and more.`,
     alternates: { canonical: `/classes/${owner.id}/${ascendancy.id}` },
   };

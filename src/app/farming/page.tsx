@@ -6,7 +6,7 @@ import { BUILD_SUMMARIES } from '@/data/builds';
 import { FARM_RULES, FARMING } from '@/data/farming';
 
 export const metadata: Metadata = {
-  title: 'Best farming in every act',
+  title: 'PoE2 farming: best spot in every act and in maps',
   description: 'Where to farm levels, uncut gems, gold, orbs and gear in every act and in maps of Path of Exile 2, step by step.',
   alternates: { canonical: '/farming' },
 };

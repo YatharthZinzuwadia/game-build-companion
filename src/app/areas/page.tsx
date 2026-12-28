@@ -2,7 +2,7 @@ import type { Metadata } from 'next';
 import { AreaFinder } from '@/components/areas';
 
 export const metadata: Metadata = {
-  title: 'Every area: what to do, secrets and bosses',
+  title: 'All PoE2 areas: bosses, secrets and rewards',
   description: 'Tick lists for every Path of Exile 2 area: rewards, side areas, bosses, hidden rooms and free gems, with the landmark to look for and the steps.',
   alternates: { canonical: '/areas' },
 };

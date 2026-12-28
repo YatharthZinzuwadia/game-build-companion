@@ -11,6 +11,7 @@ import { AREA_NOTES } from '@/data/area-notes';
 import { ACTS } from '@/data/campaign';
 import { LOOK, LOOK_SOURCE, ROUTE, VENDORS } from '@/data/where';
 import { activitiesOf, areaBySlug, areaHref, AREA_LIST, neighbours } from '@/lib/areas';
+import { areaText } from '@/lib/seo';
 
 type Props = PageProps<'/areas/[area]'>;
 
@@ -19,11 +20,7 @@ export const generateStaticParams = () => AREA_LIST.map(({ name }) => ({ area: a
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const area = areaBySlug((await params).area);
   if (!area) return {};
-  return {
-    title: `${area.name}: everything to do`,
-    description: `${area.name} in Path of Exile 2: rewards, bosses, secrets and nearby areas, step by step.`,
-    alternates: { canonical: areaHref(area.name) },
-  };
+  return { ...areaText(area), alternates: { canonical: areaHref(area.name) } };
 }
 
 /** One area: how to get there, a tick list of everything in it, and where you can go next. */

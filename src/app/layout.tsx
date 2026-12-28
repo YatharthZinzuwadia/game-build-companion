@@ -15,7 +15,7 @@ const display = Barlow_Condensed({ subsets: ['latin'], weight: ['500', '600', '7
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
-  title: { default: `${SITE_NAME}: step-by-step Path of Exile 2 guides`, template: `%s | ${SITE_NAME}` },
+  title: { default: `Path of Exile 2 build guides and campaign checklist | ${SITE_NAME}`, template: `%s | ${SITE_NAME}` },
   description: 'Step-by-step Path of Exile 2 build guides: what to do at your level, passive tree order, gems, gear and a campaign checklist.',
   authors: [{ name: AUTHOR.name, url: AUTHOR.url }],
   creator: `${AUTHOR.name} (${AUTHOR.alias})`,

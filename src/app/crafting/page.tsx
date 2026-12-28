@@ -14,7 +14,7 @@ import { tabHref } from '@/lib/tabs';
 import type { PathData, TreeData } from '@/lib/types';
 
 export const metadata: Metadata = {
-  title: 'Crafting and spare items',
+  title: 'PoE2 crafting guide: what to keep, sell and craft',
   description: 'What to do with spare gear and jewels in Path of Exile 2, and how to craft your weapon at every level, step by step.',
   alternates: { canonical: '/crafting' },
 };

@@ -15,7 +15,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const c = classById((await params).cls);
   if (!c) return {};
   return {
-    title: `${c.name}: ascendancies and builds`,
+    title: `PoE2 ${c.name}: builds and ascendancies`,
     description: `Path of Exile 2 ${c.name} in patch ${PATCH}: ${c.ascendancies.map((a) => a.name).join(', ')}, starting attributes and build guides.`,
     alternates: { canonical: `/classes/${c.id}` },
   };

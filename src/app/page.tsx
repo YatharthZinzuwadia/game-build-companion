@@ -1,6 +1,7 @@
 import Link from 'next/link';
 import { BuildCard } from '@/components/build-card';
 import { Continue } from '@/components/continue';
+import { SiteLd } from '@/components/json-ld';
 import { BUILD_SUMMARIES, BUILDS } from '@/data/builds';
 import { CLASS_STYLE, CLASSES, STYLE_SOURCE } from '@/data/classes';
 
@@ -9,6 +10,7 @@ export const metadata = { alternates: { canonical: '/' } };
 export default function Home() {
   return (
     <main className="wrap">
+      <SiteLd />
       <header className="intro">
         <h1>What to do next in Path of Exile 2</h1>
         <p className="muted">Pick a build, set your level, follow the steps.</p>

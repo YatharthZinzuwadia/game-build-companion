@@ -2,7 +2,7 @@ import type { Metadata } from 'next';
 import { AnyClassActs } from '@/components/acts';
 
 export const metadata: Metadata = {
-  title: 'Campaign checklist for any class',
+  title: 'PoE2 campaign checklist: every permanent reward by act',
   description: 'Every permanent reward in the Path of Exile 2 campaign: weapon set points, Spirit, resistances and ascendancy trials, act by act.',
   alternates: { canonical: '/campaign' },
 };
