@@ -16,7 +16,7 @@ Accounts and a database are planned: they go in this repo, behind `src/lib/progr
 Local imports in files that `tools/` or `tests/` load need the `.ts` ending, because Node runs them directly.
 
 ## Map
-- `src/app/`: pages. `builds/[build]/[tab]`, `classes/[cls]/[asc]`, `campaign`, `areas/[area]`, `permanent-buffs`, `vendor-search`, `progress`; `globals.css` is all styling
+- `src/app/`: pages. `builds/[build]/[tab]`, `classes/[cls]/[asc]`, `campaign`, `areas/[area]`, `tier-list`, `permanent-buffs`, `vendor-search`, `progress`; `globals.css` is all styling, fonts are set in `layout.tsx`
 - `src/components/`: `build-shell` (header), `build-context` (state shared by tabs), `acts` (campaign timeline), `search` (Ctrl+K), `rankings` (tier board, class verdicts), `menu` (window over the page), `tabs/` (one file per tab)
 - `src/lib/`: logic without UI: `guide`, `passives`, `draw-tree`, `progress`, `profiles` (profiles, backup codes), `timeline`, `search`, `vendor-search`, `nav` (site menu; where other games would plug in later), `types`; `site.ts` has the patch number, `seo.ts` the search titles and descriptions, `share-image.tsx` the link preview pictures
 - `src/data/builds/`, `found/` (answers for found items), `extras/` (own loot orders): one file per build. `campaign`, `where` (locations), `loot` (orders for items), `how` (steps for each task, quest items), `activities` (what to do per area), `crafting` (jewels, spares, weapon steps), `supports`, `compare`, `rankings` (tiers, best build per class), `classes` sit next to it
