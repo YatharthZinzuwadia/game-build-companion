@@ -138,7 +138,7 @@ function ActivityCard({ item, checks, toggle }: { item: Activity; checks: Record
   const { id, name, kind, secret, spot, steps, tool, get, repeat, repeatNote, reward, worth, missable, danger, unsure, sources } = item;
   const links = <p className="muted small">{sources.map((source, i) => <span key={source[0]}>{i > 0 && ' · '}<SourceLink source={source} /></span>)}</p>;
   return (
-    <div className={`card activity ${id in checks ? 'done' : ''}`}>
+    <div className={`card activity ${id in checks ? 'done' : ''}`} id={id}>
       <label>
         <input type="checkbox" checked={id in checks} onChange={(e) => toggle(id, e.target.checked)} />
         <h3>{name}</h3>
