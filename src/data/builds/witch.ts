@@ -18,7 +18,7 @@ const OWN = 'The guides’ support gems ask for far more Strength and Dexterity 
 export const witch: Build = {
   // id is the saved-progress key and the name in src/data/paths. Never change it.
   id: 'witch', slug: 'minion-infernalist', classId: 'witch', ascendancyId: 'infernalist', color: '#e07a5f',
-  cls: 'Witch', ascendancy: 'Infernalist', name: 'Spectre Minions', pick: false,
+  cls: 'Witch', ascendancy: 'Infernalist', name: 'Spectre Minions',
   facts: [['Weapon', 'Sceptre and focus'], ['Damage', 'Your minions'], ['Main skill', 'Spectres from 42'], ['Difficulty', 'Easy'], ['Core unique', 'None']],
   planner: PLANNER,
   guide: GUIDE,

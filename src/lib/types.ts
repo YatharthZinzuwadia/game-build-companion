@@ -165,7 +165,6 @@ export type Build = {
   cls: string;
   ascendancy: string;
   name: string;
-  pick: boolean;
   /** Last level this guide is written for. Leave out once it is complete. */
   readyTo?: number;
   facts: [label: string, value: string][];
@@ -212,7 +211,7 @@ export type Build = {
 };
 
 /** What the build switcher needs, without the whole guide. */
-export type BuildSummary = Pick<Build, 'id' | 'slug' | 'name' | 'cls' | 'ascendancy' | 'pick' | 'color'>;
+export type BuildSummary = Pick<Build, 'id' | 'slug' | 'name' | 'cls' | 'classId' | 'ascendancy' | 'color'>;
 
 export type Reward = { wp?: number; sp?: number; fire?: number; cold?: number; light?: number };
 export type Act = {

@@ -5,7 +5,7 @@ import type { Build } from '../../lib/types.ts';
 export const monk: Build = {
   // id is the saved-progress key and the name in src/data/paths. Never change it.
   id:'monk', slug:'poisonburst-arrow-acolyte-of-chayula', classId:'monk', ascendancyId:'acolyte-of-chayula', color:'#ab95ff',
-  cls:'Monk', ascendancy:'Acolyte of Chayula', name:'Poisonburst Arrow', pick:false,
+  cls:'Monk', ascendancy:'Acolyte of Chayula', name:'Poisonburst Arrow',
   facts:[['Weapon','Bow + quiver'],['Damage','Poison / chaos'],['Main skill','Poisonburst Arrow'],['Difficulty','Easy'],['Core unique','None']],
   planner:'https://maxroll.gg/poe2/planner/w675g80h',
   guide:'https://maxroll.gg/poe2/build-guides/poisonburst-arrow-acolyte-of-chayula-build-guide',

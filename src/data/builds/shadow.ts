@@ -48,7 +48,7 @@ const RED = 'Every red support needs 5 Strength, and your passives give very lit
 export const shadow: Build = {
   // id is the saved-progress key and the name in src/data/paths. Never change it.
   id: 'shadow', slug: 'gas-arrow-infiltrator', classId: 'shadow', ascendancyId: 'infiltrator', color: '#9bd04f',
-  cls: 'Shadow', ascendancy: 'Infiltrator', name: 'Gas Arrow', pick: false,
+  cls: 'Shadow', ascendancy: 'Infiltrator', name: 'Gas Arrow',
   facts: [['Weapon', 'Traps, then a bow at 65'], ['Damage', 'Cold traps, then fire'], ['Main skill', 'Concussive Trap, then Gas Arrow at 65'], ['Difficulty', 'Medium'], ['Core unique', 'The Flame of Hope']],
   planner: PLANNER,
   guide: GUIDE,

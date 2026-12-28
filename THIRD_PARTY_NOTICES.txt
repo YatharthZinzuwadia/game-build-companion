@@ -3,7 +3,10 @@ Path of Building Community (PoE2), used under the MIT licence below.
 
 Path of Exile 2 and its game content belong to Grinding Gear Games.
 Build choices follow public Maxroll planners and guides, linked in the app.
-The Barlow fonts come from Google Fonts (SIL Open Font License).
+The Alegreya SC and Alegreya Sans fonts come from Google Fonts (SIL Open Font License).
+The class emblems in public/emblems.svg come from https://game-icons.net: by Lorc (Duelist, Monk, Ranger, Shadow, Sorceress),
+Delapouite (Druid, Huntress, Warrior), Carl Olsen (Mercenary) and Skoll (Witch), used under CC BY 3.0
+(https://creativecommons.org/licenses/by/3.0/). Changes: background removed, recoloured, put in one file.
 
 ----
 

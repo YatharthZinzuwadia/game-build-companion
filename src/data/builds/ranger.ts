@@ -22,7 +22,7 @@ const EVASION = ['Life', 'Resistances', 'Evasion'];
 export const ranger: Build = {
   // id is the saved-progress key and the name in src/data/paths. Never change it.
   id: 'ranger', slug: 'ice-shot-deadeye', classId: 'ranger', ascendancyId: 'deadeye', color: '#7cc8e8',
-  cls: 'Ranger', ascendancy: 'Deadeye', name: 'Ice Shot', pick: false,
+  cls: 'Ranger', ascendancy: 'Deadeye', name: 'Ice Shot',
   facts: [['Weapon', 'Bow + quiver'], ['Damage', 'Cold: freeze and shatter'], ['Main skill', 'Ice Shot from 14'], ['Difficulty', 'Easy'], ['Core unique', 'None']],
   planner: 'https://exilesbase.com/poe2/build/ice-shot-deadeye-TRPMNOtGgy',
   guide: 'https://conquestcapped.com/guides/path-of-exile-2/ice-shot-deadeye-build/',

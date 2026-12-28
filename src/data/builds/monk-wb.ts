@@ -19,7 +19,7 @@ const DAGGERS = ['Highest physical damage', 'Attack speed'];
 export const monkBlades: Build = {
   // id is the saved-progress key and the name in src/data/paths. Never change it.
   id: 'monk-wb', slug: 'whirling-blades-acolyte-of-chayula', classId: 'monk', ascendancyId: 'acolyte-of-chayula', color: '#d58ae6',
-  cls: 'Monk', ascendancy: 'Acolyte of Chayula', name: 'Whirling Blades', pick: false,
+  cls: 'Monk', ascendancy: 'Acolyte of Chayula', name: 'Whirling Blades',
   facts: [['Weapon', 'Two daggers'], ['Damage', 'Chaos: Decay explosions'], ['Main skill', 'Whirling Blades from 41'], ['Difficulty', 'Medium'], ['Core unique', "Winter's Bite"]],
   planner: GUIDE,
   guide: GUIDE,

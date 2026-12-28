@@ -36,7 +36,7 @@ const mapSlots = {
 export const huntress: Build = {
   // id is the saved-progress key and the name in src/data/paths. Never change it.
   id: 'huntress', slug: 'tamed-beast-spirit-walker', classId: 'huntress', ascendancyId: 'spirit-walker', color: '#8fbf6a',
-  cls: 'Huntress', ascendancy: 'Spirit Walker', name: 'Tamed Beast', pick: false,
+  cls: 'Huntress', ascendancy: 'Spirit Walker', name: 'Tamed Beast',
   facts: [['Weapon', 'Crossbow, then a sceptre from 22'], ['Damage', 'Your pets'], ['Main skill', 'A tamed boss beast, from about 40'], ['Difficulty', 'Medium'], ['Core unique', 'None']],
   planner: GUIDE,
   guide: GUIDE,

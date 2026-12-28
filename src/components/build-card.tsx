@@ -8,7 +8,7 @@ export function BuildCard({ build, short }: { build: Build; short?: boolean }) {
   const fact = (label: string) => build.facts.find(([name]) => name === label)?.[1];
   return (
     <Link className="card build-card" href={tabHref(build.slug, 'now')} style={{ '--accent': build.color } as CSSProperties}>
-      <header><h3>{build.cls} · {build.name}</h3>{build.pick && <span className="pick">My pick</span>}</header>
+      <header><h3>{build.cls} · {build.name}</h3></header>
       <span className="muted">{build.ascendancy}</span>
       {short ? <span className="small">{fact('Difficulty')} · {fact('Weapon')}</span> : <span className="facts">{build.facts.map(([label, value]) => <span className="fact" key={label}><span>{label}</span><b>{value}</b></span>)}</span>}
     </Link>

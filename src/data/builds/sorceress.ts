@@ -27,7 +27,7 @@ const OWN = 'The skills are the guides’ own. Where their supports ask for more
 export const sorceress: Build = {
   // id is the saved-progress key and the name in src/data/paths. Never change it.
   id: 'sorceress', slug: 'spark-comet-stormweaver', classId: 'sorceress', ascendancyId: 'stormweaver', color: '#6fb7e9',
-  cls: 'Sorceress', ascendancy: 'Stormweaver', name: 'Spark Comet', pick: false,
+  cls: 'Sorceress', ascendancy: 'Stormweaver', name: 'Spark Comet',
   facts: [['Weapon', 'Staff'], ['Damage', 'Fire, then cold from 75'], ['Main skill', 'Ember Fusillade, then Spark from 75'], ['Difficulty', 'Medium'], ['Core unique', 'Call of the Brotherhood (cheap, at 75)']],
   planner: PLANNER,
   guide: GUIDE,

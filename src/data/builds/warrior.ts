@@ -22,7 +22,7 @@ const early = { 'Helmet, body, gloves': ARMOUR, 'Rings ×2': ['Flat damage', 'Li
 export const warrior: Build = {
   // id is the saved-progress key and the name in src/data/paths. Never change it.
   id: 'warrior', slug: 'sunder-titan', classId: 'warrior', ascendancyId: 'titan', color: '#e08a5a',
-  cls: 'Warrior', ascendancy: 'Titan', name: 'Sunder', pick: false,
+  cls: 'Warrior', ascendancy: 'Titan', name: 'Sunder',
   facts: [['Weapon', 'Two-handed mace'], ['Damage', 'Slams: physical and fire'], ['Main skill', 'Sunder from 31'], ['Difficulty', 'Medium'], ['Core unique', 'None']],
   planner: PLANNER,
   guide: GUIDE,
