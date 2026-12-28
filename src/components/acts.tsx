@@ -12,13 +12,13 @@ import { ANY_CHARACTER } from '@/lib/progress';
 import { copyChecks, useProgress } from '@/lib/progress-store';
 import type { BossTips } from '@/lib/bosses';
 import { filterStops, nextStep, rewardTone, splitReward, timelineOf, type NextStep, type TimelineStop } from '@/lib/timeline';
-import type { Act, ActId, BuildSummary, FreeGem } from '@/lib/types';
+import type { Act, ActId, BuildSummary, FreeGem, Source } from '@/lib/types';
 import { setFilter, useFilters } from '@/lib/view-store';
 import { gemName } from '@/lib/where';
 import { useTicks } from './areas';
 import { Named } from './preview';
 import { Milestones } from './tabs/now';
-import { Check, RewardTotals, SourceLink, Steps } from './ui';
+import { Check, RewardTotals, SourceLine, SourceLink, Steps } from './ui';
 import { Directions, TaskLine } from './where';
 
 type Ticks = { checks: Record<string, 1>; toggle: (id: string, on: boolean) => void; /** Shows which quest rewards this build takes. */ buildId?: string };
@@ -98,21 +98,12 @@ function useSeen(active: boolean) {
 
 /** One area: how to get there, its landmark and boss, then what to tick off. */
 function StopRow({ stop: { area, side, wp, how, look, level, bosses, tasks, gems }, nextId, tips, ...ticks }: Ticks & { stop: TimelineStop; nextId?: string; tips: BossTips }) {
-  const plain = bosses.filter((name) => !tips[name]);
   return (
     <li className={`${side ? 'side' : ''} ${tasks.length ? 'has-reward' : ''}`}>
       <h3>{area ? <Link href={areaHref(area)}>{area}</Link> : 'In your maps'}</h3>{level !== undefined && <span className="muted small"> level {level}{wp && ' · waypoint'}{side && ' · side area'}</span>}
       {how && <p><Named>{how}</Named></p>}
       {look && <p><b>Look for:</b> <Named>{look}</Named></p>}
-      {plain.length > 0 && <p className="muted">Boss: {plain.join(', ')}</p>}
-      {bosses.map((name) => tips[name] && (
-        <details className="how" key={name}>
-          <summary>Boss: {name}</summary>
-          <Steps steps={tips[name].steps} />
-          {tips[name].danger && <p className="bad">Danger: {tips[name].danger}</p>}
-          <p className="muted small"><SourceLink source={tips[name].source} /></p>
-        </details>
-      ))}
+      {bosses.map((name) => <BossLine key={name} name={name} {...tips[name]} />)}
       {tasks.length + gems.length > 0 && (
         <ul className="todo">
           {tasks.map((task) => <TaskRow key={task[0]} task={task} now={task[0] === nextId} {...ticks} />)}
@@ -120,6 +111,23 @@ function StopRow({ stop: { area, side, wp, how, look, level, bosses, tasks, gems
         </ul>
       )}
     </li>
+  );
+}
+
+/** A boss with the resistance to bring. The tips for the fight open with a tap. */
+function BossLine({ name, fight, bring }: { name: string } & BossTips[string]) {
+  // Inside a summary a link would fight with the tap that opens it, so there the page is linked below the steps.
+  return (
+    <div className="boss-line">
+      {fight ? (
+        <details className="how">
+          <summary>Boss: {name}{bring && <span className={`bring r-${bring.tone}`}>{bring.text}</span>}</summary>
+          <Steps steps={fight.steps} />
+          {fight.danger && <p className="bad">Danger: {fight.danger}</p>}
+          <SourceLine sources={[fight.source, ...(bring ? [[bring.href, 'Damage types, 24 Dec'] as Source] : [])]} />
+        </details>
+      ) : <><span className="muted">Boss: {name}</span>{bring && <a className={`bring r-${bring.tone}`} href={bring.href} target="_blank" rel="noopener">{bring.text}</a>}</>}
+    </div>
   );
 }
 

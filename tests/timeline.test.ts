@@ -59,5 +59,6 @@ test('at the end, what was skipped comes next, and then nothing', () => {
 test('ascendancy rewards have their own colour', () => assert.equal(rewardTone(ACTS[1].items.find(([id]) => id === 'a2e')!), 'ascend'));
 test('every tip belongs to a boss of the campaign list', () => {
   const bosses = LINES.flatMap(([, stops]) => stops.flatMap((stop) => stop.bosses));
-  assert.ok(bosses.filter((name) => BOSS_TIPS[name]).length >= 35);
+  assert.deepEqual(bosses.filter((name) => !BOSS_TIPS[name]?.bring), ['Heart of the Blight']);
+  assert.ok(bosses.filter((name) => BOSS_TIPS[name]?.fight).length >= 35);
 });

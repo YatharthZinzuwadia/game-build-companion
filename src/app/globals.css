@@ -362,7 +362,7 @@ th{font:600 15px var(--body);color:var(--muted)}
 .totals dt{color:var(--muted);font-size:13px;line-height:1.1}
 .totals dd{margin:0;font-size:15px;line-height:1.15;color:var(--muted)}
 .totals b{color:var(--tone);font-size:17.5px}
-.r-points{--tone:var(--points)} .r-spirit{--tone:var(--spirit)} .r-fire{--tone:var(--fire)} .r-cold{--tone:var(--cold)} .r-light{--tone:var(--light)} .r-gem{--tone:var(--gem)} .r-ascend{--tone:var(--ascend)} .r-unlock{--tone:#d9d2c0}
+.r-points{--tone:var(--points)} .r-spirit{--tone:var(--spirit)} .r-fire{--tone:var(--fire)} .r-cold{--tone:var(--cold)} .r-light{--tone:var(--light)} .r-gem{--tone:var(--gem)} .r-chaos{--tone:#d98ac8} .r-ascend{--tone:var(--ascend)} .r-unlock{--tone:#d9d2c0}
 .next-box{display:flex;flex-wrap:wrap;gap:4px 26px;align-items:center;margin-top:14px;border:1px solid color-mix(in srgb,var(--accent) 45%,var(--line));background:color-mix(in srgb,var(--accent) 8%,var(--panel));padding:8px 14px}
 .next-box>a{flex:1 1 280px;color:inherit;text-decoration:none}
 .next-box>a b{display:block;font:600 19px/1.25 var(--display);color:var(--accent)}
@@ -397,6 +397,11 @@ th{font:600 15px var(--body);color:var(--muted)}
 .task{flex:1 1 230px}
 .reward{color:var(--tone);font-size:15px;line-height:1.3;padding:1px 9px;border:1px solid color-mix(in srgb,var(--tone) 45%,transparent);background:color-mix(in srgb,var(--tone) 9%,transparent)}
 .todo input:checked+span .reward{opacity:.7}
+
+/* A boss and the resistance to bring */
+.boss-line{display:flex;flex-wrap:wrap;gap:0 12px;align-items:center;min-height:32px}
+.boss-line .how{margin:0}
+.bring{color:var(--tone);font-weight:500;font-size:14px;text-decoration-color:color-mix(in srgb,var(--tone) 45%,transparent)}
 
 /* Permanent buffs: one row per reward */
 .buffs{list-style:none;margin:0;padding:0;border-top:1px solid var(--line)}
