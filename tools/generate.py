@@ -1,13 +1,14 @@
 #!/usr/bin/env python3
 """Rebuilds the generated JSON in src/data from tools/trees.txt and Path of Building game data.
 
-Writes tree.json, paths/<build>.json, classes.json and respec.json.
+Writes tree.json, paths/<build>.json, classes.json, respec.json and planner.json (the game's own ids).
 
 Usage: python3 tools/generate.py <path to a PathOfBuilding-PoE2 checkout> [--tree-version 1_0]
 """
 import argparse
 import json
 import math
+import re
 from collections import defaultdict
 from pathlib import Path
 
@@ -474,4 +475,31 @@ for build, conf in BUILDS.items():
     write(f'paths/{build}.json', {'start': index_of[START[build]], 'base': [own['str'], own['dex'], own['int']], 'act': to_indexes(actions_of[build]), 'info': info})
 write('classes.json', classes)
 write('respec.json', RESPEC)
+
+# ---------- the game's own ids, for the files that its Build Planner reads ----------
+gem_ids = defaultdict(list)
+for block in (args.pob / 'src/Data/Gems.lua').read_text(encoding='utf-8').split('\n\t["')[1:]:
+    # Copied exactly: some start with Metadata/Items/Gem/ and most with Metadata/Items/Gems/.
+    game_id = re.search(r'gameId = "(.*?)"', block)[1]
+    # Skills that only a weapon or a unique item gives are no gems you can cut.
+    if 'PlayerDefault' not in game_id and 'SkillGemUnique' not in game_id:
+        gem_ids[re.search(r'\bname = "(.*?)"', block)[1]].append([game_id, bool(re.search(r'\bmeta = true', block))])
+
+
+def gem_entry(name, found):
+    """[id of the skill gem, id of the support gem, whether the game calls it a meta gem]. Of several ids, the one that spells the name wins."""
+    plain = re.sub(r'\W', '', name).lower()
+    best = sorted(found, key=lambda x: (not x[0].lower().endswith('gem' + plain), len(x[0])))
+    pick = lambda support: next((i for i, _ in best if ('SupportGem' in i) == support), None)
+    return [pick(False), pick(True), any(meta for _, meta in found)]
+
+
+asc_ids = {}
+for build, conf in BUILDS.items():
+    own = next(a for c in tree_data['classes'] for a in c['ascendancies'] if a['name'] == conf['ascendancy'])
+    members = {k: n for k, n in NODES.items() if n.get('ascendancyName') == conf['ascendancy']}
+    asc_ids[build] = {'id': own['internalId'], 'start': next(k for k, n in members.items() if n.get('isAscendancyStart')),
+                      'nodes': {k: [n.get('name', ''), n['stringId'], sorted(ADJ[k] & set(members))] for k, n in members.items()}}
+write('planner.json', {'passives': [NODES[k]['stringId'] for k in ids], 'ascendancies': asc_ids,
+                       'gems': {name: gem_entry(name, found) for name, found in sorted(gem_ids.items())}})
 print('wrote src/data')

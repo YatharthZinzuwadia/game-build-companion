@@ -6,7 +6,7 @@ import { ACTS } from '@/data/campaign';
 import { HOW } from '@/data/how';
 import { LOOK_SOURCE, ROUTE } from '@/data/where';
 import { actHref } from '@/lib/acts';
-import { areaHref } from '@/lib/areas';
+import { AREA_LIST, areaHref } from '@/lib/areas';
 import { actIndex } from '@/lib/guide';
 import { ANY_CHARACTER } from '@/lib/progress';
 import { copyChecks, useProgress } from '@/lib/progress-store';
@@ -26,6 +26,8 @@ type Ticks = { checks: Record<string, 1>; toggle: (id: string, on: boolean) => v
 type ActsProps = Ticks & {
   /** Index of the act to highlight. */
   current?: number;
+  /** The character's level, to warn about a next step that is too hard. */
+  level?: number;
   milestones?: Record<ActId, string[]>;
   /** Shows a single act, on its own page. */
   only?: ActId;
@@ -34,7 +36,7 @@ type ActsProps = Ticks & {
 
 const TIMELINES = Object.fromEntries(ACTS.map(({ id }) => [id, timelineOf(id)])) as Record<ActId, TimelineStop[]>;
 
-export function Acts({ checks, toggle, current, milestones, buildId, only, tips }: ActsProps) {
+export function Acts({ checks, toggle, current, level, milestones, buildId, only, tips }: ActsProps) {
   const filters = useFilters();
   const seen = useSeen(!only);
   const acts = ACTS.map((act) => ({ act, ...filterStops(TIMELINES[act.id], checks, filters) }));
@@ -57,7 +59,7 @@ export function Acts({ checks, toggle, current, milestones, buildId, only, tips 
         </nav>
         <RewardTotals checks={checks} buildId={buildId} />
       </div>
-      <NextBox {...step} only={only} />
+      <NextBox {...step} only={only} level={level} />
       <div className="run-filters">
         <Toggle on={filters.hideDone} set={(on) => setFilter('hideDone', on)}>Hide completed</Toggle>
         <Toggle on={filters.speedrun} set={(on) => setFilter('speedrun', on)}>Speedrun only</Toggle>
@@ -153,10 +155,13 @@ function GemRow({ gem, now, checks, toggle }: Ticks & { gem: FreeGem; now: boole
 }
 
 /** What to do next, one press away, and the permanent upgrades you walked past. */
-function NextBox({ next, behind, only }: { next?: NextStep; behind: NextStep[]; only?: ActId }) {
+function NextBox({ next, behind, only, level }: { next?: NextStep; behind: NextStep[]; only?: ActId; level?: number }) {
   // On the page of one act, a step of another act is on that act's own page.
   const href = ({ act, id }: NextStep) => `${only && act !== only ? actHref(act) : ''}#do-${id}`;
   const place = ({ act, area }: NextStep) => `${area ?? 'In your maps'} · ${ACTS.find(({ id }) => id === act)!.name}`;
+  const areaLevel = AREA_LIST.find(({ name }) => name === next?.area)?.level;
+  // More than 3 levels below the monsters you hit for little and earn less experience.
+  const tooHard = level !== undefined && areaLevel !== undefined && areaLevel > level + 3;
   return (
     <div className="next-box">
       {next ? (
@@ -166,6 +171,7 @@ function NextBox({ next, behind, only }: { next?: NextStep; behind: NextStep[]; 
           <span className="muted small">{place(next)}</span>
         </Link>
       ) : <p className="good">Everything here is done.</p>}
+      {tooHard && <p className="small"><b className="bad">This area is level {areaLevel}, you are {level}.</b> <Link href={`${ROUTES.farming}#${ACTS.find(({ id }) => id === next!.act)!.name.toLowerCase().replace(' ', '-')}`}>Get levels first</Link>.</p>}
       {behind.length > 0 && (
         <details className="how">
           <summary>{behind.length} permanent {behind.length > 1 ? 'upgrades' : 'upgrade'} left behind</summary>
@@ -190,7 +196,7 @@ export function OpenActs({ only, builds, tips }: { only?: ActId; builds: BuildSu
           <span className="muted small">Not yours? <Link href={ROUTES.progress}>Reset them</Link></span>
         </div>
       )}
-      <Acts checks={checks} toggle={toggle} only={only} current={owner ? actIndex(level) : undefined} buildId={owner?.id} tips={tips} />
+      <Acts checks={checks} toggle={toggle} only={only} current={owner ? actIndex(level) : undefined} level={owner ? level : undefined} buildId={owner?.id} tips={tips} />
     </>
   );
 }

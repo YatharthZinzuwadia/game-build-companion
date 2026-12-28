@@ -16,3 +16,6 @@ export type TabId = (typeof TABS)[number]['id'];
 
 /** The Now tab is the guide's front page, so it has no address part of its own. */
 export const tabHref = (slug: string, tab: string) => (tab === 'now' ? `${ROUTES.builds}/${slug}` : `${ROUTES.builds}/${slug}/${tab}`);
+
+/** File of a guide for the game's own Build Planner. Its folder is src/app/poe2/builds/[build]/planner.build. */
+export const plannerHref = (slug: string) => `${ROUTES.builds}/${slug}/planner.build`;

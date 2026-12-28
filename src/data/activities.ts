@@ -5,6 +5,7 @@ const MISSABLES: Source = ['https://eso-ui.com/news/path-of-exile-2-act-5-act-6-
 const WALK1: Source = ['https://allthings.how/path-of-exile-2-act-1-walkthrough/', 'Act 1 walkthrough, 22 Dec'];
 const LEVELING1: Source = ['https://domistae.github.io/poe2-leveling/poe2_act1_guide.html', 'Act 1 leveling guide'];
 const TROOPS: Source = ['https://pathofexile2.th.gl/guides/all-army-troops', 'All soldiers, 24 Dec'];
+const ARMY_MINIMUM: Source = ['https://conquestcapped.com/guides/path-of-exile-2/stronghold-troops/', 'Army Power, 18 Dec'];
 const ARMY: Source = ['https://allthings.how/path-of-exile-2-army-missions/', 'Army missions, 21 Dec'];
 const TANGLE: Source = ['https://allthings.how/path-of-exile-2-grim-tangle-entrance/', 'Grim Tangle, 21 Dec'];
 const HUNTING: Source = ['https://allthings.how/path-of-exile-2-hunting-grounds/', 'Hunting Grounds, 22 Dec'];
@@ -82,16 +83,16 @@ const anomaly = (path: string, name: string, spot: string, steps: string[], get:
   sources: [['https://conquestcapped.com/guides/path-of-exile-2/anomaly-maps/', 'Anomaly maps, 13 Dec'], ATLAS_MASTERS, ENDGAME_LEVELING],
 });
 
-/** One of Varric's battles: started from town, so it is listed there. 0 or an empty text when no source says it. */
+/** One of Varric’s battles: started from town, so it is listed there. Power is the least you need to start, not the enemy’s. 0 or an empty text when no source says it. */
 const battle = (act: 1 | 2 | 3 | 4 | 5, path: string, name: string, after: string, supplies: number, power: number, goal: string, get: string): Activity => ({
   id: `x-${act}-battle-${path}`, area: { 1: 'Clearfell Encampment', 2: 'The Ardura Caravan', 3: 'Ziggurat Encampment', 4: 'Kingsmarch', 5: 'The Hideaway' }[act], name: `Battle: ${name}`, kind: 'event', spot: `Varric’s Mission Map.${after && ` It opens after ${after}.`}`,
   steps: [
     `Collect ${supplies || 'enough'} Supplies from the Supplies chests next to broken carts.${supplies ? '' : ' The Mission Map shows the number.'}`,
-    `Hire soldiers at Varric until your Army Power is ${power ? `${power} or more` : 'higher than the number on the Mission Map'}.`,
+    `Hire soldiers at Varric until your Army Power is ${power ? `${power} or more` : 'higher than the number on the Mission Map'}. Then hire every other soldier on offer too, and put all of them on the field.`,
     `Open the Mission Map, pick the ${name} and press Attack.`, goal, 'Open the chests before you leave. You can’t come back.',
   ],
   get, reward: 'random', repeat: 'once', worth: { yes: true, why: after ? 'chests, and the next battle opens.' : 'chests full of loot.' }, danger: 'Supplies and dead soldiers are gone, also when you lose.',
-  sources: act === 1 ? [thing(path, `${name}, Dec 2026`), ARMY] : act === 2 ? [thing('act-2-army-power', 'Act 2 battles, 24 Dec')] : act === 3 ? [SECRETS3] : act === 4 ? [OVERGEAR4, LEVELING4] : [OVERGEAR5],
+  sources: act === 1 ? [thing(path, `${name}, Dec 2026`), ARMY] : act === 2 ? [thing('act-2-army-power', 'Act 2 battles, 24 Dec'), ARMY_MINIMUM] : act === 3 ? [SECRETS3] : act === 4 ? [OVERGEAR4, LEVELING4] : [OVERGEAR5],
 });
 
 /** One of the six Vaal Beacons of Act 3, with the hint from the quest log. */
@@ -186,10 +187,10 @@ export const ACTIVITIES: Partial<Record<ActId, Activity[]>> = {
     { id: 'b-tor-gul-the-defiler', area: 'The Spires of Deshar', name: 'Tor Gul, the Defiler', kind: 'boss', story: true, spot: 'Past the tower with fire braziers. A checkpoint is on the bridge before the arena.', steps: ['Get your fire resistance as high as you can, then chaos resistance.', 'Kill Tor Gul.', 'Talk to Sekhema Asala.'], get: 'The way to the Dreadnought', danger: 'step out of the yellow rune rings, and don’t let the burning edge trap you.', sources: [thing('tor-gul', 'Tor Gul, 24 Dec')] },
     { id: 'b-jamanra-the-abomination', area: 'Dreadnought', name: 'Jamanra, the Abomination', kind: 'boss', story: true, spot: 'At the throne, at the end of the wagons.', steps: ['Bring lightning resistance and armour.', 'Fight from behind.', 'In every sandstorm, stand in the middle of Asala’s dome.', 'Afterwards talk to The Hooded One, in a shrine north-west of the caravan.', 'Ask Sekhema Asala to travel to the Sandswept Marsh.'], get: 'Act 3', danger: 'the sandstorm hurts everywhere outside the dome.', sources: [thing('jamanra-the-abomination', 'Jamanra, 25 Dec')] },
     battle(2, 'bandit-caravan', 'Bandit Caravan', 'you arrive in Act 2', 100, 157, 'Kill Drakkan and take the Bandit Key.', 'The big chest in the wagon Bandit Spoils, and the Catapult for later battles'),
-    battle(2, 'fortified-gate', 'Fortified Gate', 'the Bandit Caravan', 125, 409, 'Bring the Catapult. Kill Vornas and take the Gate Key.', 'The chests in the Treasury'),
-    battle(2, 'serpent-clan-stronghold', 'Serpent Clan Stronghold', 'you kill Kabala', 125, 0, 'Bring the Catapult. Kill Elzarah and take the Serpent Key.', 'The chests in the Serpent’s Hoard'),
-    battle(2, 'sacred-temple', 'Sacred Temple', 'the Fortified Gate', 150, 532, 'Kill all enemy soldiers.', '3 chests by the wagons on the right'),
-    battle(2, 'arid-reservoir', 'Arid Reservoir', 'the Sacred Temple', 200, 719, 'Bring the Catapult. Kill Azmadi and take the Reservoir Key.', '6 chests'),
+    battle(2, 'fortified-gate', 'Fortified Gate', 'the Bandit Caravan', 125, 261, 'Bring the Catapult. Kill Vornas and take the Gate Key.', 'The chests in the Treasury'),
+    battle(2, 'serpent-clan-stronghold', 'Serpent Clan Stronghold', 'you kill Kabala', 125, 288, 'Bring the Catapult. Kill Elzarah and take the Serpent Key.', 'The chests in the Serpent’s Hoard'),
+    battle(2, 'sacred-temple', 'Sacred Temple', 'the Fortified Gate', 150, 306, 'Kill all enemy soldiers.', '3 chests by the wagons on the right'),
+    battle(2, 'arid-reservoir', 'Arid Reservoir', 'the Sacred Temple', 200, 395, 'Bring the Catapult. Kill Azmadi and take the Reservoir Key.', '6 chests'),
   ],
   act3: [
     { id: 'x-3-sandswept-marsh-orok', area: 'Sandswept Marsh', name: 'Orok Campfire', kind: 'chest', secret: true, spot: 'A camp with a fire. The map marks it as Orok Campfire.', steps: ['Kill the two yellow-named enemies, Garkam and Ranbu.', 'Open the basket at the fire.'], get: 'Lesser Jeweller’s Orb', reward: 'fixed', worth: { yes: true, why: 'a guaranteed third support socket for a skill.' }, sources: [ACT3, TIPS] },
@@ -270,7 +271,7 @@ export const ACTIVITIES: Partial<Record<ActId, Activity[]>> = {
     { id: 'x-4-bathysphere', area: 'Kedge Bay', name: 'Marooned Bathysphere', kind: 'event', spot: 'The map marks it as Marooned Bathysphere.', steps: ['Do it if you pass it.'], get: 'A soldier for the league battles', worth: { yes: false, why: 'it only gives soldiers for Varric’s battles.' }, sources: [TROOPS] },
     { id: 'x-4-hartlin', area: "Journey's End", name: 'Captain Hartlin', kind: 'boss', story: true, steps: ['Summon Tujen and talk.', 'Kill Captain Hartlin.', 'Pick up the Verisium Ingots and take them to Dannig in Kingsmarch.'], get: 'Verisium Ingots, for the spikes that free Freya', danger: 'a ghostly anchor marks your spot. Roll out before it lands.', sources: [MAP4, SECRETS4] },
     { id: 'x-4-veron', area: 'Abandoned Prison', name: 'Veron, Eternal Vivisector', kind: 'rare', steps: ['Kill it if you see it.'], get: 'A soldier for the league battles', worth: { yes: false, why: 'it only gives soldiers for Varric’s battles.' }, sources: [LEVELING4, TROOPS] },
-    { id: 'x-4-ichor', area: 'Solitary Confinement', name: 'Blood Behind Bars', kind: 'puzzle', secret: true, spot: 'A passage sealed with blood. The map marks it as Ichor of Isolation.', steps: ['Summon Varric at the passage and talk to him.', 'Use the Blood Basin.', 'Kill the Sanguar Acolyte. Stand close: in Act 2 you can only hurt it from within 3 metres.'], get: 'A soldier for the league battles', worth: { yes: true, why: 'it is one of Varric’s league quests.' }, sources: [OVERGEAR4, thing('sanguar-tomb', 'Blood Basins, 24 Dec'), TROOPS] },
+    { id: 'x-4-ichor', area: 'Solitary Confinement', name: 'Blood Behind Bars', kind: 'puzzle', secret: true, spot: 'A passage sealed with blood. The map marks it as Ichor of Isolation.', steps: ['Summon Varric at the passage and talk to him.', 'Use the Blood Basin.', 'Kill the Sanguar Acolyte. Stand close: in Act 2 you can only hurt it from within 3 metres.'], get: 'A soldier for the league battles', worth: { yes: true, why: 'it is one of Varric’s league quests.' }, sources: [OVERGEAR4, thing('sanguar-tomb', 'Blood Basins, 24 Dec'), ARMY_MINIMUM] },
     { id: 'b-diamora-the-song-of-death', area: 'Singing Caverns', name: 'Diamora, the Song of Death', kind: 'boss', story: true, steps: ['Wear your Thawing Charm. It frees you when you are frozen.', 'Kill Diamora.', 'Summon The Hooded One.', 'Look for a cage near the arena: Matiki can be here. Click it.'], get: 'A piece of the Weapon. Three pieces open Arastas.', danger: 'Diamora freezes you.', sources: [ACT4] },
     { id: 'b-torvian-hand-of-the-saviour', area: 'Arastas', name: 'Torvian, Hand of the Saviour', kind: 'boss', story: true, spot: 'After the ambush behind the forcefield.', steps: ['Kill Torvian.', 'Go on to The Excavation.'], get: 'The way to The Excavation', sources: [ACT4, OVERGEAR4] },
     { id: 'b-benedictus-first-herald-of-utopia', area: 'The Excavation', name: 'Benedictus, First Herald of Utopia', kind: 'boss', story: true, spot: 'At the bottom of the dig.', steps: ['Kill Benedictus.', 'Go into the Excavated Site.', 'Go back to Kingsmarch and talk to Rhodri.', 'Let The Hooded One put the Weapon together.'], get: 'The Weapon, and the way to Ngakanu', sources: [ACT4, SPEEDRUN] },

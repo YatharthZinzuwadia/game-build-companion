@@ -7,5 +7,5 @@ import { Acts } from '../acts';
 
 export function CampaignTab({ tips }: { tips: BossTips }) {
   const { build, level, checks, toggle } = useBuild();
-  return <Acts checks={checks} toggle={toggle} current={actIndex(level)} milestones={build.milestones} buildId={build.id} tips={tips} />;
+  return <Acts checks={checks} toggle={toggle} current={actIndex(level)} level={level} milestones={build.milestones} buildId={build.id} tips={tips} />;
 }

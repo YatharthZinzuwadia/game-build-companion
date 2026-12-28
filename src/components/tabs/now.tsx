@@ -10,6 +10,7 @@ import { changeText, cursorForLevel, focusNode, nextAdds, pointsIn, SET_NAME, st
 import { tabHref } from '@/lib/tabs';
 import { useBuild, type Passives } from '../build-context';
 import { Farming } from '../farming';
+import { InGame, LootFilter } from '../in-game';
 import { Named, PassivePreview, Preview, PreviewHint } from '../preview';
 import { Check, HaveIt, HowTo, Sequence, SetBadge, SideNote } from '../ui';
 import { ActAdvice, TaskLine } from '../where';
@@ -105,6 +106,8 @@ export function NowTab() {
 
         <Farming act={act.id} level={level} />
         <ActAdvice act={act.id} now />
+        <InGame />
+        <LootFilter />
       </div>
     </>
   );

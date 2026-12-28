@@ -4,6 +4,7 @@ import { useCallback, useEffect, useRef, useState, type PointerEvent } from 'rea
 import { centerOn, clampZoom, drawTree, fitNodes, nodeAt } from '@/lib/draw-tree';
 import { changeText, nextAdds, nodeCard, nodeInfo, pointsIn, SET_NAME, stateAt } from '@/lib/passives';
 import { resolveCursor, useBuild, type Passives } from '../build-context';
+import { InGame } from '../in-game';
 import { usePreviews } from '../preview';
 
 export function TreeTab() {
@@ -186,6 +187,7 @@ function TreeView({ tree, path }: Passives) {
       <p className="legend">
         <span><i className="k0" />Allocate (both sets)</span><span><i className="k1" />Weapon set I</span><span><i className="k2" />Set II</span><span><i className="k3" />Set III</span><span><i className="kn" />Coming next</span><span><i className="kr" />Refund</span>
       </p>
+      <InGame />
     </>
   );
 }
