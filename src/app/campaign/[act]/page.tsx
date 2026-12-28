@@ -30,7 +30,7 @@ export default async function ActPage({ params }: Props) {
       <Crumbs trail={[['/campaign', 'Campaign']]} here={act.name} />
       <header className="intro">
         <h1>{act.id === 'maps' ? 'Endgame' : act.name} checklist</h1>
-        <p className="muted">Level {act.lv[0]} to {act.lv[1]} · Town: {act.hub} · Last boss: {act.boss}</p>
+        <p className="muted">For any class: the route, every permanent reward and what is in each area.</p>
       </header>
       <div className="progress-dependent"><AnyClassActs only={act.id} /></div>
       {areas.length > 0 && (
