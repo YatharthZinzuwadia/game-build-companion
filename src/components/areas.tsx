@@ -7,8 +7,7 @@ import { ACTS } from '@/data/campaign';
 import { LOOK_TIPS } from '@/data/how';
 import { activitiesOf, AREA_LIST, areaHref, grouped, matches, neighbours, type Area } from '@/lib/areas';
 import { actIndex } from '@/lib/guide';
-import { ANY_CHARACTER } from '@/lib/progress';
-import { setCheck, useCharacter, useProgress } from '@/lib/progress-store';
+import { useOpenCharacter } from '@/lib/progress-store';
 import type { ActId, Activity, BuildSummary } from '@/lib/types';
 import { Named } from './preview';
 import { StatueSolver } from './statue-solver';
@@ -30,11 +29,10 @@ const FILTERS: Record<string, (item: Activity) => boolean> = {
 const ITEMS = new Map(AREA_LIST.map(({ name }) => [name, activitiesOf(name)]));
 const TABS = ACTS.filter(({ id }) => AREA_LIST.some((area) => area.act === id));
 
-/** Ticks belong to the character of the last opened guide. */
+/** The open character, with its build when `builds` holds it. */
 export function useTicks(builds: BuildSummary[] = []) {
-  const id = useProgress().build ?? ANY_CHARACTER;
-  const { level, checks } = useCharacter(id);
-  return { level, checks, toggle: (key: string, on: boolean) => setCheck(id, key, on), owner: builds.find((b) => b.id === id) };
+  const open = useOpenCharacter();
+  return { ...open, owner: builds.find((b) => b.id === open.id) };
 }
 
 export function AreaFinder() {

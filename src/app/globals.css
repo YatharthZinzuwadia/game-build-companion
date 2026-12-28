@@ -6,7 +6,7 @@
   --brass:#c2a672; --frame:#8d7a54; --accent:var(--brass); /* .guide and build cards override --accent with the build's colour */
   --set1:#46c3cc; --set2:#ee7299; --set3:#b7da66; --bad:#f2705f; --good:#7ccb92;
   /* Rewards, in the colours the game uses for them */
-  --points:#e2bd6b; --spirit:#8fc1f0; --fire:#f08a5c; --cold:#7fb8ea; --light:#efdb6a; --gem:#4fc3b5;
+  --points:#e2bd6b; --spirit:#b9a2f5; --ascend:#5fcf8c; --fire:#f08a5c; --cold:#7fb8ea; --light:#efdb6a; --gem:#4fc3b5;
   --ease:cubic-bezier(.22,1,.36,1);
   --display:var(--font-display),"Arial Narrow",sans-serif; --body:var(--font-body),system-ui,sans-serif;
 }
@@ -42,7 +42,7 @@ p{text-wrap:pretty}
 .site>a{color:var(--muted);text-decoration:none;padding:6px 9px;font-weight:500;white-space:nowrap;transition:color .15s}
 .site>a:hover{color:var(--text)}
 .site>a[aria-current]{color:var(--text);box-shadow:inset 0 -2px 0 var(--brass)}
-.site .site-name{display:flex;align-items:center;gap:9px;color:var(--text);margin-right:auto;padding-left:0;font:600 19px var(--display)}
+.site .site-name{display:flex;align-items:center;gap:9px;color:var(--text);padding-left:0;padding-right:2px;font:600 19px var(--display)}
 .site .open-menu{display:none}
 .skip{position:absolute;left:16px;top:-60px;z-index:30;background:var(--brass);color:#15110a;padding:8px 14px}
 .skip:focus{top:8px}
@@ -66,14 +66,51 @@ p{text-wrap:pretty}
 .menu-links a[aria-current]{color:var(--brass)}
 .menu-links small{display:block;font:14px var(--body);color:var(--muted)}
 
+/* The game picker is the arrow next to the site name */
+.site .pick-game{display:grid;place-items:center;width:32px;height:36px;margin-right:auto;padding:0;background:none;border-color:transparent}
+.site .pick-game:hover{border-color:var(--frame)}
+.pick-game::before{content:'';width:8px;height:8px;border:solid var(--muted);border-width:0 2px 2px 0;transform:translateY(-2px) rotate(45deg)}
+.menu-links span{padding:11px 8px;text-align:center;color:var(--muted);font:600 19px/1.2 var(--display);border-bottom:1px solid var(--line)}
+.menu-links span:last-child{border:0}
+.menu>.switch{margin:0 22px 22px}
+
+/* Your character, on every page outside the guides */
+.has-character .char-bar{min-height:47px}
+.char-bar{border-block:1px solid var(--line);background:linear-gradient(90deg,color-mix(in srgb,var(--accent) 10%,transparent),transparent 60%),#0a0f0e}
+.char-bar:empty{border-color:transparent;background:none}
+.char-bar>.wrap{display:flex;align-items:center;gap:6px 22px;min-height:45px}
+.char-pick{display:flex;align-items:center;gap:6px;min-height:40px;padding:2px 10px 2px 0;background:none;border-color:transparent;text-align:left}
+.char-pick b{font:600 17.5px var(--display);color:var(--accent)}
+.char-pick::after{content:'';width:7px;height:7px;margin-left:6px;border:solid var(--muted);border-width:0 2px 2px 0;transform:translateY(-2px) rotate(45deg)}
+.char-level{display:flex;align-items:center;gap:8px}
+.char-level button{width:34px;height:34px;padding:0;font-size:18px;line-height:1}
+.char-level b{display:inline-block;min-width:32px;text-align:center;font:600 21px/1 var(--display);color:var(--accent)}
+.char-links{display:flex;gap:18px;margin-left:auto}
+.char-links a{white-space:nowrap;display:inline-flex;align-items:center;min-height:40px;font-weight:600;text-decoration:none}
+.char-links a:hover{text-decoration:underline}
+
+/* Short message at the bottom */
+.toast{position:fixed;z-index:30;left:50%;bottom:max(18px,env(safe-area-inset-bottom));display:flex;align-items:center;gap:18px;width:max-content;max-width:min(460px,calc(100vw - 24px));padding:9px 10px 9px 16px;background:#0a0f0e;border:1px solid var(--frame);box-shadow:0 10px 34px rgb(3 7 6/.75);opacity:0;visibility:hidden;transform:translate(-50%,12px);transition:opacity .15s,transform .15s var(--ease),visibility .15s}
+.toast.on{opacity:1;visibility:visible;transform:translate(-50%,0);transition-duration:.22s}
+.toast p{margin:0;font-size:15px;line-height:1.35}
+.toast p b{display:block;font:600 16.5px var(--display);color:var(--brass)}
+.toast a{white-space:nowrap;font-weight:600;padding:9px 8px}
+.toast button{min-height:40px;font-weight:600}
+
 /* Quick search */
 .open-search{margin-left:8px;color:var(--muted);white-space:nowrap}
 kbd{font:13px var(--body);border:1px solid var(--line);padding:0 5px;margin-left:5px;background:var(--bg)}
 .search{padding:14px 16px 18px;min-height:min(60dvh,420px)}
-.search input{width:100%;font-size:18px;padding:11px 13px;background:var(--panel);border:1px solid var(--frame);border-radius:3px}
+.search input[type=search]{width:100%;font-size:18px;padding:11px 13px;background:var(--panel);border:1px solid var(--frame);border-radius:3px}
 .search ul{list-style:none;margin:10px 0 0;padding:0}
-.search li{display:grid;grid-template-columns:1fr auto;gap:0 12px;padding:8px 12px;cursor:pointer;border-left:2px solid transparent;scroll-margin:70px}
-.search li[aria-selected=true]{background:var(--raise);border-color:var(--brass)}
+.search li{display:flex;border-left:2px solid transparent;scroll-margin:70px}
+.search li>div{flex:1;min-width:0;display:grid;grid-template-columns:1fr auto;gap:0 12px;padding:8px 12px;cursor:pointer}
+.search li>label{display:grid;place-items:center;width:48px;cursor:pointer}
+.search li>label input{margin:0}
+.search .keys{gap:18px}
+.search .keys kbd{margin:0 3px 0 0}
+@media (hover:none){.search .keys{display:none}}
+.search li.on{background:var(--raise);border-color:var(--brass)}
 .search li b{font:600 17.5px/1.25 var(--display)}
 .search li .kind{color:var(--brass);font-size:14px}
 .search li .muted{grid-column:1/-1;font-size:14px}
@@ -95,9 +132,9 @@ kbd{font:13px var(--body);border:1px solid var(--line);padding:0 5px;margin-left
 .b-name{display:block;font:600 18px/1.1 var(--display);color:var(--accent)}
 .b-sub{display:block;color:var(--muted);font-size:14px;line-height:1.2}
 .roster{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,250px),1fr));gap:4px 14px;padding:14px 20px 22px}
-.roster a{display:flex;align-items:center;gap:8px;padding:5px 6px;color:inherit;text-decoration:none;border:1px solid transparent}
-.roster a:hover{border-color:var(--frame);background:var(--raise)}
-.roster a[aria-current]{border-color:var(--accent)}
+.roster :is(a,button){text-align:left;background:none;display:flex;align-items:center;gap:8px;padding:5px 6px;color:inherit;text-decoration:none;border:1px solid transparent}
+.roster :is(a,button):hover{border-color:var(--frame);background:var(--raise)}
+.roster :is(a[aria-current],button[aria-pressed=true]){border-color:var(--accent)}
 .roster .saved{margin-left:auto;color:var(--good);font-size:14px;white-space:nowrap}
 .lvl{display:flex;gap:16px;align-items:center}
 .lvl-num{display:flex;align-items:center;gap:6px}
@@ -155,12 +192,19 @@ a{color:var(--accent);text-underline-offset:3px;text-decoration-thickness:1px}
 .todo li label{display:flex;gap:10px;align-items:flex-start;cursor:pointer;padding:6px 8px;border-radius:3px;background:var(--raise)}
 /* Tick boxes look like small sockets that fill up. */
 input[type=checkbox]{appearance:none;display:grid;place-items:center;width:20px;height:20px;margin:2px 0 0;flex:none;border:1px solid var(--frame);background:#0a0f0e;cursor:pointer;transition:background-color .15s,border-color .15s}
-input[type=checkbox]::before{content:'';width:12px;height:12px;background:#0a0f0e;clip-path:polygon(14% 44%,0 62%,42% 100%,100% 18%,82% 4%,40% 66%);transform:scale(0);transition:transform .18s var(--ease)}
+input[type=checkbox]::before{content:'';width:12px;height:12px;background:linear-gradient(#0a0f0e,#0a0f0e) 0/0 100% no-repeat;clip-path:polygon(14% 44%,0 62%,42% 100%,100% 18%,82% 4%,40% 66%);transition:background-size .16s .04s var(--ease)}
+/* The mark is drawn from left to right. */
 input[type=checkbox]:checked{background:var(--accent);border-color:var(--accent)}
-input[type=checkbox]:checked::before{transform:none}
+input[type=checkbox]:checked::before{background-size:100% 100%}
 label:hover>input[type=checkbox]{border-color:var(--accent)}
 .todo small{display:block;color:var(--muted)}
+.todo input+span{transition:opacity .16s}
 .todo input:checked+span{opacity:.45;text-decoration:line-through}
+/* The next step, and links that land on a row */
+.todo>li{position:relative;scroll-margin-top:calc(var(--head,0px) + 110px)}
+#next{position:absolute;scroll-margin-top:calc(var(--head,0px) + 110px)}
+.todo>li.now{box-shadow:-3px 0 0 var(--accent)}
+.todo>li.now>:is(label,.more){background:color-mix(in srgb,var(--accent) 12%,var(--raise))}
 
 /* Chips and weapon set badges */
 .chips{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
@@ -318,7 +362,15 @@ th{font:600 15px var(--body);color:var(--muted)}
 .totals dt{color:var(--muted);font-size:13px;line-height:1.1}
 .totals dd{margin:0;font-size:15px;line-height:1.15;color:var(--muted)}
 .totals b{color:var(--tone);font-size:17.5px}
-.r-points{--tone:var(--points)} .r-spirit{--tone:var(--spirit)} .r-fire{--tone:var(--fire)} .r-cold{--tone:var(--cold)} .r-light{--tone:var(--light)} .r-gem{--tone:var(--gem)} .r-unlock{--tone:#d9d2c0}
+.r-points{--tone:var(--points)} .r-spirit{--tone:var(--spirit)} .r-fire{--tone:var(--fire)} .r-cold{--tone:var(--cold)} .r-light{--tone:var(--light)} .r-gem{--tone:var(--gem)} .r-ascend{--tone:var(--ascend)} .r-unlock{--tone:#d9d2c0}
+.next-box{display:flex;flex-wrap:wrap;gap:4px 26px;align-items:center;margin-top:14px;border:1px solid color-mix(in srgb,var(--accent) 45%,var(--line));background:color-mix(in srgb,var(--accent) 8%,var(--panel));padding:8px 14px}
+.next-box>a{flex:1 1 280px;color:inherit;text-decoration:none}
+.next-box>a b{display:block;font:600 19px/1.25 var(--display);color:var(--accent)}
+.next-box>a:hover b{text-decoration:underline;text-underline-offset:3px;text-decoration-thickness:1px}
+.next-box .how[open]{flex-basis:100%}
+.next-box ul{margin:4px 0 6px;padding-left:20px} .next-box li{padding:3px 0}
+.next-box p{margin:4px 0}
+.offer{display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center;margin-bottom:14px;padding:10px 14px;border:1px solid var(--frame)} .offer p{margin:0}
 .run-filters{display:flex;flex-wrap:wrap;gap:8px;align-items:center;padding:14px 0 4px}
 .switch{display:inline-flex;align-items:center;gap:9px;min-height:40px}
 .switch::before{content:'';width:12px;height:12px;border:1px solid var(--frame);transform:rotate(45deg);transition:background-color .15s}
@@ -472,8 +524,6 @@ a.card:hover{--corner:var(--accent);--line:color-mix(in srgb,var(--accent) 55%,#
 .runners li{display:flex;gap:8px;align-items:flex-start} .runners p{margin:2px 0 0;font-size:15px}
 .runners b{font:600 18px/1.2 var(--display)} .wins{display:block;color:var(--muted);font-size:14px;line-height:1.1}
 .fact>span{display:block}
-.continue{display:flex;flex-wrap:wrap;gap:2px 14px;align-items:baseline;border-color:var(--accent)}
-.continue b{font:600 19px var(--display);color:var(--accent)}
 .notable ul{margin:6px 0 0;padding:0;list-style:none;font-size:15px}
 .choice{margin-top:8px;padding-left:10px;border-left:2px solid var(--line)}
 .choice ul{margin:0;color:var(--muted)}
@@ -513,6 +563,10 @@ button:disabled{opacity:.5;cursor:default}
   .site .site-name{font-size:16.5px;gap:7px} .site .site-name img{width:26px;height:26px}
   .site button{padding:6px 9px;min-height:40px}
   .act-jumps a i:not(.fill i){display:none}
+  .char-bar>.wrap{gap:0 8px} .char-pick .muted{display:none} .char-pick .emblem{--size:32px!important}
+  .char-level{gap:4px} .char-level button{width:40px;height:40px} .char-level .small{display:none}
+  .char-links{gap:2px} .char-links a{padding:0 6px;font-size:15px}
+  .todo>li,#next{scroll-margin-top:120px}
   .guide .run-bar{top:0}
   .run>li{padding-left:22px} .run>li.side{padding-left:34px} .run>li.side::after{left:14px} .run>li.side h3::before{width:8px}
   .todo .more{padding-left:8px}

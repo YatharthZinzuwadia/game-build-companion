@@ -3,7 +3,7 @@
 import { useRouter } from 'next/navigation';
 import { useCallback, useEffect, useRef, useState, type KeyboardEvent } from 'react';
 import type { Hit } from '@/lib/search';
-import { useProgress } from '@/lib/progress-store';
+import { useOpenCharacter, useProgress } from '@/lib/progress-store';
 import { Menu } from './menu';
 
 const EXAMPLES = ['Kabala', 'Venom Draught', 'Spirit', 'Hunting Grounds', 'Eviscerate'];
@@ -11,6 +11,7 @@ const EXAMPLES = ['Kabala', 'Venom Draught', 'Spirit', 'Hunting Grounds', 'Evisc
 export function QuickSearch() {
   const router = useRouter();
   const { build } = useProgress();
+  const { checks, toggle } = useOpenCharacter();
   const [open, setOpen] = useState(false);
   const [query, setQuery] = useState('');
   const [active, setActive] = useState(0);
@@ -48,13 +49,22 @@ export function QuickSearch() {
     router.push(hit.href);
   };
   const onKeyDown = (e: KeyboardEvent) => {
+    // A search field would use the first Escape to empty itself.
+    if (e.key === 'Escape') {
+      e.preventDefault();
+      return close();
+    }
     const step = { ArrowDown: 1, ArrowUp: -1 }[e.key];
     if (step && hits.length) {
       e.preventDefault();
       const next = (active + step + hits.length) % hits.length;
       setActive(next);
       list.current?.children[next]?.scrollIntoView({ block: 'nearest' });
-    } else if (e.key === 'Enter' && hits[active]) go(hits[active]);
+    } else if (e.key === 'Enter' && hits[active]) {
+      const { tick } = hits[active];
+      if (!e.ctrlKey && !e.metaKey) go(hits[active]);
+      else if (tick) toggle(tick, !(tick in checks));
+    }
   };
   const type = (text: string) => { setQuery(text); setActive(0); };
 
@@ -67,11 +77,15 @@ export function QuickSearch() {
             role="combobox" aria-label="Search the guide" aria-expanded={hits.length > 0} aria-controls="hits" aria-activedescendant={hits.length ? `hit-${active}` : undefined} />
           <ul id="hits" role="listbox" aria-label="Results" ref={list}>
             {hits.map((hit, i) => (
-              <li key={hit.href + hit.name + hit.kind} id={`hit-${i}`} role="option" aria-selected={i === active} onPointerMove={() => setActive(i)} onClick={() => go(hit)}>
-                <b>{hit.name}</b><span className="kind">{hit.kind}</span><span className="muted">{hit.note}</span>
+              <li key={hit.href + hit.name + hit.kind} role="none" className={i === active ? 'on' : undefined} onPointerMove={() => setActive(i)}>
+                <div id={`hit-${i}`} role="option" aria-selected={i === active} onClick={() => go(hit)}>
+                  <b>{hit.name}</b><span className="kind">{hit.kind}</span><span className="muted">{hit.note}</span>
+                </div>
+                {hit.tick && <label><input type="checkbox" tabIndex={-1} aria-label={`Done: ${hit.name}`} checked={hit.tick in checks} onChange={(e) => toggle(hit.tick!, e.target.checked)} /></label>}
               </li>
             ))}
           </ul>
+          {hits.some(({ tick }) => tick) && <p className="muted small keys"><span><kbd>Enter</kbd> opens</span><span><kbd>Ctrl Enter</kbd> ticks it off</span></p>}
           {failed && <p>The search did not load. Close this window and try again.</p>}
           {find && query.trim() && !hits.length && <p>Nothing found for “{query.trim()}”. Try one word of the name.</p>}
           {!query.trim() && <p className="muted">Try {EXAMPLES.map((word) => <button key={word} onClick={() => { type(word); input.current?.focus(); }}>{word}</button>)}</p>}

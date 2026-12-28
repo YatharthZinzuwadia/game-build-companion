@@ -1,11 +1,13 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
-import { AnyClassActs } from '@/components/acts';
+import { OpenActs } from '@/components/acts';
 import { Crumbs } from '@/components/crumbs';
+import { BUILD_SUMMARIES } from '@/data/builds';
 import { ACTS } from '@/data/campaign';
 import { ACT_SLUGS, actBySlug, actHref } from '@/lib/acts';
 import { activitiesOf, AREA_LIST, areaHref } from '@/lib/areas';
+import { BOSS_TIPS } from '@/lib/bosses';
 import { actText } from '@/lib/seo';
 
 type Props = PageProps<'/campaign/[act]'>;
@@ -32,7 +34,7 @@ export default async function ActPage({ params }: Props) {
         <h1>{act.id === 'maps' ? 'Endgame' : act.name} checklist</h1>
         <p className="muted">For any class: the route, every permanent reward and what is in each area.</p>
       </header>
-      <div className="progress-dependent"><AnyClassActs only={act.id} /></div>
+      <div className="progress-dependent"><OpenActs only={act.id} builds={BUILD_SUMMARIES} tips={BOSS_TIPS} /></div>
       {areas.length > 0 && (
         <section className="zone">
           <h2>What is in each area</h2>

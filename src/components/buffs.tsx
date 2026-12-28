@@ -4,23 +4,21 @@ import Link from 'next/link';
 import { ACTS } from '@/data/campaign';
 import { TASKS } from '@/data/where';
 import { areaHref } from '@/lib/areas';
-import { rewardTone, splitReward } from '@/lib/timeline';
+import { NOT_POWER, rewardTone, splitReward } from '@/lib/timeline';
 import type { Act, BuildSummary } from '@/lib/types';
 import { useTicks } from './areas';
 import { RewardTotals } from './ui';
 import { TaskLine } from './where';
 
 type Row = { act: Act; task: Act['items'][number] };
-/** Unlocks that are no upgrade of the character, such as benches and Atlas steps. */
-const NOT_POWER = new Set(['a1a', 'a1g', 'e1', 'e2', 'e10', 'e3', 'e4', 'e5', 'e6', 'e7', 'e9']);
 const ROWS: Row[] = ACTS.flatMap((act) => act.items.filter(([id]) => !NOT_POWER.has(id)).map((task) => ({ act, task })));
 const toneOf = ({ task }: Row) => rewardTone(task);
 const GROUPS: [title: string, rows: Row[]][] = [
   ['Weapon set points', ROWS.filter((row) => toneOf(row) === 'points')],
   ['Spirit', ROWS.filter((row) => toneOf(row) === 'spirit')],
   ['Resistances', ROWS.filter((row) => ['fire', 'cold', 'light'].includes(toneOf(row)))],
-  ['Ascendancy', ROWS.filter(({ task: [, , reward] }) => /ascendancy/i.test(reward))],
-  ['Life, mana, charms and choices', ROWS.filter((row) => toneOf(row) === 'unlock' && !/ascendancy/i.test(row.task[2]))],
+  ['Ascendancy', ROWS.filter((row) => toneOf(row) === 'ascend')],
+  ['Life, mana, charms and choices', ROWS.filter((row) => toneOf(row) === 'unlock')],
 ];
 
 export function Buffs({ builds }: { builds: BuildSummary[] }) {

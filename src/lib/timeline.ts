@@ -55,8 +55,28 @@ export function splitReward(reward: string): [reward: string, note?: string] {
   return head ? [head, note] : [reward];
 }
 
+/** Unlocks that are no upgrade of the character, such as benches and Atlas steps. */
+export const NOT_POWER = new Set(['a1a', 'a1g', 'e1', 'e2', 'e10', 'e3', 'e4', 'e5', 'e6', 'e7', 'e9']);
+
+export type NextStep = { act: ActId; area?: string; id: string; name: string; /** Missing for a gem. */ task?: Task };
+/**
+ * What to do next: the first open tick after the last one made, in route order. Without any tick, the start of the act for this level.
+ * `behind` are the permanent upgrades that were passed on the way.
+ */
+export function nextStep(timelines: [ActId, TimelineStop[]][], checks: Record<string, 1>, speedrun: boolean, start: ActId = 'act1'): { next?: NextStep; behind: NextStep[] } {
+  const steps = timelines.flatMap(([act, stops]) => filterStops(stops, {}, { hideDone: false, speedrun }).stops.flatMap((stop): NextStep[] => [
+    ...stop.tasks.map((task) => ({ act, area: stop.area, id: task[0], name: task[1], task })),
+    ...stop.gems.map((gem) => ({ act, area: stop.area, id: gem.id, name: gem.text.split(/[.,]/)[0] })),
+  ]));
+  const last = steps.findLastIndex(({ id }) => id in checks);
+  const from = last < 0 ? steps.findIndex(({ act }) => act === start) : last + 1;
+  const open = (list: NextStep[]) => list.filter(({ id }) => !(id in checks));
+  const passed = last < 0 ? [] : open(steps.slice(0, from));
+  return { next: open(steps.slice(from))[0] ?? passed[0], behind: passed.filter(({ id, task }) => task && !NOT_POWER.has(id)) };
+}
+
 /** Colour of a reward's label. */
-export function rewardTone([, , , values]: Task): string {
+export function rewardTone([, , text, values]: Task): string {
   const kind = (['wp', 'sp', 'fire', 'cold', 'light'] as const).find((key) => values[key]);
-  return kind ? { wp: 'points', sp: 'spirit', fire: 'fire', cold: 'cold', light: 'light' }[kind] : 'unlock';
+  return kind ? { wp: 'points', sp: 'spirit', fire: 'fire', cold: 'cold', light: 'light' }[kind] : /ascendancy/i.test(text) ? 'ascend' : 'unlock';
 }

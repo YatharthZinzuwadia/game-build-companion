@@ -4,7 +4,7 @@
 import { useSyncExternalStore } from 'react';
 import { clampLevel } from './guide.ts';
 import { cleanName, FIRST_PROFILE, freeName, openProfile, parseProfiles, PROFILES_KEY, type Profiles } from './profiles.ts';
-import { EMPTY_CHARACTER, EMPTY_PROGRESS, STORAGE_KEY, parseProgress, withCharacter, type Progress } from './progress.ts';
+import { ANY_CHARACTER, EMPTY_CHARACTER, EMPTY_PROGRESS, STORAGE_KEY, parseProgress, withCharacter, type Progress } from './progress.ts';
 
 let current: Progress | null = null;
 let blocked = false;
@@ -56,18 +56,38 @@ export const useProgress = () => useSyncExternalStore(subscribe, snapshot, () =>
 export const useStorageBlocked = () => useSyncExternalStore(subscribe, () => blocked, () => false);
 export const useCharacter = (id: string) => useProgress().characters[id] ?? EMPTY_CHARACTER;
 
-export const setLevel = (id: string, level: number) =>
-  write(withCharacter(snapshot(), id, { level: clampLevel(level) }, Date.now()));
+/** Changing a character also makes it the open one, which the pages outside the guides follow. */
+const change = (id: string, part: Parameters<typeof withCharacter>[2]) =>
+  write({ ...withCharacter(snapshot(), id, part, Date.now()), build: id === ANY_CHARACTER ? null : id });
+
+export const setLevel = (id: string, level: number) => change(id, { level: clampLevel(level) });
 
 export function setCheck(id: string, key: string, on: boolean) {
   const checks = { ...(snapshot().characters[id] ?? EMPTY_CHARACTER).checks };
   if (on) checks[key] = 1;
   else delete checks[key];
-  write(withCharacter(snapshot(), id, { checks }, Date.now()));
+  change(id, { checks });
 }
 
+/** Adds the ticks of one character to another. The first one keeps them. */
+export function copyChecks(from: string, to: string) {
+  const { characters } = snapshot();
+  change(to, { checks: { ...characters[from]?.checks, ...characters[to]?.checks } });
+}
+
+/** Opening a guide picks its character. Only looking at a guide you don't play leaves your own character open. */
 export function openBuild(id: string) {
-  if (snapshot().build !== id) write({ ...snapshot(), build: id });
+  const { build, characters } = snapshot();
+  if (build !== id && (characters[id] || !Object.keys(characters).length)) write({ ...snapshot(), build: id });
+}
+/** Picks the character by hand. null = the checklist without a guide. */
+export const pickCharacter = (build: string | null) => write({ ...snapshot(), build });
+
+/** The open character: the one whose ticks every page outside the guides shows. */
+export function useOpenCharacter() {
+  const id = useProgress().build ?? ANY_CHARACTER;
+  const { level, checks } = useCharacter(id);
+  return { id, level, checks, toggle: (key: string, on: boolean) => setCheck(id, key, on) };
 }
 
 export function removeCharacter(id: string) {

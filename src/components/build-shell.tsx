@@ -10,6 +10,7 @@ import type { Build, BuildSummary } from '@/lib/types';
 import { useProgress } from '@/lib/progress-store';
 import { BuildProvider, useBuild } from './build-context';
 import { Emblem } from './emblem';
+import { announceLevel } from './level-news';
 import { Menu } from './menu';
 
 export function BuildShell({ build, builds, children }: { build: Build; builds: BuildSummary[]; children: ReactNode }) {
@@ -72,7 +73,12 @@ function NotReady() {
 }
 
 function LevelControl() {
-  const { build, level, changeLevel } = useBuild();
+  const { build, level, changeLevel, passives } = useBuild();
+  // One level at a time: say what it brings.
+  const step = (by: number) => {
+    changeLevel(level + by);
+    if (level + by <= MAX_LEVEL) announceLevel(build, level, level + by, passives && passives !== 'failed' ? passives.path : undefined);
+  };
   // Text being typed; null shows the real level.
   const [draft, setDraft] = useState<string | null>(null);
   const commit = () => {
@@ -83,10 +89,10 @@ function LevelControl() {
     <div className="lvl progress-dependent">
       <div className="lvl-num">
         <label htmlFor="lvl-input">Level</label>
-        <button aria-label="One level down" onClick={() => changeLevel(level - 1)}>−</button>
+        <button aria-label="One level down" onClick={() => step(-1)}>−</button>
         <input id="lvl-input" type="number" min={1} max={MAX_LEVEL} inputMode="numeric" value={draft ?? level}
           onChange={(e) => setDraft(e.target.value)} onBlur={commit} onKeyDown={(e) => e.key === 'Enter' && commit()} />
-        <button aria-label="One level up" onClick={() => changeLevel(level + 1)}>+</button>
+        <button aria-label="One level up" onClick={() => step(1)}>+</button>
       </div>
       <div className="lvl-bar">
         <span id="lvl-where"><b>{ACTS[actIndex(level)].name}</b> · {stageAt(build, level).name}</span>

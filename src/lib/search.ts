@@ -10,7 +10,7 @@ import { TABS, tabHref } from './tabs.ts';
 import type { Activity } from './types.ts';
 
 /** kind is shown next to the name; text is searched too, but counts for less; build ties a gem or item to one guide. */
-export type Hit = { name: string; kind: string; note: string; href: string; text?: string; build?: string };
+export type Hit = { name: string; kind: string; note: string; href: string; text?: string; build?: string; /** Checklist id, for things that can be ticked off. */ tick?: string };
 
 const KIND: Partial<Record<Activity['kind'], string>> = { quest: 'Reward', gem: 'Free gem', boss: 'Boss', rare: 'Rare enemy', magic: 'Magic enemy', person: 'Person', side: 'Side area', room: 'Hidden room', chest: 'Chest', item: 'Item', puzzle: 'Puzzle', event: 'Event' };
 const actName = (id: string) => ACTS.find((act) => act.id === id)!.name;
@@ -33,7 +33,7 @@ export const HITS: Hit[] = [
   }),
   ...AREA_LIST.flatMap(({ name, act, level }) => [
     { name, kind: level === 0 ? 'Town' : 'Area', note: actName(act), href: areaHref(name) },
-    ...activitiesOf(name).map((item) => ({ name: item.name, kind: KIND[item.kind] ?? 'To do', note: `${name}, ${actName(act)}`, href: `${areaHref(name)}#${item.id}`, text: [item.spot, item.get].join(' ') })),
+    ...activitiesOf(name).map((item) => ({ name: item.name, kind: KIND[item.kind] ?? 'To do', note: `${name}, ${actName(act)}`, href: `${areaHref(name)}#${item.id}`, text: [item.spot, item.get].join(' '), tick: item.id })),
   ]),
   ...Object.entries(THINGS).filter(([, { area }]) => area).map(([name, { what, get, area }]) => ({ name, kind: what.split(',')[0], note: area!, href: areaHref(area!), text: get })),
 ];

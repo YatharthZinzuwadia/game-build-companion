@@ -1,10 +1,9 @@
 import Link from 'next/link';
 import { BuildLink } from '@/components/build-card';
-import { Continue } from '@/components/continue';
 import { Emblem } from '@/components/emblem';
 import { SiteLd } from '@/components/json-ld';
 import { TierMark, TopBuilds } from '@/components/rankings';
-import { BUILD_SUMMARIES, BUILDS } from '@/data/builds';
+import { BUILDS } from '@/data/builds';
 import { CLASS_TIER, pickOf, rankedById, TIERS } from '@/data/rankings';
 import { CLASS_STYLE, CLASSES, STYLE_SOURCE } from '@/data/classes';
 
@@ -27,7 +26,6 @@ export default function Home() {
         <h1>What to do next in Path of Exile 2</h1>
         <p className="muted">Pick a build, set your level, follow the steps.</p>
       </header>
-      <Continue builds={BUILD_SUMMARIES} />
       <TopBuilds />
       <h2 className="section" id="classes">Choose your class</h2>
       <div className="class-select">

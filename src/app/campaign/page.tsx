@@ -1,5 +1,7 @@
 import type { Metadata } from 'next';
-import { AnyClassActs } from '@/components/acts';
+import { OpenActs } from '@/components/acts';
+import { BUILD_SUMMARIES } from '@/data/builds';
+import { BOSS_TIPS } from '@/lib/bosses';
 
 export const metadata: Metadata = {
   title: 'PoE2 campaign checklist: Act 1 to maps, step by step',
@@ -12,9 +14,9 @@ export default function CampaignPage() {
     <main className="wrap progress-dependent">
       <header className="intro">
         <h1>Campaign checklist</h1>
-        <p className="muted">For any class. Playing one of the build guides? Use its own Campaign tab: ticks are kept per character.</p>
+        <p className="muted">For any class. Ticks go to the character in the bar above, the same as in its guide.</p>
       </header>
-      <AnyClassActs />
+      <OpenActs builds={BUILD_SUMMARIES} tips={BOSS_TIPS} />
     </main>
   );
 }

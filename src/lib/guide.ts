@@ -1,6 +1,6 @@
 // Questions about a build or the campaign at a given level.
 import { ACTS, ASCEND_BY } from '../data/campaign.ts';
-import type { Build, Stage } from './types.ts';
+import type { Build, PathData, Stage } from './types.ts';
 
 export const MAX_LEVEL = 100;
 /** Saved id of one row of a build's ascendancy order. */
@@ -60,4 +60,14 @@ export function nextUnlock(build: Build, level: number): { level: number; skills
   if (!found.size) return null;
   const next = Math.min(...found.values());
   return { level: next, skills: [...found].filter(([, at]) => at === next).map(([name]) => name) };
+}
+
+/** What changes when a character goes up from one level to another: a new setup, new gems, a refund on the tree. */
+export function levelNews(build: Build, from: number, to: number, path?: PathData): string[] {
+  const news: string[] = [];
+  const stage = stageAt(build, to);
+  if (stage !== stageAt(build, from)) news.push(`New setup: ${stage.name}`);
+  for (let next = nextUnlock(build, from); next && next.level <= to; next = nextUnlock(build, next.level)) news.push(`New: ${next.skills.join(', ')}`);
+  if (path?.act.some((step) => step.t === 'r' && step.lv > from && step.lv <= to)) news.push('A tree refund is due');
+  return news;
 }

@@ -1,6 +1,6 @@
 'use client';
 // Small pieces used by several tabs.
-import { Fragment, type ReactNode } from 'react';
+import { Fragment, useEffect, useRef, type ReactNode } from 'react';
 import { ACTS } from '@/data/campaign';
 import { MARKS, PROOF, markPage } from '@/data/proof';
 import { PICKS } from '@/data/where';
@@ -8,13 +8,23 @@ import { buttonLock } from '@/lib/guide';
 import type { Note, Reward, Source, Step, WeaponSet } from '@/lib/types';
 import { useBuild } from './build-context';
 import { Named } from './preview';
+import { toast } from './toast';
 
 /** One checklist row. `id` is the saved id. */
-export function Check({ id, checks, toggle, more, children }: { id: string; /** Shown under the row, outside the part that ticks it. */ more?: ReactNode; checks: Record<string, 1>; toggle: (id: string, on: boolean) => void; children: ReactNode }) {
+export function Check({ id, checks, toggle, more, now, children }: { id: string; /** The next step: stands out, and links to #next land on it. */ now?: boolean; /** Shown under the row, outside the part that ticks it. */ more?: ReactNode; checks: Record<string, 1>; toggle: (id: string, on: boolean) => void; children: ReactNode }) {
+  const row = useRef<HTMLLIElement>(null);
+  const change = (on: boolean) => {
+    const el = row.current;
+    const name = (el?.querySelector('.task') ?? el?.querySelector('label'))?.firstChild?.textContent;
+    toggle(id, on);
+    // Some lists drop a row once it is ticked. Then a wrong tap needs a way back.
+    if (on) requestAnimationFrame(() => el?.isConnected || toast({ title: 'Ticked off', text: name ?? undefined, action: ['Undo', () => toggle(id, false)] }));
+  };
   return (
-    <li>
+    <li ref={row} id={`do-${id}`} className={now ? 'now' : undefined}>
+      {now && <i id="next" />}
       <label>
-        <input type="checkbox" checked={id in checks} onChange={(e) => toggle(id, e.target.checked)} />
+        <input type="checkbox" checked={id in checks} onChange={(e) => change(e.target.checked)} />
         <span>{children}</span>
       </label>
       {more && <div className="more">{more}</div>}
@@ -113,12 +123,26 @@ export function StagePicker({ tab }: { tab: 'skills' | 'gear' | 'fight' }) {
 const sum = (checks: Record<string, 1>, kind: keyof Reward, buildId = '', all = false) =>
   ACTS.flatMap((a) => a.items).reduce((total, [id, , , reward]) => total + (all || id in checks ? (reward[kind] ?? 0) + (PICKS[buildId]?.of[id]?.[1]?.[kind] ?? 0) : 0), 0);
 
+/** A total that gives a short nod when a tick changes it. */
+function Count({ value }: { value: number }) {
+  const ref = useRef<HTMLElement>(null);
+  const before = useRef(value);
+  useEffect(() => {
+    const changed = before.current !== value;
+    before.current = value;
+    // Not while saved progress is being put back, and not for people who asked for less motion.
+    if (!changed || document.documentElement.classList.contains('restoring') || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    ref.current!.animate([{ transform: 'translateY(-4px) scale(1.18)' }, { transform: 'none' }], { duration: 180, easing: 'cubic-bezier(.22,1,.36,1)' });
+  }, [value]);
+  return <b ref={ref}>{value}</b>;
+}
+
 /** Permanent rewards collected so far, out of everything on the checklist. Small enough to stay on screen. */
 export function RewardTotals({ checks, buildId }: { checks: Record<string, 1>; buildId?: string }) {
   const totals = [['Set points', 'wp', 'points', ''], ['Spirit', 'sp', 'spirit', ''], ['Cold', 'cold', 'cold', '%'], ['Lightning', 'light', 'light', '%'], ['Fire', 'fire', 'fire', '%']] as const;
   return (
     <dl className="totals">
-      {totals.map(([label, kind, tone, unit]) => <div key={kind} className={`r-${tone}`}><dt>{label}</dt><dd><b>{sum(checks, kind, buildId)}</b>/{sum(checks, kind, buildId, true)}{unit}</dd></div>)}
+      {totals.map(([label, kind, tone, unit]) => <div key={kind} className={`r-${tone}`}><dt>{label}</dt><dd><Count value={sum(checks, kind, buildId)} />/{sum(checks, kind, buildId, true)}{unit}</dd></div>)}
     </dl>
   );
 }
