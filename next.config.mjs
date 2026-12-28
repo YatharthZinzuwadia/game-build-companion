@@ -8,7 +8,8 @@ export default {
   agentRules: false,
   experimental: { agentUpgrade: false },
   redirects: async () => [
-    ...MOVED.map((page) => ({ source: `/${page}/:path*`, destination: `/poe2/${page}/:path*`, permanent: true })),
+    // Two rules, because on Vercel one with ":path*" sends "/campaign" to "/poe2/campaign/" first, an extra stop.
+    ...MOVED.flatMap((page) => ['', '/:path+'].map((rest) => ({ source: `/${page}${rest}`, destination: `/poe2/${page}${rest}`, permanent: true }))),
     // Not permanent: with a second game, src/app/page.tsx moves to src/app/poe2/ and "/" becomes a list of games.
     { source: '/poe2', destination: '/', permanent: false },
   ],
