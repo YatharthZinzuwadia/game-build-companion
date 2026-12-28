@@ -42,11 +42,12 @@ export function Sequence({ steps }: { steps: Step[] }) {
 }
 
 /** Steps to follow, closed until tapped so that lists stay easy to scan. */
-export function HowTo({ steps, open }: { steps: string[]; open?: boolean }) {
+export function HowTo({ steps, open, sources = [] }: { steps: string[]; open?: boolean; sources?: Source[] }) {
   return (
     <details className="how" open={open}>
       <summary>How, in {steps.length} steps</summary>
       <Steps steps={steps} />
+      {sources.length > 0 && <SourceLine sources={sources} />}
     </details>
   );
 }
@@ -112,22 +113,12 @@ export function StagePicker({ tab }: { tab: 'skills' | 'gear' | 'fight' }) {
 const sum = (checks: Record<string, 1>, kind: keyof Reward, buildId = '', all = false) =>
   ACTS.flatMap((a) => a.items).reduce((total, [id, , , reward]) => total + (all || id in checks ? (reward[kind] ?? 0) + (PICKS[buildId]?.of[id]?.[1]?.[kind] ?? 0) : 0), 0);
 
-/** Permanent rewards collected so far, out of everything on the checklist. */
-export function RewardMeters({ checks, buildId }: { checks: Record<string, 1>; buildId?: string }) {
-  const meters = [['Weapon set points', 'wp', ''], ['Spirit', 'sp', ''], ['Cold res', 'cold', '%'], ['Lightning res', 'light', '%'], ['Fire res', 'fire', '%']] as const;
+/** Permanent rewards collected so far, out of everything on the checklist. Small enough to stay on screen. */
+export function RewardTotals({ checks, buildId }: { checks: Record<string, 1>; buildId?: string }) {
+  const totals = [['Set points', 'wp', 'points', ''], ['Spirit', 'sp', 'spirit', ''], ['Cold', 'cold', 'cold', '%'], ['Lightning', 'light', 'light', '%'], ['Fire', 'fire', 'fire', '%']] as const;
   return (
-    <div className="meters">
-      {meters.map(([label, kind, unit]) => {
-        const value = sum(checks, kind, buildId);
-        const max = sum(checks, kind, buildId, true);
-        return (
-          <div className="card meter" key={kind}>
-            <span className="muted">{label}</span>
-            <b>{value}{unit} <small className="muted">/ {max}{unit}</small></b>
-            <div className="track"><i style={{ width: `${(value / max) * 100}%` }} /></div>
-          </div>
-        );
-      })}
-    </div>
+    <dl className="totals">
+      {totals.map(([label, kind, tone, unit]) => <div key={kind} className={`r-${tone}`}><dt>{label}</dt><dd><b>{sum(checks, kind, buildId)}</b>/{sum(checks, kind, buildId, true)}{unit}</dd></div>)}
+    </dl>
   );
 }
