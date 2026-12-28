@@ -3,6 +3,8 @@ import Link from 'next/link';
 import { notFound } from 'next/navigation';
 import { BuildCard } from '@/components/build-card';
 import { Crumbs } from '@/components/crumbs';
+import { Emblem } from '@/components/emblem';
+import { ClassVerdict } from '@/components/rankings';
 import { BUILDS } from '@/data/builds';
 import { CLASS_STYLE, CLASSES, classById, STYLE_SOURCE } from '@/data/classes';
 import { PATCH } from '@/lib/site';
@@ -28,13 +30,17 @@ export default async function ClassPage({ params }: Props) {
   return (
     <main className="wrap">
       <Crumbs trail={[['/#classes', 'Classes']]} here={c.name} />
-      <header className="intro">
+      <header className="intro class-head">
+        <Emblem cls={c.id} size={150} />
+        <div>
         <h1>{c.name}</h1>
         <p>{CLASS_STYLE[c.id]}. <a className="small" href={STYLE_SOURCE}>Source</a></p>
         <div className="facts">
           {[['Strength', c.str], ['Dexterity', c.dex], ['Intelligence', c.int]].map(([label, value]) => <div className="fact" key={label}><span>{label}</span><b>{value}</b></div>)}
         </div>
+        </div>
       </header>
+      <ClassVerdict classId={c.id} />
       <h2 className="section">Build guides</h2>
       {guides.length ? <div className="grid">{guides.map((b) => <BuildCard key={b.id} build={b} />)}</div> : <NoGuide />}
       <h2 className="section">Ascendancies</h2>

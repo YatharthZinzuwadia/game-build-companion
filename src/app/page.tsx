@@ -1,7 +1,9 @@
 import Link from 'next/link';
-import { BuildCard } from '@/components/build-card';
+import { BuildLink } from '@/components/build-card';
 import { Continue } from '@/components/continue';
+import { Emblem } from '@/components/emblem';
 import { SiteLd } from '@/components/json-ld';
+import { TierBoard } from '@/components/rankings';
 import { BUILD_SUMMARIES, BUILDS } from '@/data/builds';
 import { CLASS_STYLE, CLASSES, STYLE_SOURCE } from '@/data/classes';
 
@@ -16,20 +18,19 @@ export default function Home() {
         <p className="muted">Pick a build, set your level, follow the steps.</p>
       </header>
       <Continue builds={BUILD_SUMMARIES} />
-      <h2 className="section">Build guides</h2>
-      <div className="grid">{BUILDS.map((b) => <BuildCard key={b.id} build={b} short />)}</div>
-      <h2 className="section" id="classes">Classes</h2>
-      <div className="grid classes">
-        {CLASSES.map((c) => {
-          const guides = BUILDS.filter((b) => b.classId === c.id).length;
-          return (
-            <Link className="card class-card" href={`/classes/${c.id}`} key={c.id}>
-              <header><h3>{c.name}</h3>{guides > 0 && <span className="badge new">{guides} guide{guides > 1 && 's'}</span>}</header>
-              <span>{CLASS_STYLE[c.id]}</span>
-              <span className="muted small">{c.ascendancies.map((a) => a.name).join(' · ')}</span>
-            </Link>
-          );
-        })}
+      <TierBoard />
+      <h2 className="section" id="classes">Choose your class</h2>
+      <div className="class-select">
+        {CLASSES.map((c) => (
+          <article className="card class-panel" key={c.id}>
+            <Emblem cls={c.id} size={104} />
+            <div>
+              <h3><Link href={`/classes/${c.id}`}>{c.name}</Link></h3>
+              <p className="muted">{CLASS_STYLE[c.id]}</p>
+              <ul>{BUILDS.filter((b) => b.classId === c.id).map((b) => <li key={b.id}><BuildLink build={b} /></li>)}</ul>
+            </div>
+          </article>
+        ))}
       </div>
       <p className="muted small">Play styles from <a href={STYLE_SOURCE}>games.gg</a>. Ascendancies from Path of Building data.</p>
     </main>
