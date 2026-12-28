@@ -18,7 +18,7 @@
 /* Light: grey-green stone, with every colour darkened until it reads as text. */
 :root.light{
   color-scheme:light;
-  --bg:#e6e9e3; --panel:#f4f6f1; --raise:#d9e0d6; --line:#b6c0b6; --deep:#f8f9f5; --text:#18201d; --muted:#4a5750; --plain:#4a5048;
+  --bg:#e6e9e3; --panel:#f4f6f1; --raise:#dbdfd9; --line:#b6c0b6; --deep:#f8f9f5; --text:#18201d; --muted:#4a5750; --plain:#4a5048;
   --glow:#f4f6f1; --glow2:#ecefe9; --shadow:rgb(40 56 48/.28); --on-accent:#fff;
   --brass:#77591b; --frame:#a08a58;
   --set1:#0b727b; --set2:#b02c62; --set3:#51700a; --bad:#a32519; --good:#19602f; --rare:#746200; --magic:#4646c8;
