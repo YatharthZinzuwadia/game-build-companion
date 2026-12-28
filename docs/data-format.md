@@ -21,6 +21,7 @@ Types are in `src/lib/types.ts`. `npm run check` finds most mistakes.
 - `supports.ts`: support name -> Uncut Support level (0 = lineage support)
 - `campaign.ts`: `{id, name, lv, hub, boss, items: [[id, task, reward, {wp, sp, fire, cold, light}]]}`, shared by all classes
 - `compare.ts`: the Verdict tab: `COMPARE` has the same facts for every build, each with a source for 1.0 or later. Leave out what no source says. `ladder` counts come from poe.ninja with the class and skill filters set.
+- `rankings.ts`: `LISTS` (published tier lists), `RANKED` (rated builds, tier = average of those lists) and `CLASS_PICKS` (best build per class). No tier without a list for 1.0 or later
 - `where.ts`: where to find things. `TASKS` by checklist id, `PICKS` (quest rewards each build takes), `FREE_GEMS` (own saved ids), `ROUTE`, `VENDORS` and `CUTS` by act, `LOOK` (landmarks by area), `ITEMS` by card name
 - `loot.ts`: the Loot tab: what to do with spares, orbs, runic stones and unwanted items, by act. One order per situation, each with a source; `build` limits a row to one guide, where it replaces the general row with the same `what`
 - `how.ts`: `HOW`, the steps for each checklist item and free gem (by saved id), and `THINGS`, quest items that open a card wherever a text names them. Areas and people get their cards by themselves (`src/lib/things.ts`)

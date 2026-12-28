@@ -4,8 +4,10 @@ export const PAGES: [href: string, label: string, about: string][] = [
   ['/', 'Builds', 'Every class and its best build'],
   ['/campaign', 'Campaign', 'Every permanent reward, in order'],
   ['/areas', 'Areas', 'Secrets, bosses and tick lists'],
+  ['/permanent-buffs', 'Buffs', 'Everything that makes you stronger for good'],
   ['/farming', 'Farming', 'The best place for each thing'],
   ['/crafting', 'Crafting', 'Spare items, weapons and jewels'],
+  ['/vendor-search', 'Vendor search', 'Texts that find good items in shops'],
   ['/progress', 'Progress', 'Your characters and backups'],
 ];
 /** Whether a page of the menu is the one being read. Class and build pages belong to Builds. */

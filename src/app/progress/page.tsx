@@ -9,7 +9,7 @@ export default function ProgressPage() {
     <main className="wrap progress-dependent">
       <header className="intro">
         <h1>Your progress</h1>
-        <p className="muted">Saved in this browser only. Download a backup to move it to another device.</p>
+        <p className="muted">Saved in this browser only. Copy a backup code to move it to another device.</p>
       </header>
       <ProgressManager builds={BUILD_SUMMARIES} />
     </main>

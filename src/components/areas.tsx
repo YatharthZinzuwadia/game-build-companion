@@ -31,7 +31,7 @@ const ITEMS = new Map(AREA_LIST.map(({ name }) => [name, activitiesOf(name)]));
 const TABS = ACTS.filter(({ id }) => AREA_LIST.some((area) => area.act === id));
 
 /** Ticks belong to the character of the last opened guide. */
-function useTicks(builds: BuildSummary[] = []) {
+export function useTicks(builds: BuildSummary[] = []) {
   const id = useProgress().build ?? ANY_CHARACTER;
   const { level, checks } = useCharacter(id);
   return { level, checks, toggle: (key: string, on: boolean) => setCheck(id, key, on), owner: builds.find((b) => b.id === id) };

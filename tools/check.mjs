@@ -14,6 +14,7 @@ import { gemWorksWith } from '../src/lib/items.ts';
 import { rowsFor } from '../src/lib/where.ts';
 import { HOW, THINGS } from '../src/data/how.ts';
 import { MARKS, PROOF } from '../src/data/proof.ts';
+import { CLASS_PICKS, LISTS, RANKED, rankedById, TIERS } from '../src/data/rankings.ts';
 import { SUP } from '../src/data/supports.ts';
 import { AREA_LIST, bossId, builtIn } from '../src/lib/areas.ts';
 
@@ -25,6 +26,20 @@ const problems = [];
 // Records a problem when the condition is false.
 const need = (ok, message) => { if (!ok) problems.push(message); };
 const unique = (list) => new Set(list).size === list.length;
+
+// Rankings: every tier rests on a known list, and every pick is a rated build of its own class.
+need(unique(RANKED.map(({ id }) => id)), 'rankings: an id is used twice');
+for (const r of RANKED) {
+  const cls = classes.find(({ id }) => id === r.classId);
+  need(cls?.ascendancies.some(({ id }) => id === r.ascendancyId), `rankings ${r.id}: unknown class or ascendancy`);
+  need(r.tier === null || (TIERS.includes(r.tier) && r.lists.length > 0), `rankings ${r.id}: a tier needs a list`);
+  need(r.lists.every((key) => LISTS[key]), `rankings ${r.id}: unknown list`);
+  need(!r.guide || BUILDS.some((b) => b.id === r.guide && b.classId === r.classId), `rankings ${r.id}: unknown guide`);
+}
+for (const pick of CLASS_PICKS) {
+  for (const id of [pick.best, ...pick.runnersUp.map((r) => r.id)]) need(rankedById(id)?.classId === pick.classId, `rankings ${pick.classId}: ${id} is not a rated build of this class`);
+  need(pick.lists.every((key) => LISTS[key]), `rankings ${pick.classId}: unknown list`);
+}
 
 // Neighbour lists from the drawn edges.
 const adjacent = tree.n.map(() => []);
