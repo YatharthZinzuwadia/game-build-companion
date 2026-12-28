@@ -2,9 +2,10 @@ import type { Metadata } from 'next';
 import { buildBySlug, buildTitle } from '../data/builds/index.ts';
 import { PATCH } from './site.ts';
 import { TABS, tabHref } from './tabs.ts';
+import { ROUTES } from './routes.ts';
 
 /** The Campaign tab is nearly the same text for every build, so search engines are sent to the general checklist. */
-export const canonicalTab = (slug: string, tabId: string) => (tabId === 'campaign' ? '/campaign' : tabHref(slug, tabId));
+export const canonicalTab = (slug: string, tabId: string) => (tabId === 'campaign' ? ROUTES.campaign : tabHref(slug, tabId));
 
 /** Title, description and canonical address of one build tab. */
 export function buildMetadata(slug: string, tabId: string): Metadata {

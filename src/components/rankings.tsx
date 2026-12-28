@@ -6,11 +6,12 @@ import { classById } from '@/data/classes';
 import { LISTS, LISTS_NOTE, pickOf, RANKED, rankedById, rankedOf, TIER_NOTE, TIERS, TOP, type Ranked } from '@/data/rankings';
 import { tabHref } from '@/lib/tabs';
 import { Emblem } from './emblem';
+import { classHref, ROUTES } from '@/lib/routes';
 
 const ascendancyOf = ({ classId, ascendancyId }: Ranked) => classById(classId)?.ascendancies.find((a) => a.id === ascendancyId)?.name ?? '';
 const guideOf = ({ guide }: Ranked) => BUILD_SUMMARIES.find((b) => b.id === guide);
 /** Our guide when there is one, else the class page. */
-const hrefOf = (build: Ranked) => (guideOf(build) ? tabHref(guideOf(build)!.slug, 'now') : `/classes/${build.classId}`);
+const hrefOf = (build: Ranked) => (guideOf(build) ? tabHref(guideOf(build)!.slug, 'now') : classHref(build.classId));
 const PHASE = { leveling: 'league start only', endgame: 'maps and bosses' };
 
 /** Letter in a gem-shaped plate. */
@@ -36,7 +37,7 @@ function BuildRow({ build, rank }: { build: Ranked; rank?: number }) {
 export function TopBuilds() {
   return (
     <section>
-      <div className="section head-line"><h2>Top builds right now</h2><Link href="/tier-list">Full tier list</Link></div>
+      <div className="section head-line"><h2>Top builds right now</h2><Link href={ROUTES.tierList}>Full tier list</Link></div>
       <ol className="top-builds">{TOP.map((id, i) => <li key={id}><BuildRow build={rankedById(id)!} rank={i + 1} /><TierMark tier={rankedById(id)!.tier} /></li>)}</ol>
     </section>
   );

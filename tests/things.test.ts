@@ -9,5 +9,5 @@ test('quest items, people and areas in a text open their card', () => {
   const [lute, una, town] = named('Una’s Lute goes to Una in Clearfell Encampment.');
   assert.match(lute.facts!.map(([, value]) => value).join(' '), /Ogham Farmlands.*Una/);
   assert.equal(una.kind, 'person');
-  assert.equal(town.href, '/areas/clearfell-encampment');
+  assert.equal(town.href, '/poe2/areas/clearfell-encampment');
 });

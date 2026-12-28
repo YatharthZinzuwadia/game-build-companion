@@ -8,6 +8,7 @@ import { useBuild } from './build-context';
 import { Named } from './preview';
 import { HowTo, SourceLine, Steps } from './ui';
 import { AdviceList } from './where';
+import { ROUTES } from '@/lib/routes';
 
 /** The step-by-step jobs, closed so that the orders stay easy to scan. */
 export function JewelJobs() {
@@ -24,7 +25,7 @@ export function JewelCard() {
   const next = sockets.find((at) => at > level);
   return (
     <div className="card">
-      <header><h2>Jewels</h2><Link href="/crafting">All about crafting</Link></header>
+      <header><h2>Jewels</h2><Link href={ROUTES.crafting}>All about crafting</Link></header>
       <p className="muted"><Named>{JEWEL_NOTE}</Named></p>
       {plan.wants.map(({ colour, lines }) => (
         <Fragment key={lines[0] + colour}>
@@ -49,7 +50,7 @@ export function CraftCard() {
   const craft = CRAFTS.find(({ from, to }) => level >= from && level <= to)!;
   return (
     <div className="card">
-      <header><h2>Craft your weapon · level {craft.from} to {craft.to}</h2><Link href="/crafting#weapon">Every level</Link></header>
+      <header><h2>Craft your weapon · level {craft.from} to {craft.to}</h2><Link href={`${ROUTES.crafting}#weapon`}>Every level</Link></header>
       <p className="muted">The base for your level is in the base list on this tab.</p>
       <Steps steps={craft.own?.[build.id] ?? craft.steps} />
       <SourceLine sources={craft.sources} />

@@ -12,9 +12,10 @@ import { BuildProvider, useBuild } from './build-context';
 import { Emblem } from './emblem';
 import { announceLevel } from './level-news';
 import { Menu } from './menu';
+import { ROUTES } from '@/lib/routes';
 
 export function BuildShell({ build, builds, children }: { build: Build; builds: BuildSummary[]; children: ReactNode }) {
-  const tab = usePathname().split('/')[3] ?? 'now';
+  const tab = usePathname().slice(ROUTES.builds.length).split('/')[2] ?? 'now';
   return (
     <BuildProvider build={build}>
       <div className="guide" style={{ '--accent': build.color } as CSSProperties}>

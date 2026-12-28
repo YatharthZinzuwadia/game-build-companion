@@ -9,7 +9,7 @@ import { actText, areaText, listUpTo } from '../src/lib/seo.ts';
 import { TABS } from '../src/lib/tabs.ts';
 
 test('act addresses lead back to their act', () => {
-  assert.equal(actHref('act3'), '/campaign/act-3');
+  assert.equal(actHref('act3'), '/poe2/campaign/act-3');
   assert.deepEqual(ACT_SLUGS.map((slug) => actBySlug(slug)), ACTS);
   assert.equal(actBySlug('act3'), undefined);
 });

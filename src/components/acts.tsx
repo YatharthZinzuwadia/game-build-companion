@@ -20,6 +20,7 @@ import { Named } from './preview';
 import { Milestones } from './tabs/now';
 import { Check, RewardTotals, SourceLine, SourceLink, Steps } from './ui';
 import { Directions, TaskLine } from './where';
+import { ROUTES } from '@/lib/routes';
 
 type Ticks = { checks: Record<string, 1>; toggle: (id: string, on: boolean) => void; /** Shows which quest rewards this build takes. */ buildId?: string };
 type ActsProps = Ticks & {
@@ -186,7 +187,7 @@ export function OpenActs({ only, builds, tips }: { only?: ActId; builds: BuildSu
         <div className="offer">
           <p>This list used to keep its own ticks. {missing} of them {missing > 1 ? 'are' : 'is'} not on your {owner!.cls} yet.</p>
           <button className="go" onClick={() => copyChecks(ANY_CHARACTER, owner!.id)}>Add to my {owner!.cls}</button>
-          <span className="muted small">Not yours? <Link href="/progress">Reset them</Link></span>
+          <span className="muted small">Not yours? <Link href={ROUTES.progress}>Reset them</Link></span>
         </div>
       )}
       <Acts checks={checks} toggle={toggle} only={only} current={owner ? actIndex(level) : undefined} buildId={owner?.id} tips={tips} />

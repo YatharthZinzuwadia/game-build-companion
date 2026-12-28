@@ -6,13 +6,14 @@ import { HOW, HOW_SOURCES } from '../data/how.ts';
 import { FREE_GEMS, REMNANT_DATA, REMNANT_LIST, REMNANTS, ROUTE, TASKS } from '../data/where.ts';
 import type { ActId, Activity, Source } from './types.ts';
 import { gemName } from './where.ts';
+import { ROUTES } from './routes.ts';
 
 /** level 0 is a town, and undefined in maps. */
 export type Area = { name: string; act: ActId; level?: number; bosses: string[]; side: boolean };
 
 const AREA_DATA: Source = ['https://github.com/PathOfBuildingCommunity/PathOfBuilding-PoE2/blob/cce19dd/src/Data/WorldAreas.lua', 'Path of Building data'];
 const slug = (text: string) => text.toLowerCase().replace(/['’]/g, '').replace(/[^a-z0-9]+/g, '-');
-export const areaHref = (name: string) => `/areas/${slug(name)}`;
+export const areaHref = (name: string) => `${ROUTES.areas}/${slug(name)}`;
 export const bossId = (name: string) => `b-${slug(name)}`;
 
 /** In the game files, but no 1.0 source shows a way in (poexile.com/campaign, 24 Dec). */

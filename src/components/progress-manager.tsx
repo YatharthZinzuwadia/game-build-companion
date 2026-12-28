@@ -7,6 +7,7 @@ import { ANY_CHARACTER, parseProgress, type Progress } from '@/lib/progress';
 import { addProfile, adoptProgress, currentProgress, exportProgress, removeCharacter, removeProfile, renameProfile, switchProfile, useProfiles, useProgress } from '@/lib/progress-store';
 import { tabHref } from '@/lib/tabs';
 import type { BuildSummary } from '@/lib/types';
+import { ROUTES } from '@/lib/routes';
 
 const BLOCKED = 'This browser does not let the site save anything, so nothing changed.';
 
@@ -50,7 +51,7 @@ export function ProgressManager({ builds }: { builds: BuildSummary[] }) {
   const copy = async (kind: 'code' | 'link') => {
     const code = await toCode(currentProgress());
     try {
-      await navigator.clipboard.writeText(kind === 'code' ? code : `${location.origin}/progress#code=${code}`);
+      await navigator.clipboard.writeText(kind === 'code' ? code : `${location.origin}${ROUTES.progress}#code=${code}`);
       setMessage(kind === 'code' ? 'Backup code copied. Keep it in a note, or paste it here on another device.' : 'Link copied. Opening it anywhere loads this progress.');
     } catch {
       setTyped(code);
@@ -98,7 +99,7 @@ export function ProgressManager({ builds }: { builds: BuildSummary[] }) {
             <div className="character" key={id}>
               <div>
                 {build ? <Link href={tabHref(build.slug, 'now')}>{build.cls} · {build.name}</Link>
-                  : id === ANY_CHARACTER ? <Link href="/campaign">Campaign checklist</Link> : <span>{id}</span>}
+                  : id === ANY_CHARACTER ? <Link href={ROUTES.campaign}>Campaign checklist</Link> : <span>{id}</span>}
                 <div className="muted small">{build && `Level ${c.level} · `}{ticks} tick{ticks !== 1 && 's'}</div>
               </div>
               <RemoveButton label="Reset" onRemove={() => removeCharacter(id)} />

@@ -6,6 +6,7 @@ import { TierMark, TopBuilds } from '@/components/rankings';
 import { BUILDS } from '@/data/builds';
 import { CLASS_TIER, pickOf, rankedById, TIERS } from '@/data/rankings';
 import { CLASS_STYLE, CLASSES, STYLE_SOURCE } from '@/data/classes';
+import { classHref } from '@/lib/routes';
 
 export const metadata = { alternates: { canonical: '/' } };
 
@@ -33,7 +34,7 @@ export default function Home() {
           <article className="card class-panel" key={c.id}>
             <Emblem cls={c.id} size={104} />
             <div>
-              <div className="class-name"><h3><Link href={`/classes/${c.id}`}>{c.name}</Link></h3><TierMark tier={CLASS_TIER[c.id]} /></div>
+              <div className="class-name"><h3><Link href={classHref(c.id)}>{c.name}</Link></h3><TierMark tier={CLASS_TIER[c.id]} /></div>
               <p className="muted">{CLASS_STYLE[c.id]}</p>
               <BestElsewhere cls={c.id} />
               <ul>{BUILDS.filter((b) => b.classId === c.id).map((b) => <li key={b.id}><BuildLink build={b} /></li>)}</ul>

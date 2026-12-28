@@ -8,6 +8,7 @@ import { activitiesOf, AREA_LIST, areaHref } from './areas.ts';
 import { PAGES } from './nav.ts';
 import { TABS, tabHref } from './tabs.ts';
 import type { Activity } from './types.ts';
+import { classHref } from './routes.ts';
 
 /** kind is shown next to the name; text is searched too, but counts for less; build ties a gem or item to one guide. */
 export type Hit = { name: string; kind: string; note: string; href: string; text?: string; build?: string; /** Checklist id, for things that can be ticked off. */ tick?: string };
@@ -19,8 +20,8 @@ export const HITS: Hit[] = [
   ...PAGES.map(([href, name, note]) => ({ name, kind: 'Page', note, href })),
   ...ACTS.map(({ id, name, hub, boss }) => ({ name: `${name} checklist`, kind: 'Act', note: `${hub} to ${boss}`, href: actHref(id), text: `${hub} ${boss}` })),
   ...(CLASSES as { id: string; name: string; ascendancies: { id: string; name: string }[] }[]).flatMap(({ id, name, ascendancies }) => [
-    { name, kind: 'Class', note: ascendancies.map((a) => a.name).join(', '), href: `/classes/${id}` },
-    ...ascendancies.map((a) => ({ name: a.name, kind: 'Ascendancy', note: name, href: `/classes/${id}/${a.id}` })),
+    { name, kind: 'Class', note: ascendancies.map((a) => a.name).join(', '), href: classHref(id) },
+    ...ascendancies.map((a) => ({ name: a.name, kind: 'Ascendancy', note: name, href: classHref(id, a.id) })),
   ]),
   ...BUILDS.flatMap((b) => {
     const guide = `${b.cls}, ${b.name}`;

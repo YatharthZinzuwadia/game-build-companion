@@ -1,4 +1,6 @@
 // Tabs of a build guide. Each one has its own address.
+import { ROUTES } from './routes.ts';
+
 export const TABS = [
   { id: 'now', label: 'Now', title: 'what to do at your level' },
   { id: 'tree', label: 'Tree', title: 'passive tree order' },
@@ -13,4 +15,4 @@ export const TABS = [
 export type TabId = (typeof TABS)[number]['id'];
 
 /** The Now tab is the guide's front page, so it has no address part of its own. */
-export const tabHref = (slug: string, tab: string) => (tab === 'now' ? `/builds/${slug}` : `/builds/${slug}/${tab}`);
+export const tabHref = (slug: string, tab: string) => (tab === 'now' ? `${ROUTES.builds}/${slug}` : `${ROUTES.builds}/${slug}/${tab}`);

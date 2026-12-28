@@ -11,9 +11,10 @@ import type { BuildSummary } from '@/lib/types';
 import { Emblem } from './emblem';
 import { announceLevel } from './level-news';
 import { Menu } from './menu';
+import { ROUTES } from '@/lib/routes';
 
 export function CharacterBar({ builds }: { builds: BuildSummary[] }) {
-  const inGuide = usePathname().startsWith('/builds/');
+  const inGuide = usePathname().startsWith(`${ROUTES.builds}/`);
   const { build: id, characters } = useProgress();
   const [open, setOpen] = useState(false);
   // A guide has the same controls in its own header.
