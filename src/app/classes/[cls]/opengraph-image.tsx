@@ -9,5 +9,5 @@ export const generateStaticParams = () => CLASSES.map((c) => ({ cls: c.id }));
 
 export default async function Image({ params }: { params: PageProps<'/classes/[cls]'>['params'] }) {
   const c = classById((await params).cls)!;
-  return shareImage({ label: 'Path of Exile 2 · Class', title: c.name, sub: c.ascendancies.map((a) => a.name).join(' · ') });
+  return shareImage({ label: 'Path of Exile 2 · Class', title: c.name, sub: c.ascendancies.map((a) => a.name).join(' · '), cls: c.id });
 }

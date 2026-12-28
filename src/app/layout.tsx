@@ -1,17 +1,15 @@
 import type { Metadata, Viewport } from 'next';
-import { Barlow, Barlow_Condensed } from 'next/font/google';
-import Image, { type StaticImageData } from 'next/image';
-import Link from 'next/link';
+import { Alegreya_Sans, Alegreya_SC } from 'next/font/google';
 import type { ReactNode } from 'react';
 import { PreviewProvider } from '@/components/preview';
 import { Restored, SaveState } from '@/components/save-state';
+import { SiteNav } from '@/components/site-nav';
 import { STORAGE_KEY } from '@/lib/progress';
 import { AUTHOR, CHECKED, LEAGUE, PATCH, SITE_NAME, SITE_URL, SOURCE_CODE } from '@/lib/site';
-import logo from './icon.svg';
 import './globals.css';
 
-const body = Barlow({ subsets: ['latin'], weight: ['400', '500', '600'], variable: '--font-body' });
-const display = Barlow_Condensed({ subsets: ['latin'], weight: ['500', '600', '700'], variable: '--font-display' });
+const body = Alegreya_Sans({ subsets: ['latin'], weight: ['400', '500', '700'], variable: '--font-body' });
+const display = Alegreya_SC({ subsets: ['latin'], weight: ['500', '700'], variable: '--font-display' });
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
@@ -21,7 +19,7 @@ export const metadata: Metadata = {
   creator: `${AUTHOR.name} (${AUTHOR.alias})`,
   openGraph: { siteName: SITE_NAME, type: 'website' },
 };
-export const viewport: Viewport = { themeColor: '#0c0e12', colorScheme: 'dark' };
+export const viewport: Viewport = { themeColor: '#0d1211', colorScheme: 'dark' };
 
 // Pages are pre-built at level 1. When this browser has progress, hide the parts that depend on it
 // until the saved level is in place, so a level 41 player never sees level 1 advice flash by.
@@ -33,18 +31,11 @@ export default function RootLayout({ children }: { children: ReactNode }) {
       {/* Browser extensions such as ColorZilla add attributes to body before React starts. That is harmless, so don't report it. */}
       <body suppressHydrationWarning>
         <script dangerouslySetInnerHTML={{ __html: hideUntilRestored }} />
-        <nav className="site wrap" aria-label="Site">
-          <Link className="site-name" href="/"><Image src={logo as StaticImageData} alt="" width={30} height={30} unoptimized loading="eager" />{SITE_NAME}</Link>
-          <Link href="/#classes">Classes</Link>
-          <Link href="/campaign">Campaign</Link>
-          <Link href="/areas">Areas</Link>
-          <Link href="/farming">Farming</Link>
-          <Link href="/crafting">Crafting</Link>
-          <Link href="/progress">Progress</Link>
-        </nav>
-        <PreviewProvider>{children}</PreviewProvider>
+        <a className="skip" href="#content">Skip to content</a>
+        <SiteNav />
+        <PreviewProvider><div id="content">{children}</div></PreviewProvider>
         <footer className="wrap muted">
-          <p className="credit">Made by <a href={AUTHOR.url} target="_blank" rel="author noopener">{AUTHOR.name} ({AUTHOR.alias})</a> · <a href={SOURCE_CODE} target="_blank" rel="noopener">Source code on GitHub</a></p>
+          <p className="credit">Made by <a href={AUTHOR.url} target="_blank" rel="author noopener">{AUTHOR.name} ({AUTHOR.alias})</a> · <a href={SOURCE_CODE} target="_blank" rel="noopener">Source code on GitHub</a> · Class emblems from <a href="https://game-icons.net" target="_blank" rel="noopener">game-icons.net</a> (<a href="https://creativecommons.org/licenses/by/3.0/" target="_blank" rel="license noopener">CC BY 3.0</a>)</p>
           Patch {PATCH} · {LEAGUE} · checked {CHECKED} · <SaveState /> · This product isn’t affiliated with or endorsed by Grinding Gear Games in any way.
         </footer>
         <Restored />

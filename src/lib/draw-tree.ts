@@ -88,7 +88,7 @@ export function drawTree(canvas: HTMLCanvasElement, tree: TreeData, path: PathDa
 
   // Dim connections are drawn now; highlighted ones are kept and drawn on top.
   const lit: [edge: number[], color: string][] = [];
-  g.strokeStyle = '#242a35';
+  g.strokeStyle = '#27322e';
   g.lineWidth = Math.max(0.7, 9 * k);
   for (const edge of tree.e) {
     const [a, b] = edge;
@@ -96,7 +96,7 @@ export function drawTree(canvas: HTMLCanvasElement, tree: TreeData, path: PathDa
     const setA = have.get(a);
     const setB = have.get(b);
     if (show(a) && show(b) && (!setA || !setB || setA === setB)) lit.push([edge, colors[setA || setB || 0]]);
-    else if ((up.has(a) && (show(b) || up.has(b))) || (up.has(b) && show(a))) lit.push([edge, '#cfd4de']);
+    else if ((up.has(a) && (show(b) || up.has(b))) || (up.has(b) && show(a))) lit.push([edge, '#d4d9cf']);
     else strokeEdge(edge);
   }
   g.lineWidth = Math.max(2, 20 * k);
@@ -121,10 +121,10 @@ export function drawTree(canvas: HTMLCanvasElement, tree: TreeData, path: PathDa
       g.lineTo(x - r * 1.2, y);
       g.closePath();
     } else g.arc(x, y, r, 0, 7);
-    g.fillStyle = on ? colors[have.get(n) ?? 0] : big ? '#2a3140' : '#171b23';
+    g.fillStyle = on ? colors[have.get(n) ?? 0] : big ? '#2a3833' : '#161e1b';
     g.fill();
     g.lineWidth = kind === 'K' ? 2 : 1;
-    g.strokeStyle = on ? '#fff8' : big ? '#6b7486' : '#3a4150';
+    g.strokeStyle = on ? '#fff8' : big ? '#6d7d75' : '#3a4843';
     g.stroke();
     if (refund.has(n)) {
       const q = r + 3;
@@ -155,9 +155,9 @@ export function drawTree(canvas: HTMLCanvasElement, tree: TreeData, path: PathDa
       const y = Y(ny) + RADIUS[kind] * k + 13;
       const name = nodeInfo(tree, path, n, cursor)[0];
       g.lineWidth = 3;
-      g.strokeStyle = '#090b0f';
+      g.strokeStyle = '#080c0b';
       g.strokeText(name, X(nx), y);
-      g.fillStyle = '#ece8df';
+      g.fillStyle = '#ebe6d8';
       g.fillText(name, X(nx), y);
     });
   }

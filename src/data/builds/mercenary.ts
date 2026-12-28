@@ -20,7 +20,7 @@ const galvanic: Slot = { s: 'Galvanic Rounds', sup: ['Rapid Attacks I', 'Element
 export const mercenary: Build = {
   // id is the saved-progress key and the name in src/data/paths. Never change it.
   id: 'mercenary', slug: 'incendiary-shot-gemling', classId: 'mercenary', ascendancyId: 'gemling-legionnaire', color: '#e8b04a',
-  cls: 'Mercenary', ascendancy: 'Gemling Legionnaire', name: 'Incendiary Shot', pick: false,
+  cls: 'Mercenary', ascendancy: 'Gemling Legionnaire', name: 'Incendiary Shot',
   facts: [['Weapon', 'Crossbow'], ['Damage', 'Freeze and lightning, then fire'], ['Main skill', 'Incendiary Shot from 65'], ['Difficulty', 'Easy'], ['Core unique', 'None']],
   planner: PLANNER,
   guide: GUIDE,

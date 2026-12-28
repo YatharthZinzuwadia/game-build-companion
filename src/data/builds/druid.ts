@@ -40,7 +40,7 @@ const TOTEMS: Build['rot'][string] = {
 export const druid: Build = {
   // id is the saved-progress key and the name in src/data/paths. Never change it.
   id:'druid', slug:'sunder-totem-shaman', classId:'druid', ascendancyId:'shaman', color:'#84c77b',
-  cls:'Druid', ascendancy:'Shaman', name:'Sunder Totem', pick:false,
+  cls:'Druid', ascendancy:'Shaman', name:'Sunder Totem',
   facts:[['Weapon','Staff, then mace + sceptre at 52'],['Damage','Plants, then physical slams'],['Main skill','Sunder totem'],['Difficulty','Easy'],['Core unique','None']],
   planner:'https://www.poe-vault.com/poe2/tools/passive-tree?protocol=1&uid=PVC_UNH1xprs',
   guide:'https://www.poe-vault.com/poe2/druid/shaman/spell-totems-leveling-guide',

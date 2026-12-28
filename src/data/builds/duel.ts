@@ -5,7 +5,7 @@ import type { Build } from '../../lib/types.ts';
 export const duel: Build = {
   // id is the saved-progress key and the name in src/data/paths. Never change it.
   id:'duel', slug:'eviscerate-master-at-arms', classId:'duelist', ascendancyId:'master-at-arms', color:'#e6a552',
-  cls:'Duelist', ascendancy:'Master at Arms', name:'Eviscerate', pick:true,
+  cls:'Duelist', ascendancy:'Master at Arms', name:'Eviscerate',
   facts:[['Weapon','2H sword, then two of them'],['Damage','Physical'],['Main skill','Eviscerate'],['Difficulty','Medium'],['Core unique','Greentusk ×2']],
   planner:'https://maxroll.gg/poe2/planner/jr1ndh02',
   guide:'https://maxroll.gg/poe2/build-guides/eviscerate-master-at-arms-build-guide',

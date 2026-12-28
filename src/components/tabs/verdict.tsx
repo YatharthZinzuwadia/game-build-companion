@@ -12,8 +12,8 @@ const accent = (build: BuildSummary) => ({ '--accent': build.color }) as CSSProp
 export function VerdictTab({ builds }: { builds: BuildSummary[] }) {
   const { build, tools, setTool } = useBuild();
   const others = builds.filter((b) => b.id !== build.id);
-  // The build picked to compare with, or the owner's pick.
-  const other = others.find((b) => b.id === tools.versus) ?? others.find((b) => b.pick) ?? others[0];
+  // The build picked to compare with, or the first other one.
+  const other = others.find((b) => b.id === tools.versus) ?? others[0];
   const pair = [build, other];
   const rows = pair.flatMap((b) => {
     const ladder = COMPARE[b.id]?.ladder;
@@ -22,8 +22,8 @@ export function VerdictTab({ builds }: { builds: BuildSummary[] }) {
   const most = Math.max(...rows.map(({ count }) => count));
   return (
     <div className="grid">
-      <div className={`card wide ${build.pick ? 'hot' : ''}`}>
-        <header><h2>Why {build.name}</h2>{build.pick && <span className="pick">My pick</span>}</header>
+      <div className="card wide hot">
+        <header><h2>Why {build.name}</h2></header>
         <ul>{build.why.map(({ text, source: [url, label] }) => <li key={text}>{text} <span className="small"><Out url={url}>{label}</Out></span></li>)}</ul>
       </div>
       <div className="card wide">

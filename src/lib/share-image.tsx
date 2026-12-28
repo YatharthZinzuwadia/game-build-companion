@@ -1,4 +1,4 @@
-// The picture that Discord, Reddit and others show under a link to the site.
+// The picture that Discord, Reddit and others show under a link to the site. Colours follow globals.css.
 import { ImageResponse } from 'next/og';
 import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
@@ -8,26 +8,41 @@ export const SHARE_SIZE = { width: 1200, height: 630 };
 
 // Full paths, so that the build doesn't pack the whole project next to the images.
 const fonts = [
-  { name: 'Barlow Condensed', weight: 500 as const, data: readFileSync(join(process.cwd(), 'src/fonts/BarlowCondensed-Medium.ttf')) },
-  { name: 'Barlow Condensed', weight: 600 as const, data: readFileSync(join(process.cwd(), 'src/fonts/BarlowCondensed-SemiBold.ttf')) },
+  { name: 'Display', weight: 700 as const, data: readFileSync(join(process.cwd(), 'src/fonts/AlegreyaSC-Bold.ttf')) },
+  { name: 'Body', weight: 500 as const, data: readFileSync(join(process.cwd(), 'src/fonts/AlegreyaSans-Medium.ttf')) },
 ];
-const logo = `data:image/svg+xml;base64,${readFileSync(join(process.cwd(), 'src/app/icon.svg')).toString('base64')}`;
+const svg = (text: string) => `data:image/svg+xml;base64,${Buffer.from(text).toString('base64')}`;
+const logo = svg(readFileSync(join(process.cwd(), 'src/app/icon.svg'), 'utf8'));
+const emblems = readFileSync(join(process.cwd(), 'public/emblems.svg'), 'utf8');
 
-/** label = small line on top, title = large, sub = what the page holds, color = the build's accent. */
-export function shareImage({ label = 'Path of Exile 2', title, sub, color = '#e6a552' }: { label?: string; title: string; sub: string; color?: string }) {
+/** One class emblem as a picture of its own: this renderer can't use a <symbol> from another file. */
+function emblem(cls: string, color: string) {
+  const inside = emblems.match(new RegExp(`<symbol id="${cls}" viewBox="([^"]+)">(.*?)</symbol>`, 's'));
+  return inside && svg(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="${inside[1]}">${inside[2].replaceAll('currentColor', color)}</svg>`);
+}
+
+type Card = { /** Small line on top. */ label?: string; title: string; /** What the page holds. */ sub: string; /** The build's accent. */ color?: string; /** Class id, for its emblem. */ cls?: string };
+
+export function shareImage({ label = 'Path of Exile 2', title, sub, color = '#c2a672', cls }: Card) {
+  const picture = cls && emblem(cls, color);
   return new ImageResponse(
     (
-      <div style={{ width: '100%', height: '100%', display: 'flex', flexDirection: 'column', justifyContent: 'space-between', padding: '64px 72px', background: 'linear-gradient(135deg, #1c2029 0%, #0c0e12 60%)', borderLeft: `16px solid ${color}`, color: '#eceff5', fontFamily: 'Barlow Condensed', fontWeight: 500 }}>
-        <div style={{ display: 'flex', alignItems: 'center', gap: 22, fontSize: 38 }}>
-          <img src={logo} width={68} height={68} alt="" />
-          {SITE_NAME}
+      <div style={{ width: '100%', height: '100%', display: 'flex', padding: 24, background: 'linear-gradient(135deg, #1b2724 0%, #0d1211 65%)', color: '#ebe6d8', fontFamily: 'Body' }}>
+        <div style={{ flex: 1, display: 'flex', flexDirection: 'column', justifyContent: 'space-between', padding: '36px 48px', border: '2px solid #8d7a54' }}>
+          <div style={{ display: 'flex', alignItems: 'center', gap: 20, fontSize: 36 }}>
+            <img src={logo} width={64} height={64} alt="" />
+            {SITE_NAME}
+          </div>
+          <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: 40 }}>
+            <div style={{ display: 'flex', flexDirection: 'column', flex: 1 }}>
+              <div style={{ fontSize: 38, color }}>{label}</div>
+              <div style={{ fontFamily: 'Display', fontSize: title.length > 18 ? 80 : 108, lineHeight: 1.05 }}>{title}</div>
+              <div style={{ fontSize: 40, marginTop: 16, color: '#9aa69f' }}>{sub}</div>
+            </div>
+            {picture && <img src={picture} width={220} height={220} alt="" />}
+          </div>
+          <div style={{ fontSize: 32, color: '#9aa69f' }}>{`Patch ${PATCH}`}</div>
         </div>
-        <div style={{ display: 'flex', flexDirection: 'column' }}>
-          <div style={{ fontSize: 40, color }}>{label}</div>
-          <div style={{ fontSize: title.length > 26 ? 88 : 116, fontWeight: 600, lineHeight: 1.05 }}>{title}</div>
-          <div style={{ fontSize: 42, marginTop: 20, color: '#aab2c2' }}>{sub}</div>
-        </div>
-        <div style={{ fontSize: 34, color: '#aab2c2' }}>{`Patch ${PATCH}`}</div>
       </div>
     ),
     { ...SHARE_SIZE, fonts },
