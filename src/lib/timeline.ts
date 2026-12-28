@@ -60,7 +60,7 @@ export const NOT_POWER = new Set(['a1a', 'a1g', 'e1', 'e2', 'e10', 'e3', 'e4', '
 
 export type NextStep = { act: ActId; area?: string; id: string; name: string; /** Missing for a gem. */ task?: Task };
 /**
- * What to do next: the first open tick after the last one made, in route order. Without any tick, the start of the act for this level.
+ * What to do next: the first open tick after the last one made, in route order. Without ticks near your level, the start of the act for it.
  * `behind` are the permanent upgrades that were passed on the way.
  */
 export function nextStep(timelines: [ActId, TimelineStop[]][], checks: Record<string, 1>, speedrun: boolean, start: ActId = 'act1'): { next?: NextStep; behind: NextStep[] } {
@@ -69,7 +69,9 @@ export function nextStep(timelines: [ActId, TimelineStop[]][], checks: Record<st
     ...stop.gems.map((gem) => ({ act, area: stop.area, id: gem.id, name: gem.text.split(/[.,]/)[0] })),
   ]));
   const last = steps.findLastIndex(({ id }) => id in checks);
-  const from = last < 0 ? steps.findIndex(({ act }) => act === start) : last + 1;
+  // Ticks two or more acts behind the level are old: nobody is that strong there, so go by the level instead.
+  const place = (id: ActId) => timelines.findIndex(([act]) => act === id);
+  const from = last < 0 || place(start) - place(steps[last].act) > 1 ? steps.findIndex(({ act }) => act === start) : last + 1;
   const open = (list: NextStep[]) => list.filter(({ id }) => !(id in checks));
   const passed = last < 0 ? [] : open(steps.slice(0, from));
   return { next: open(steps.slice(from))[0] ?? passed[0], behind: passed.filter(({ id, task }) => task && !NOT_POWER.has(id)) };

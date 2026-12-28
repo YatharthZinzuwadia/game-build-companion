@@ -544,7 +544,7 @@ button:disabled{opacity:.5;cursor:default}
 .before{margin:0 0 8px} .after{margin-top:10px}
 
 /* Phones: tighter spacing, header scrolls away. */
-@media (max-width:1080px){
+@media (max-width:1120px){
   .site>a:not(.site-name){display:none}
   .site .open-menu{display:block}
   .open-search kbd{display:none}
@@ -596,3 +596,5 @@ button:disabled{opacity:.5;cursor:default}
   .stack td:nth-child(5){grid-area:1/2;color:var(--muted)}
   .stack td:not(:nth-child(1),:nth-child(5))::before{content:attr(data-th) ': ';color:var(--muted)}
 }
+/* Narrow phones: the emblem alone stands for the class. */
+@media (max-width:480px){.char-pick b{display:none}}

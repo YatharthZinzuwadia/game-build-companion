@@ -47,6 +47,8 @@ test('without ticks the next step is in the act for your level', () => {
   const { next, behind } = nextStep(LINES, {}, false, 'act3');
   assert.equal(next?.act, 'act3');
   assert.deepEqual(behind, []);
+  assert.equal(nextStep(LINES, { a1b: 1 }, false, 'act3').next?.act, 'act3');
+  assert.equal(nextStep(LINES, { a1b: 1 }, false, 'act2').next?.act, 'act1');
 });
 test('at the end, what was skipped comes next, and then nothing', () => {
   const all = LINES.flatMap(([, stops]) => stops.flatMap(({ tasks, gems }) => [...tasks.map(([id]) => id), ...gems.map(({ id }) => id)]));
