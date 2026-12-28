@@ -138,7 +138,7 @@ export const warrior: Build = {
   ],
   targets: ['Fire, cold, lightning at 75%', 'Strength from belt and rings: a Massive Greathammer needs 163, and you have 135 at level 77', 'Boots with movement speed, always'],
   why: [
-    { text: 'Tier A in the averaged launch tier lists, and rated Medium.', source: ['https://www.pacestat.com/poe2', 'PaceStat, 22 Dec'] },
+    { text: 'PaceStat, an average of launch lists, rates it A and Medium.', source: ['https://www.pacestat.com/poe2', 'PaceStat, 22 Dec'] },
     { text: 'It needs no unique. Starter gear costs about 53 Exalted.', source: [GUIDE, 'Titan guide, 16 Dec'] },
     { text: 'One passive tree from level 1 to 100, so you never pay for refunds.', source: [PLANNER, 'Passive tree, 23 Dec'] },
     { text: 'Popular: 3,925 Titans at level 90 and up play it. That shows how many like it, not how strong it is.', source: RAIDRELAY },

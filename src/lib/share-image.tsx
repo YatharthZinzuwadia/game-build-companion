@@ -8,8 +8,8 @@ export const SHARE_SIZE = { width: 1200, height: 630 };
 
 // Full paths, so that the build doesn't pack the whole project next to the images.
 const fonts = [
-  { name: 'Display', weight: 700 as const, data: readFileSync(join(process.cwd(), 'src/fonts/AlegreyaSC-Bold.ttf')) },
-  { name: 'Body', weight: 500 as const, data: readFileSync(join(process.cwd(), 'src/fonts/AlegreyaSans-Medium.ttf')) },
+  { name: 'Display', weight: 600 as const, data: readFileSync(join(process.cwd(), 'src/fonts/BarlowSemiCondensed-SemiBold.ttf')) },
+  { name: 'Body', weight: 500 as const, data: readFileSync(join(process.cwd(), 'src/fonts/Barlow-Medium.ttf')) },
 ];
 const svg = (text: string) => `data:image/svg+xml;base64,${Buffer.from(text).toString('base64')}`;
 const logo = svg(readFileSync(join(process.cwd(), 'src/app/icon.svg'), 'utf8'));

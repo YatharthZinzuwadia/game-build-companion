@@ -129,7 +129,7 @@ export const mercenary: Build = {
   ],
   targets: ['Fire, cold, lightning at 75%', 'About 2,000 life', 'Chaos resistance later, when your gear allows', 'Boots with movement speed, always'],
   why: [
-    { text: 'Tier S in the averaged launch tier lists, and rated Easy.', source: ['https://www.pacestat.com/poe2', 'PaceStat, 22 Dec'] },
+    { text: 'PaceStat, an average of launch lists, rates it S and Easy.', source: ['https://www.pacestat.com/poe2', 'PaceStat, 22 Dec'] },
     { text: 'It starts maps on about 10 Exalted of gear, with no unique.', source: [GUIDE, 'Mercenary guide, 16 Dec'] },
     { text: 'Popular: 3,388 Gemlings at level 90 and up play a version of it. That shows how many like it, not how strong it is.', source: RAIDRELAY },
     { text: 'Against it: Incendiary Shot is weak while you level, so you change skills and tree at level 65.', source: [NSG, 'Gemling guide, 22 Dec'] },

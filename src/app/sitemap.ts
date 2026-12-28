@@ -11,7 +11,7 @@ import { TABS, tabHref } from '@/lib/tabs';
 // No dates: Google only trusts them when they match real changes, and one shared date would not.
 export default function sitemap(): MetadataRoute.Sitemap {
   const paths = [
-    '/', '/campaign', '/farming', '/crafting', '/areas', '/permanent-buffs', '/vendor-search',
+    '/', '/campaign', '/farming', '/crafting', '/areas', '/tier-list', '/permanent-buffs', '/vendor-search',
     ...AREA_LIST.map((a) => areaHref(a.name)),
     ...ACTS.map((act) => actHref(act.id)),
     // A build's Campaign tab names /campaign as its main page, so it isn't listed.

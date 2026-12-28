@@ -173,7 +173,7 @@ export const ranger: Build = {
   ],
   targets: ['Fire, cold, lightning at 75%', 'Chaos resistance 30 to 50%', 'Attributes come from belt, rings or amulet', 'Boots with movement speed, always'],
   why: [
-    { text: 'Tier S in the averaged launch tier lists, and rated Easy.', source: ['https://www.pacestat.com/poe2', 'PaceStat, 22 Dec'] },
+    { text: 'PaceStat, an average of launch lists, rates it S and Easy.', source: ['https://www.pacestat.com/poe2', 'PaceStat, 22 Dec'] },
     { text: 'You play its main skill from level 14 to the end.', source: RAIDRELAY },
     { text: 'It needs no unique. Starter gear costs about 32 Exalted.', source: ['https://conquestcapped.com/guides/path-of-exile-2/ice-shot-deadeye-build/', 'Ranger guide, 15 Dec'] },
     { text: 'Popular: 4,975 Deadeyes at level 90 and up play it. That shows how many like it, not how strong it is.', source: RAIDRELAY },

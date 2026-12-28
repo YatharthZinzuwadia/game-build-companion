@@ -146,7 +146,7 @@ export const monkBlades: Build = {
   targets: ['Fire, cold, lightning at 75%', 'At 65: 8 Strength from a ring or belt, until level 77', 'At 79: 20 Spirit from amulet or body armour', 'Boots with movement speed, always'],
   why: [
     { text: 'The most played Monk: 7,565 players at level 90 and up. That shows how many like it, not how strong it is.', source: RAIDRELAY },
-    { text: 'Tier A in the averaged launch tier lists.', source: ['https://www.pacestat.com/poe2', 'PaceStat, 22 Dec'] },
+    { text: 'PaceStat, an average of launch lists, rates it A.', source: ['https://www.pacestat.com/poe2', 'PaceStat, 22 Dec'] },
     { text: 'One tree from level 1 to 100: you never pay to change it.', source: RANKED },
     { text: 'Against it: you stand next to the boss, and Winter’s Bite cost about 2 Divine on 15 Dec.', source: DECAY },
   ],

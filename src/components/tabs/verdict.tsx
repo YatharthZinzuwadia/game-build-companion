@@ -2,6 +2,7 @@
 // "Verdict" tab: why this build, the best build of its class, and the sourced facts of every guide for that class.
 import type { CSSProperties } from 'react';
 import { COMPARE, FACTS, LADDER, LIMITS, SOURCES, type FactId } from '@/data/compare';
+import { RANKED } from '@/data/rankings';
 import type { BuildSummary, Source } from '@/lib/types';
 import { useBuild } from '../build-context';
 import { Named } from '../preview';
@@ -32,6 +33,12 @@ export function VerdictTab({ builds }: { builds: BuildSummary[] }) {
           <table className="versus">
             <thead><tr><th />{same.map((b) => <th key={b.id} style={accent(b)}>{b.name}<span className="small">{b.ascendancy}</span></th>)}</tr></thead>
             <tbody>
+              {same.some((b) => RANKED.some((r) => r.guide === b.id)) && (
+                <tr>
+                  <th scope="row">Tier, lists averaged</th>
+                  {same.map((b) => <td key={b.id}><b>{RANKED.find((r) => r.guide === b.id)?.tier ?? 'Not rated by any list'}</b></td>)}
+                </tr>
+              )}
               {(Object.keys(FACTS) as FactId[]).map((id) => (
                 <tr key={id}>
                   <th scope="row">{FACTS[id]}</th>

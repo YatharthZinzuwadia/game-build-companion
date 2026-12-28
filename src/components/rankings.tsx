@@ -1,9 +1,9 @@
-// Tier board and class verdicts. Everything here comes from src/data/rankings.ts and stays hidden while that has no entry.
+// Tier board and class verdicts. Everything here comes from src/data/rankings.ts.
 import Link from 'next/link';
 import type { CSSProperties } from 'react';
 import { BUILD_SUMMARIES } from '@/data/builds';
 import { classById } from '@/data/classes';
-import { LISTS, pickOf, RANKED, rankedById, rankedOf, TIER_NOTE, TIERS, type Ranked } from '@/data/rankings';
+import { LISTS, LISTS_NOTE, pickOf, RANKED, rankedById, rankedOf, TIER_NOTE, TIERS, TOP, type Ranked } from '@/data/rankings';
 import { tabHref } from '@/lib/tabs';
 import { Emblem } from './emblem';
 
@@ -21,35 +21,42 @@ function ListLinks({ keys }: { keys: string[] }) {
   return <p className="muted small">Lists: {keys.map((key, i) => <span key={key}>{i > 0 && ' · '}<a href={LISTS[key].url} target="_blank" rel="noopener">{LISTS[key].name}, {LISTS[key].date}</a></span>)}</p>;
 }
 
-/** Every rated build in rows from S to D. */
-export function TierBoard() {
-  if (!RANKED.length) return null;
+function BuildRow({ build, rank }: { build: Ranked; rank?: number }) {
+  return (
+    <Link href={hrefOf(build)}>
+      {rank && <span className="rank">{rank}</span>}
+      <Emblem cls={build.classId} size={46} />
+      <span className="who"><b>{build.name}</b><span className="muted small">{ascendancyOf(build)}{build.phase === 'leveling' && ', league start'}</span></span>
+      {build.guide && <span className="badge new">Guide</span>}
+    </Link>
+  );
+}
+
+/** The best builds overall, numbered. */
+export function TopBuilds() {
   return (
     <section>
-      <h2 className="section" id="tiers">Tier list</h2>
+      <div className="section head-line"><h2>Top builds right now</h2><Link href="/tier-list">Full tier list</Link></div>
+      <ol className="top-builds">{TOP.map((id, i) => <li key={id}><BuildRow build={rankedById(id)!} rank={i + 1} /><TierMark tier={rankedById(id)!.tier} /></li>)}</ol>
+    </section>
+  );
+}
+
+/** Every rated build in rows from S to D, and the unrated ones last. */
+export function TierBoard() {
+  const rows = [...TIERS, null].map((tier) => ({ tier, builds: RANKED.filter((r) => r.tier === tier) })).filter(({ builds }) => builds.length > 0);
+  return (
+    <section>
       <div className="tiers">
-        {TIERS.map((tier) => {
-          const builds = RANKED.filter((r) => r.tier === tier);
-          return builds.length > 0 && (
-            <div className="tier-row" key={tier}>
-              <h3><span className="sr-only">Tier </span><TierMark tier={tier} /></h3>
-              <ul>
-                {builds.map((r) => (
-                  <li key={r.id}>
-                    <Link href={hrefOf(r)}>
-                      <Emblem cls={r.classId} size={42} />
-                      <span><b>{r.name}</b><span className="muted small">{ascendancyOf(r)}{r.phase === 'leveling' && ', league start'}</span></span>
-                      {r.guide && <span className="badge new">Guide</span>}
-                    </Link>
-                  </li>
-                ))}
-              </ul>
-            </div>
-          );
-        })}
+        {rows.map(({ tier, builds }) => (
+          <div className={`tier-row tier-${tier ?? 'none'}`} key={tier ?? 'none'}>
+            <h2><span className="sr-only">{tier ? 'Tier ' : 'Not rated '}</span>{tier ?? <span aria-hidden="true">–</span>}</h2>
+            <ul>{builds.map((r) => <li key={r.id}><BuildRow build={r} /></li>)}</ul>
+          </div>
+        ))}
       </div>
-      <p className="muted small">{TIER_NOTE}</p>
-      <ListLinks keys={[...new Set(RANKED.flatMap(({ lists }) => lists))]} />
+      <p className="muted small">– means that no list rates the build. {TIER_NOTE} {LISTS_NOTE}</p>
+      <ListLinks keys={Object.keys(LISTS)} />
     </section>
   );
 }
@@ -72,6 +79,7 @@ export function ClassVerdict({ classId, own }: { classId: string; own?: string }
           <p className="muted">{ascendancyOf(best)} · {PHASE[best.phase]}{best.difficulty && ` · ${best.difficulty}`}</p>
           <p>{pick.why}</p>
           {guide ? guide.id !== own && <p><Link href={tabHref(guide.slug, 'now')}>Open the {guide.name} guide</Link></p> : null}
+          {pick.note && <p className="note">{pick.note}</p>}
           {pick.notOurs && <p className="note">{pick.notOurs}</p>}
         </div>
       </div>
@@ -82,13 +90,13 @@ export function ClassVerdict({ classId, own }: { classId: string; own?: string }
             return (
               <li key={id}>
                 <TierMark tier={build.tier} />
-                <div><span className="wins">Best for {wins}</span><b>{guideOf(build) && guideOf(build)!.id !== own ? <Link href={hrefOf(build)}>{build.name}</Link> : build.name}</b> <span className="muted small">{ascendancyOf(build)}</span><p>{why}</p></div>
+                <div>{wins && <span className="wins">Better for {wins}</span>}<b>{guideOf(build) && guideOf(build)!.id !== own ? <Link href={hrefOf(build)}>{build.name}</Link> : build.name}</b> <span className="muted small">{ascendancyOf(build)}</span><p>{why}</p></div>
               </li>
             );
           })}
         </ul>
       )}
-      {rest.length > 0 && <p className="muted">Also rated: {rest.map((r) => `${r.name} (${r.tier ?? 'no tier'})`).join(', ')}.</p>}
+      {rest.length > 0 && <p className="muted">Also rated: {rest.map((r) => `${r.name} (${r.tier ?? 'not rated'})`).join(', ')}.</p>}
       <p className="muted small">{TIER_NOTE}</p>
       <ListLinks keys={[...new Set([...best.lists, ...pick.lists])]} />
     </section>

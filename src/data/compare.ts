@@ -24,9 +24,8 @@ const SUNDER_TITAN: Source = ['https://conquestcapped.com/guides/path-of-exile-2
 const SUNDER_START: Source = ['https://www.poe-vault.com/poe2/druid/shaman/spell-totems-leveling-guide', 'Druid guide, 17 Dec'];
 const SUNDER: Source = ['https://www.arpgcentral.com/poeguy-path-of-exile-2-ancestral-warrior-totem-shaman/', 'Write-up of the build, 23 Dec'];
 
-/** Rows of the table, in order. */
+/** Rows of the table, in order. The tier row above them comes from rankings.ts. */
 export const FACTS = {
-  tier: 'Tier, launch lists averaged',
   maxroll: 'Tier at Maxroll',
   difficulty: 'Difficulty',
   start: 'Main skill from',
@@ -48,7 +47,6 @@ export const LADDER = { title: 'Ladder, 25 Dec', total: 124037, url: NINJA };
 export const COMPARE: Record<string, Compared> = {
   duel: {
     facts: {
-      tier: ['B', PACESTAT],
       maxroll: ['A', KAMI],
       difficulty: ['Medium', PACESTAT],
       start: ['Level 41', EVISCERATE],
@@ -62,7 +60,6 @@ export const COMPARE: Record<string, Compared> = {
   },
   monk: {
     facts: {
-      tier: ['S', PACESTAT],
       maxroll: ['S', KAMI],
       difficulty: ['Medium', PACESTAT],
       start: ['Level 1. Slow on bosses until 14', POISONBURST_START],
@@ -76,7 +73,6 @@ export const COMPARE: Record<string, Compared> = {
   },
   'monk-wb': {
     facts: {
-      tier: ['A', PACESTAT],
       difficulty: ['Medium', PACESTAT],
       start: ['Level 41. Other dagger skills before that', BLADES],
       unique: ["Winter's Bite. Rare daggers work until you buy it", ['https://raiddex.com/en/path-of-exile-2/builds/whirling-blades-acolyte-of-chayula', 'Whirling Blades page, 24 Dec']],
@@ -90,7 +86,6 @@ export const COMPARE: Record<string, Compared> = {
   },
   ranger: {
     facts: {
-      tier: ['S', PACESTAT],
       maxroll: ['A', KAMI],
       difficulty: ['Easy', PACESTAT],
       start: ['Level 14', ICE_SHOT],
@@ -105,7 +100,6 @@ export const COMPARE: Record<string, Compared> = {
   },
   mercenary: {
     facts: {
-      tier: ['S', PACESTAT],
       maxroll: ['No Gemling build rated', KAMI],
       difficulty: ['Easy', PACESTAT],
       start: ['Level 65. Freeze and lightning before that', INCENDIARY],
@@ -120,7 +114,6 @@ export const COMPARE: Record<string, Compared> = {
   },
   shadow: {
     facts: {
-      tier: ['A. Its trap leveling: S', PACESTAT],
       maxroll: ['Gas Arrow not rated. Trap Infiltrator: A', KAMI],
       difficulty: ['Medium. Traps: Easy', PACESTAT],
       start: ['Level 65. Traps before that', GAS_ARROW],
@@ -135,7 +128,6 @@ export const COMPARE: Record<string, Compared> = {
   },
   witch: {
     facts: {
-      tier: ['Spectres not rated', PACESTAT],
       maxroll: ['A, for a similar minion army', KAMI],
       difficulty: ['Easy', SPECTRES],
       start: ['Level 42. Skeletons before that', SPECTRES],
@@ -147,7 +139,6 @@ export const COMPARE: Record<string, Compared> = {
   },
   huntress: {
     facts: {
-      tier: ['A, for a tamed-ape Spirit Walker', PACESTAT],
       maxroll: ['S, for a Spirit Walker minion army', KAMI],
       difficulty: ['Medium', PACESTAT],
       start: ['Level 40. Grenades, then a bear before that', TAMED_BEAST],
@@ -160,7 +151,6 @@ export const COMPARE: Record<string, Compared> = {
   },
   sorceress: {
     facts: {
-      tier: ['B', PACESTAT],
       maxroll: ['B, as Comet or Snap Stormweaver', ['https://metaroad.gg/poe2/meta/poe2-1-0-league-starter-tier-list', 'Tier lists compared, 26 Dec']],
       difficulty: ['Medium', PACESTAT],
       start: ['Level 75. Ember Fusillade from 14', SPARK_COMET],
@@ -172,7 +162,6 @@ export const COMPARE: Record<string, Compared> = {
   },
   warrior: {
     facts: {
-      tier: ['A', PACESTAT],
       maxroll: ['Sunder not rated. Boneshatter Titan: C', KAMI],
       difficulty: ['Medium', PACESTAT],
       start: ['Level 31', SUNDER_TITAN],

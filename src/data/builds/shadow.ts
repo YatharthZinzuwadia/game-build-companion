@@ -188,7 +188,7 @@ export const shadow: Build = {
   ],
   targets: ['Fire, cold, lightning at 75%', 'From 65: 89 Dexterity for the bow, 45 Strength for the boots. Your passives give both', 'From 65: Intelligence on rings or amulet, for your supports', 'Boots with movement speed, always'],
   why: [
-    { text: 'Its trap leveling is tier S and Easy, and Gas Arrow is tier A, in the averaged launch tier lists.', source: ['https://www.pacestat.com/poe2', 'PaceStat, 22 Dec'] },
+    { text: 'PaceStat, an average of launch lists, rates its trap leveling S and Easy, and Gas Arrow A.', source: ['https://www.pacestat.com/poe2', 'PaceStat, 22 Dec'] },
     { text: '71% of its level 90 players reached level 95. That shows it survives, not how strong it is.', source: RAIDRELAY },
     { text: 'Popular: 6,653 players at level 90 and up play it. That shows how many like it, not how strong it is.', source: RAIDRELAY },
     { text: 'Against it: from level 65 it needs two uniques and about 200,000 gold for a new tree. Traps work until you have both.', source: [PLANNER, 'Gas Arrow by Fubgun, 25 Dec'] },

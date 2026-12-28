@@ -1,5 +1,5 @@
 import type { Metadata, Viewport } from 'next';
-import { Alegreya_Sans, Alegreya_SC } from 'next/font/google';
+import { Barlow, Barlow_Semi_Condensed } from 'next/font/google';
 import type { ReactNode } from 'react';
 import { PreviewProvider } from '@/components/preview';
 import { Restored, SaveState } from '@/components/save-state';
@@ -8,8 +8,8 @@ import { STORAGE_KEY } from '@/lib/progress';
 import { AUTHOR, CHECKED, LEAGUE, PATCH, SITE_NAME, SITE_URL, SOURCE_CODE } from '@/lib/site';
 import './globals.css';
 
-const body = Alegreya_Sans({ subsets: ['latin'], weight: ['400', '500', '700'], variable: '--font-body' });
-const display = Alegreya_SC({ subsets: ['latin'], weight: ['500', '700'], variable: '--font-display' });
+const body = Barlow({ subsets: ['latin'], weight: ['400', '500', '600'], variable: '--font-body' });
+const display = Barlow_Semi_Condensed({ subsets: ['latin'], weight: ['600'], variable: '--font-display' });
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),

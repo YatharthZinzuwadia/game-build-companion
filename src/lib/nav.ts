@@ -2,6 +2,7 @@
 // Later, other games: give each game its own list here and put its pages under /<game>/. For now the site is Path of Exile 2 only.
 export const PAGES: [href: string, label: string, about: string][] = [
   ['/', 'Builds', 'Every class and its best build'],
+  ['/tier-list', 'Tier list', 'Every rated build, best first'],
   ['/campaign', 'Campaign', 'Every permanent reward, in order'],
   ['/areas', 'Areas', 'Secrets, bosses and tick lists'],
   ['/permanent-buffs', 'Buffs', 'Everything that makes you stronger for good'],
