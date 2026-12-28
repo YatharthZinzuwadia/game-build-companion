@@ -71,7 +71,7 @@ export function ClassVerdict({ classId, own }: { classId: string; own?: string }
   const rest = rankedOf(classId).filter(({ id }) => id !== best.id && !pick.runnersUp.some((r) => r.id === id));
   const guide = guideOf(best);
   return (
-    <section className="card hot verdict wide" style={guide && { '--accent': guide.color } as CSSProperties}>
+    <section className="card hot verdict wide" style={guide && { '--hue': guide.color } as CSSProperties}>
       <header><h2>Best {cls} build</h2><span className="muted">patch 1.0.1</span></header>
       <div className="winner">
         <TierMark tier={best.tier} />

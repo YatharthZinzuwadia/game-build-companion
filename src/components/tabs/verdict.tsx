@@ -9,7 +9,7 @@ import { Named } from '../preview';
 import { ClassVerdict } from '../rankings';
 
 const Out = ({ url, children }: { url: string; children: string }) => <a href={url} target="_blank" rel="noopener">{children}</a>;
-const accent = (build: BuildSummary) => ({ '--accent': build.color }) as CSSProperties;
+const accent = (build: BuildSummary) => ({ '--hue': build.color }) as CSSProperties;
 
 /** Every guide of this class next to each other. Other classes stay out: you can't switch class on a character. */
 export function VerdictTab({ builds }: { builds: BuildSummary[] }) {

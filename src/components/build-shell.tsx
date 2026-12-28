@@ -18,7 +18,7 @@ export function BuildShell({ build, builds, children }: { build: Build; builds: 
   const tab = usePathname().slice(ROUTES.builds.length).split('/')[2] ?? 'now';
   return (
     <BuildProvider build={build}>
-      <div className="guide" style={{ '--accent': build.color } as CSSProperties}>
+      <div className="guide" style={{ '--hue': build.color } as CSSProperties}>
         <header className="top">
           <div className="wrap">
             <h1 className="sr-only">{build.name} {build.ascendancy} ({build.cls}) build guide</h1>
@@ -53,7 +53,7 @@ function BuildSwitch({ build, builds, tab }: { build: Build; builds: BuildSummar
       <Menu title="Choose a build" open={open} onClose={() => setOpen(false)} width={860}>
         <nav className="roster" aria-label="Builds">
           {open && sorted.map((b) => (
-            <Link key={b.id} href={tabHref(b.slug, tab)} aria-current={b.id === build.id || undefined} style={{ '--accent': b.color } as CSSProperties} onClick={() => setOpen(false)}>
+            <Link key={b.id} href={tabHref(b.slug, tab)} aria-current={b.id === build.id || undefined} style={{ '--hue': b.color } as CSSProperties} onClick={() => setOpen(false)}>
               <Emblem cls={b.classId} />
               <span><span className="b-name">{b.name}</span><span className="b-sub">{b.cls} · {b.ascendancy}</span></span>
               {characters[b.id] && <span className="saved">level {characters[b.id].level}</span>}

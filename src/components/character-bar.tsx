@@ -32,7 +32,7 @@ export function CharacterBar({ builds }: { builds: BuildSummary[] }) {
   };
   return (
     // The empty bar keeps its place while saved progress loads, so nothing jumps. See the script in layout.tsx.
-    <div className="char-bar" style={build && { '--accent': build.color } as CSSProperties}>
+    <div className="char-bar" style={build && { '--hue': build.color } as CSSProperties}>
       {(build || yours.length > 0) && (
         <div className="wrap">
           <button className="char-pick" onClick={() => setOpen(true)} aria-haspopup="dialog" aria-label={`Change character. Now: ${build ? `${build.cls}, ${build.name}` : 'none'}`}>
@@ -55,7 +55,7 @@ export function CharacterBar({ builds }: { builds: BuildSummary[] }) {
           <Menu title="Your characters" open={open} onClose={() => setOpen(false)}>
             <div className="roster">
               {yours.map((b) => (
-                <button key={b.id} aria-pressed={b.id === id} style={{ '--accent': b.color } as CSSProperties} onClick={() => pick(b.id)}>
+                <button key={b.id} aria-pressed={b.id === id} style={{ '--hue': b.color } as CSSProperties} onClick={() => pick(b.id)}>
                   <Emblem cls={b.classId} />
                   <span><span className="b-name">{b.name}</span><span className="b-sub">{b.cls} · {b.ascendancy}</span></span>
                   <span className="saved">level {characters[b.id].level}</span>

@@ -1,21 +1,40 @@
 /* One committed dark theme, built like the game's own menus: dark stone panels, thin brass frames, a plate behind each title. */
 /* Theme colours and fonts; --accent follows the chosen build. */
 :root{
-  color-scheme:dark;
-  --bg:#0d1211; --panel:#141b19; --raise:#1c2522; --line:#2e3a36; --text:#ebe6d8; --muted:#9aa69f;
-  --brass:#c2a672; --frame:#8d7a54; --accent:var(--brass); /* .guide and build cards override --accent with the build's colour */
-  --set1:#46c3cc; --set2:#ee7299; --set3:#b7da66; --bad:#f2705f; --good:#7ccb92;
-  /* Rewards, in the colours the game uses for them */
-  --points:#e2bd6b; --spirit:#b9a2f5; --ascend:#5fcf8c; --fire:#f08a5c; --cold:#7fb8ea; --light:#efdb6a; --gem:#4fc3b5;
   --ease:cubic-bezier(.22,1,.36,1);
   --display:var(--font-display),"Arial Narrow",sans-serif; --body:var(--font-body),system-ui,sans-serif;
 }
+/* Dark is the normal look. The passive tree and the item cards copy the game, so they stay dark in the light theme too. */
+:root,.treewrap,canvas.mini,.preview{
+  color-scheme:dark;
+  --bg:#0d1211; --panel:#141b19; --raise:#1c2522; --line:#2e3a36; --deep:#0a0f0e; --text:#ebe6d8; --muted:#9aa69f; --plain:#d9d2c0;
+  --glow:#1b2724; --glow2:#141c1a; --shadow:rgb(3 7 6/.75); --on-accent:#15110a;
+  --brass:#c2a672; --frame:#8d7a54; --accent:var(--hue,var(--brass)); /* --hue is a build's own colour, set where its guide or card starts */
+  --set1:#46c3cc; --set2:#ee7299; --set3:#b7da66; --bad:#f2705f; --good:#7ccb92; --rare:#e8d44d; --magic:#8a8aff;
+  /* Rewards, in the colours the game uses for them */
+  --points:#e2bd6b; --spirit:#b9a2f5; --ascend:#5fcf8c; --fire:#f08a5c; --cold:#7fb8ea; --light:#efdb6a; --chaos:#d98ac8; --gem:#4fc3b5;
+}
+[style*="--hue"]{--accent:var(--hue)}
+/* Light: grey-green stone, with every colour darkened until it reads as text. */
+:root.light{
+  color-scheme:light;
+  --bg:#e6e9e3; --panel:#f4f6f1; --raise:#d9e0d6; --line:#b6c0b6; --deep:#f8f9f5; --text:#18201d; --muted:#4a5750; --plain:#4a5048;
+  --glow:#f4f6f1; --glow2:#ecefe9; --shadow:rgb(40 56 48/.28); --on-accent:#fff;
+  --brass:#77591b; --frame:#a08a58;
+  --set1:#0b727b; --set2:#b02c62; --set3:#51700a; --bad:#a32519; --good:#19602f; --rare:#746200; --magic:#4646c8;
+  --points:#6c4a05; --spirit:#5535a8; --ascend:#115a31; --fire:#8f3210; --cold:#154f82; --light:#5e4f00; --chaos:#822569; --gem:#075850;
+}
+/* The colours of the builds are made for the dark theme: keep the hue, set the brightness. */
+:root.light [style*="--hue"]{--accent:oklch(from var(--hue) .46 min(c,.13) h)}
+:root.light :is(.treewrap,.preview){color:var(--text)}
+/* Changing the theme is one cut, not dozens of small fades. */
+.switching *{transition:none!important}
 /* Base elements and form controls */
 *{box-sizing:border-box}
 html,body{margin:0;background-color:var(--bg);color:var(--text);font:16px/1.45 var(--body);}
 /* Full-height digits that line up. Forced, because every `font` shorthand below would switch it off again. */
 *{font-variant-numeric:lining-nums tabular-nums!important}
-body{background:radial-gradient(90rem 34rem at 50% -8rem,#1b2724,#141c1a 40%,var(--bg) 78%) no-repeat}
+body{background:radial-gradient(90rem 34rem at 50% -8rem,var(--glow),var(--glow2) 40%,var(--bg) 78%) no-repeat}
 ::selection{background:var(--frame);color:#fff}
 html{scrollbar-color:var(--line) var(--bg)}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after,*::backdrop{animation:none!important;transition:none!important}}
@@ -44,19 +63,24 @@ p{text-wrap:pretty}
 .site>a[aria-current]{color:var(--text);box-shadow:inset 0 -2px 0 var(--brass)}
 .site .site-name{display:flex;align-items:center;gap:9px;color:var(--text);padding-left:0;padding-right:2px;font:600 19px var(--display)}
 .site .open-menu{display:none}
-.skip{position:absolute;left:16px;top:-60px;z-index:30;background:var(--brass);color:#15110a;padding:8px 14px}
+/* Half dark, half light */
+.site .open-display{display:grid;place-items:center;flex:none;width:38px;height:38px;padding:0}
+.open-display::before{content:'';width:16px;height:16px;border:2px solid var(--muted);border-radius:50%;background:linear-gradient(90deg,var(--muted) 50%,transparent 50%)}
+.display-menu{display:grid;gap:12px;justify-items:start;padding:18px 22px 22px} .display-menu p{margin:0}
+.menu-links+.display-menu{border-top:1px solid var(--line)}
+.skip{position:absolute;left:16px;top:-60px;z-index:30;background:var(--brass);color:var(--on-accent);padding:8px 14px}
 .skip:focus{top:8px}
 [hidden]{display:none!important}
 
 /* Menus that open over the page, framed like the game's own windows. */
-.menu{width:min(100% - 24px,var(--menu,420px));max-height:min(86dvh,760px);margin:auto;padding:0;overflow:auto;overscroll-behavior:contain;color:var(--text);background:#0a0f0e;border:1px solid var(--frame);outline:1px solid color-mix(in srgb,var(--frame) 40%,transparent);outline-offset:-6px;box-shadow:0 24px 70px rgb(4 9 8/.8)}
+.menu{width:min(100% - 24px,var(--menu,420px));max-height:min(86dvh,760px);margin:auto;padding:0;overflow:auto;overscroll-behavior:contain;color:var(--text);background:var(--deep);border:1px solid var(--frame);outline:1px solid color-mix(in srgb,var(--frame) 40%,transparent);outline-offset:-6px;box-shadow:0 24px 70px var(--shadow)}
 .menu::backdrop{background:rgb(5 9 8/.74)}
 .menu,.menu::backdrop{opacity:0;transition:opacity .18s,transform .26s var(--ease),overlay .26s allow-discrete,display .26s allow-discrete}
 .menu{transform:translateY(8px) scale(.985)}
 .menu[open]{opacity:1;transform:none}
 .menu[open]::backdrop{opacity:1}
 @starting-style{.menu[open]{opacity:0;transform:translateY(8px) scale(.985)}.menu[open]::backdrop{opacity:0}}
-.menu>header{position:sticky;top:0;z-index:1;display:flex;align-items:center;justify-content:center;min-height:54px;padding:8px 60px;text-align:center;background:linear-gradient(90deg,transparent,color-mix(in srgb,var(--frame) 34%,transparent),transparent),#0a0f0e;border-bottom:1px solid var(--frame)}
+.menu>header{position:sticky;top:0;z-index:1;display:flex;align-items:center;justify-content:center;min-height:54px;padding:8px 60px;text-align:center;background:linear-gradient(90deg,transparent,color-mix(in srgb,var(--frame) 34%,transparent),transparent),var(--deep);border-bottom:1px solid var(--frame)}
 .menu>header h2{font-size:20px;color:var(--brass)}
 .menu .close{position:absolute;right:10px;top:7px;width:40px;height:40px;padding:0;background:none;border-color:transparent;font-size:22px;line-height:1}
 .menu .close:hover{border-color:var(--frame)}
@@ -72,11 +96,10 @@ p{text-wrap:pretty}
 .pick-game::before{content:'';width:8px;height:8px;border:solid var(--muted);border-width:0 2px 2px 0;transform:translateY(-2px) rotate(45deg)}
 .menu-links span{padding:11px 8px;text-align:center;color:var(--muted);font:600 19px/1.2 var(--display);border-bottom:1px solid var(--line)}
 .menu-links span:last-child{border:0}
-.menu>.switch{margin:0 22px 22px}
 
 /* Your character, on every page outside the guides */
 .has-character .char-bar{min-height:47px}
-.char-bar{border-block:1px solid var(--line);background:linear-gradient(90deg,color-mix(in srgb,var(--accent) 10%,transparent),transparent 60%),#0a0f0e}
+.char-bar{border-block:1px solid var(--line);background:linear-gradient(90deg,color-mix(in srgb,var(--accent) 10%,transparent),transparent 60%),var(--deep)}
 .char-bar:empty{border-color:transparent;background:none}
 .char-bar>.wrap{display:flex;align-items:center;gap:6px 22px;min-height:45px}
 .char-pick{display:flex;align-items:center;gap:6px;min-height:40px;padding:2px 10px 2px 0;background:none;border-color:transparent;text-align:left}
@@ -90,7 +113,7 @@ p{text-wrap:pretty}
 .char-links a:hover{text-decoration:underline}
 
 /* Short message at the bottom */
-.toast{position:fixed;z-index:30;left:50%;bottom:max(18px,env(safe-area-inset-bottom));display:flex;align-items:center;gap:18px;width:max-content;max-width:min(460px,calc(100vw - 24px));padding:9px 10px 9px 16px;background:#0a0f0e;border:1px solid var(--frame);box-shadow:0 10px 34px rgb(3 7 6/.75);opacity:0;visibility:hidden;transform:translate(-50%,12px);transition:opacity .15s,transform .15s var(--ease),visibility .15s}
+.toast{position:fixed;z-index:30;left:50%;bottom:max(18px,env(safe-area-inset-bottom));display:flex;align-items:center;gap:18px;width:max-content;max-width:min(460px,calc(100vw - 24px));padding:9px 10px 9px 16px;background:var(--deep);border:1px solid var(--frame);box-shadow:0 10px 34px var(--shadow);opacity:0;visibility:hidden;transform:translate(-50%,12px);transition:opacity .15s,transform .15s var(--ease),visibility .15s}
 .toast.on{opacity:1;visibility:visible;transform:translate(-50%,0);transition-duration:.22s}
 .toast p{margin:0;font-size:15px;line-height:1.35}
 .toast p b{display:block;font:600 16.5px var(--display);color:var(--brass)}
@@ -169,8 +192,8 @@ footer{padding-bottom:28px;font-size:14px}
     linear-gradient(var(--panel),var(--panel)) padding-box,linear-gradient(var(--line),var(--line)) border-box;
   background-origin:border-box,border-box,border-box,border-box,border-box,border-box,border-box,border-box,padding-box,border-box;background-repeat:no-repeat}
 .card>header{display:flex;justify-content:space-between;align-items:baseline;gap:10px;margin:-14px -14px 12px;padding:9px 14px 7px;border-bottom:1px solid var(--line);background:linear-gradient(90deg,color-mix(in srgb,var(--accent) 13%,transparent),transparent 75%)}
-.card.alert{--corner:var(--bad);--line:color-mix(in srgb,var(--bad) 60%,#141b19)}
-.card.hot{--corner:var(--accent);--line:color-mix(in srgb,var(--accent) 60%,#141b19)}
+.card.alert{--corner:var(--bad);--line:color-mix(in srgb,var(--bad) 60%,var(--panel))}
+.card.hot{--corner:var(--accent);--line:color-mix(in srgb,var(--accent) 60%,var(--panel))}
 .wide{grid-column:1/-1}
 /* Cards of very different heights, packed into columns without gaps. */
 .stack{columns:340px;column-gap:16px}
@@ -191,8 +214,8 @@ a{color:var(--accent);text-underline-offset:3px;text-decoration-thickness:1px}
 .todo{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:6px}
 .todo li label{display:flex;gap:10px;align-items:flex-start;cursor:pointer;padding:6px 8px;border-radius:3px;background:var(--raise)}
 /* Tick boxes look like small sockets that fill up. */
-input[type=checkbox]{appearance:none;display:grid;place-items:center;width:20px;height:20px;margin:2px 0 0;flex:none;border:1px solid var(--frame);background:#0a0f0e;cursor:pointer;transition:background-color .15s,border-color .15s}
-input[type=checkbox]::before{content:'';width:12px;height:12px;background:linear-gradient(#0a0f0e,#0a0f0e) 0/0 100% no-repeat;clip-path:polygon(14% 44%,0 62%,42% 100%,100% 18%,82% 4%,40% 66%);transition:background-size .16s .04s var(--ease)}
+input[type=checkbox]{appearance:none;display:grid;place-items:center;width:20px;height:20px;margin:2px 0 0;flex:none;border:1px solid var(--frame);background:var(--deep);cursor:pointer;transition:background-color .15s,border-color .15s}
+input[type=checkbox]::before{content:'';width:12px;height:12px;background:linear-gradient(var(--on-accent),var(--on-accent)) 0/0 100% no-repeat;clip-path:polygon(14% 44%,0 62%,42% 100%,100% 18%,82% 4%,40% 66%);transition:background-size .16s .04s var(--ease)}
 /* The mark is drawn from left to right. */
 input[type=checkbox]:checked{background:var(--accent);border-color:var(--accent)}
 input[type=checkbox]:checked::before{background-size:100% 100%}
@@ -232,7 +255,7 @@ canvas.mini{width:100%;height:220px;display:block;background:#080c0b;border-radi
 /* Stage switcher */
 .seg{display:inline-flex;flex-wrap:wrap;gap:4px}
 .seg button{padding:5px 11px;font:600 16px var(--display)}
-.seg button[aria-pressed="true"]{background:var(--accent);border-color:var(--accent);color:#15110a}
+.seg button[aria-pressed="true"]{background:var(--accent);border-color:var(--accent);color:var(--on-accent)}
 .bar{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-bottom:12px}
 
 /* Gear slots, tables and calculators */
@@ -276,7 +299,7 @@ th{font:600 15px var(--body);color:var(--muted)}
 
 /* Passive tree canvas and overlays */
 .treebar{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:8px;align-items:center}
-.go{background:var(--accent);border-color:var(--accent);color:#15110a;font-weight:600}
+.go{background:var(--accent);border-color:var(--accent);color:var(--on-accent);font-weight:600}
 .treewrap{position:relative;background:#080c0b;border:1px solid var(--line);border-radius:3px;overflow:hidden}
 #tree,.treewait{display:block;width:100%;height:min(62vh,600px);min-height:360px}
 .tree-wait{min-height:300px}
@@ -293,7 +316,7 @@ th{font:600 15px var(--body);color:var(--muted)}
 .legend span{display:inline-flex;align-items:center;gap:5px;white-space:nowrap}
 .legend i{display:inline-block;width:11px;height:11px;border-radius:50%;background:var(--accent)}
 .legend i.k1{background:var(--set1)} .legend i.k2{background:var(--set2)} .legend i.k3{background:var(--set3)}
-.legend i.kn{background:none;border:2px solid #fff} .legend i.kr{background:var(--bad)}
+.legend i.kn{background:none;border:2px solid var(--text)} .legend i.kr{background:var(--bad)}
 
 /* Passive order as text */
 .order{margin-top:12px}
@@ -303,7 +326,7 @@ th{font:600 15px var(--body);color:var(--muted)}
 .has-preview,.hint{text-decoration:underline dotted color-mix(in srgb,currentColor 55%,transparent);text-underline-offset:3px}
 .has-preview{cursor:help}
 .has-preview:hover,.has-preview[aria-expanded="true"]{text-decoration-color:var(--accent);color:var(--accent)}
-.preview{--tone:#c8c8c8;position:fixed;z-index:20;width:max-content;max-width:min(380px,calc(100vw - 16px));min-width:min(270px,calc(100vw - 16px));overflow-y:auto;overscroll-behavior:contain;background:#070b0a;border:1px solid color-mix(in srgb,var(--tone) 60%,transparent);box-shadow:0 10px 34px rgb(3 7 6/.75);font-size:14.5px;line-height:1.4;text-align:center;pointer-events:none}
+.preview{--tone:#c8c8c8;position:fixed;z-index:20;width:max-content;max-width:min(380px,calc(100vw - 16px));min-width:min(270px,calc(100vw - 16px));overflow-y:auto;overscroll-behavior:contain;background:#070b0a;border:1px solid color-mix(in srgb,var(--tone) 60%,transparent);box-shadow:0 10px 34px var(--shadow);font-size:14.5px;line-height:1.4;text-align:center;pointer-events:none}
 .preview.pinned{pointer-events:auto}
 .preview{animation:pop .14s var(--ease)}
 @keyframes pop{from{opacity:0;transform:translateY(4px)}}
@@ -362,7 +385,7 @@ th{font:600 15px var(--body);color:var(--muted)}
 .totals dt{color:var(--muted);font-size:13px;line-height:1.1}
 .totals dd{margin:0;font-size:15px;line-height:1.15;color:var(--muted)}
 .totals b{color:var(--tone);font-size:17.5px}
-.r-points{--tone:var(--points)} .r-spirit{--tone:var(--spirit)} .r-fire{--tone:var(--fire)} .r-cold{--tone:var(--cold)} .r-light{--tone:var(--light)} .r-gem{--tone:var(--gem)} .r-chaos{--tone:#d98ac8} .r-ascend{--tone:var(--ascend)} .r-unlock{--tone:#d9d2c0}
+.r-points{--tone:var(--points)} .r-spirit{--tone:var(--spirit)} .r-fire{--tone:var(--fire)} .r-cold{--tone:var(--cold)} .r-light{--tone:var(--light)} .r-gem{--tone:var(--gem)} .r-chaos{--tone:var(--chaos)} .r-ascend{--tone:var(--ascend)} .r-unlock{--tone:var(--plain)}
 .next-box{display:flex;flex-wrap:wrap;gap:4px 26px;align-items:center;margin-top:14px;border:1px solid color-mix(in srgb,var(--accent) 45%,var(--line));background:color-mix(in srgb,var(--accent) 8%,var(--panel));padding:8px 14px}
 .next-box>a{flex:1 1 280px;color:inherit;text-decoration:none}
 .next-box>a b{display:block;font:600 19px/1.25 var(--display);color:var(--accent)}
@@ -421,7 +444,7 @@ code{font:14px/1.35 ui-monospace,Consolas,monospace;color:var(--gem);overflow-wr
 .parts{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:16px}
 fieldset{border:0;margin:0;padding:0;min-width:0} legend{padding:0 0 4px;font:600 16.5px var(--display);color:var(--brass)}
 .parts label{display:flex;gap:10px;align-items:center;min-height:36px;cursor:pointer} .parts label input{margin:0}
-.result{display:flex;gap:14px;align-items:center;justify-content:space-between;margin-top:10px;padding:12px 14px;background:#0a0f0e;border:1px solid var(--frame)}
+.result{display:flex;gap:14px;align-items:center;justify-content:space-between;margin-top:10px;padding:12px 14px;background:var(--deep);border:1px solid var(--frame)}
 .progress-page{display:grid;gap:16px;max-width:820px} .progress-page .bar{margin-bottom:10px}
 .progress-page form input[type=text]{flex:1 1 220px;min-height:40px}
 
@@ -443,7 +466,7 @@ fieldset{border:0;margin:0;padding:0;min-width:0} legend{padding:0 0 4px;font:60
 .muted.small-type{font:400 15px var(--body)}
 .activity>label{display:flex;gap:10px;align-items:flex-start;cursor:pointer}
 .activity h3{flex:1}
-.activity .badge{color:var(--muted);margin-top:4px} .activity .badge.is-secret{color:var(--set2)} .activity .badge.is-rare{color:#e8d44d} .activity .badge.is-magic{color:#8a8aff}
+.activity .badge{color:var(--muted);margin-top:4px} .activity .badge.is-secret{color:var(--set2)} .activity .badge.is-rare{color:var(--rare)} .activity .badge.is-magic{color:var(--magic)}
 .activity .body{margin-left:30px}
 .activity p{margin:5px 0 0;font-size:15px}
 .activity .label{color:var(--accent);font-weight:600}
@@ -459,7 +482,7 @@ fieldset{border:0;margin:0;padding:0;min-width:0} legend{padding:0 0 4px;font:60
 .statues .ring button{position:absolute;transform:translate(-50%,-50%);width:50px;height:50px;padding:0;border-radius:50%;background:var(--raise);border:1px solid var(--line);color:var(--text);font:600 16.5px/1 var(--display);cursor:pointer}
 .statues .ring small{display:block;font:400 13px/1.2 var(--body);color:var(--muted)}
 .statues .ring [aria-pressed=true]{border-style:dashed;border-color:var(--bad)}
-.statues .ring .use{background:var(--accent);color:#15110a} .statues .ring .use small{color:inherit}
+.statues .ring .use{background:var(--accent);color:var(--on-accent)} .statues .ring .use small{color:inherit}
 .statues .link{background:none;border:0;padding:6px 0;color:var(--accent);text-decoration:underline;font:inherit;font-size:15px;cursor:pointer}
 .activity .warn{color:var(--bad)}
 .nearby{display:flex;flex-wrap:wrap;gap:6px}
@@ -487,7 +510,7 @@ a.card{color:inherit;text-decoration:none}
 .build-card h3{color:var(--accent);font-size:21px}
 .build-card .facts{margin:0}
 .build-card .open{margin-top:auto;padding-top:8px;color:var(--accent);font-weight:600}
-a.card:hover{--corner:var(--accent);--line:color-mix(in srgb,var(--accent) 55%,#141b19)}
+a.card:hover{--corner:var(--accent);--line:color-mix(in srgb,var(--accent) 55%,var(--panel))}
 /* Choosing a class, like the first screen of the game */
 .class-select{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,460px),1fr));gap:16px}
 .class-panel{display:grid;grid-template-columns:auto 1fr;gap:6px 20px;align-items:start;padding:18px}
@@ -496,7 +519,7 @@ a.card:hover{--corner:var(--accent);--line:color-mix(in srgb,var(--accent) 55%,#
 .class-panel ul{list-style:none;margin:0;padding:0;display:grid;gap:6px}
 .class-panel:hover .emblem{border-color:var(--tone)}
 .build-link{display:block;padding:7px 12px 8px;color:inherit;text-decoration:none;background:linear-gradient(90deg,color-mix(in srgb,var(--accent) 13%,transparent),transparent 85%),var(--raise);border-left:2px solid var(--accent);transition:background-color .15s}
-.build-link:hover{background-color:#25312d}
+.build-link:hover{background-color:color-mix(in srgb,var(--text) 6%,var(--raise))}
 .build-link .b-sub{margin-top:2px}
 .class-head{display:flex;align-items:center;gap:26px}
 .class-head h1{font-size:clamp(36px,5vw,54px);line-height:.95}
@@ -552,6 +575,7 @@ button:disabled{opacity:.5;cursor:default}
 @media (max-width:1120px){
   .site>a:not(.site-name){display:none}
   .site .open-menu{display:block}
+  .site .open-display{display:none}
   .open-search kbd{display:none}
 }
 @media (max-width:900px){
@@ -603,3 +627,4 @@ button:disabled{opacity:.5;cursor:default}
 }
 /* Narrow phones: the emblem alone stands for the class. */
 @media (max-width:480px){.char-pick b{display:none}}
+@media (max-width:1230px){.open-search kbd{display:none}}

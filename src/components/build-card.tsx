@@ -4,7 +4,7 @@ import { tabHref } from '@/lib/tabs';
 import type { Build } from '@/lib/types';
 
 const fact = (build: Build, label: string) => build.facts.find(([name]) => name === label)?.[1];
-const accent = (build: Build) => ({ '--accent': build.color }) as CSSProperties;
+const accent = (build: Build) => ({ '--hue': build.color }) as CSSProperties;
 
 /** One line per guide, for lists where the class is already named. */
 export function BuildLink({ build }: { build: Build }) {
