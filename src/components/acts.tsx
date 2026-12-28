@@ -52,7 +52,7 @@ export function Acts({ checks, toggle, current, milestones, buildId, only }: Act
         <span className="muted small">{filters.speedrun ? 'Main road and permanent rewards. Optional gems and side areas are hidden.' : 'Missed one? Go back by waypoint.'}</span>
       </div>
       {acts.filter(({ act }) => !only || act.id === only).map(({ act, stops, done, total }) => (
-        <section className="act" id={act.id} key={act.id}>
+        <section className="act-part" id={act.id} key={act.id}>
           <header>
             <h2>{only ? act.name : <Link href={actHref(act.id)}>{act.name}</Link>}</h2>
             <p className="muted">Level {act.lv[0]} to {act.lv[1]}<br />{act.hub}<br />Boss: {act.boss}</p>
@@ -79,7 +79,7 @@ function useSeen(active: boolean) {
   useEffect(() => {
     if (!active) return;
     const watch = new IntersectionObserver((entries) => entries.forEach((e) => e.isIntersecting && setSeen(e.target.id)), { rootMargin: '-30% 0px -65%' });
-    document.querySelectorAll('.act').forEach((el) => watch.observe(el));
+    document.querySelectorAll('.act-part').forEach((el) => watch.observe(el));
     return () => watch.disconnect();
   }, [active]);
   return seen;
